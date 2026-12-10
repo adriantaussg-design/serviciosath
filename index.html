@@ -1125,7 +1125,11 @@ const money = n => '$' + Math.round(n).toLocaleString('es-AR');
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/,/g, '.');
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGUjo8X3EGa2qm51RAnPMtmGuq-Y0TFlRt4dIHiJ7znZTNgGMeCR_xLxeOl6EVMwoi/exec';
-const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString()}, datos))}).catch(() => {}); } catch (e) {} };
+const SB_RPC = 'https://wgouyeruqaersmvcjuyv.supabase.co/rest/v1/rpc/recibir_consulta_web';
+const SB_PUB = 'sb_publishable_G3P_NYZONt-G9xbVZQBA1A_eUN0AakN';
+const WEB_TIPO = {Presupuesto: 'presupuesto', Relevamiento: 'relevamiento', Consulta: 'consulta'};
+const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString()}, datos))}).catch(() => {}); } catch (e) {}
+  if (datos.negocio === 'AT') { try { fetch(SB_RPC, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_PUB}, body: JSON.stringify({p: {tipo: datos.web || WEB_TIPO[datos.tipo] || 'consulta', resumen: datos.resumen || datos.detalle || '-', nombre: datos.nombre || datos.cliente || datos.empresa || '', telefono: datos.telefono || '', email: datos.email || '', zona: datos.zona || datos.direccion || ''}})}).catch(() => {}); } catch (e) {} } };
 const waLink = (num, text) => 'https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(text);
 const st = p => p.s <= 0 ? ['no', 'Sin stock · a pedido'] : (p.u === 'm' ? (p.s < 20 ? ['low', 'Quedan ' + p.s + ' m'] : ['ok', 'En stock']) : (p.s <= 2 ? ['low', p.s === 1 ? 'Última unidad' : 'Últimas ' + p.s] : ['ok', 'En stock']));
 const unitTxt = p => p.u === 'm' ? ' / m' : '';
@@ -1277,7 +1281,7 @@ $('qform').addEventListener('submit', e => {
   e.preventDefault();
   if (!need('q-desc', 'Contanos qué necesitás para poder ayudarte.', 'q-note')) return;
   const t = `Hola Adrián Taus! Quiero pedir un presupuesto.\n\nRubro: ${$('q-svc').value}\nPara: ${segVal('q-who').textContent}\nTipo de trabajo: ${segVal('q-kind').textContent}\nZona: ${$('q-zone').value.trim() || '-'}\nTeléfono: ${$('q-tel').value.trim() || '-'}\nEmail: ${$('q-mail').value.trim() || '-'}\n\n${$('q-desc').value.trim() || '(sin descripción)'}\n\n${$('q-name').value.trim() || ''}${$('q-cuit').value.trim() ? '\nCUIT: ' + $('q-cuit').value.trim() : ''}`;
-  saveLead({negocio: 'AT', tipo: 'Presupuesto', cliente: $('q-name').value.trim() || '-', servicio: $('q-svc').value, zona: $('q-zone').value.trim(), cuit: $('q-cuit').value.trim(), detalle: $('q-desc').value.trim(), notas: segVal('q-who').textContent + ' · ' + segVal('q-kind').textContent, telefono: $('q-tel').value.trim(), email: $('q-mail').value.trim()});
+  saveLead({negocio: 'AT', tipo: 'Presupuesto', cliente: $('q-name').value.trim() || '-', servicio: $('q-svc').value, zona: $('q-zone').value.trim(), cuit: $('q-cuit').value.trim(), detalle: $('q-desc').value.trim(), notas: segVal('q-who').textContent + ' · ' + segVal('q-kind').textContent, telefono: $('q-tel').value.trim(), email: $('q-mail').value.trim(), resumen: 'Rubro: ' + $('q-svc').value + ' · Para: ' + segVal('q-who').textContent + ' · Trabajo: ' + segVal('q-kind').textContent + ' · Zona: ' + ($('q-zone').value.trim() || '-') + ' · ' + $('q-desc').value.trim()});
   const a = document.createElement('a'); a.href = waLink(WA_AT, t); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
   $('q-note').style.color = ''; $('q-note').textContent = 'Se abre WhatsApp con el mensaje listo para enviar.';
 });
@@ -1450,7 +1454,7 @@ $('cform').addEventListener('submit', e => {
   if (!need('c-msg', 'Escribí tu mensaje para poder enviarlo.')) return;
   const at = segVal('c-to').dataset.v === 'at';
   const t = `${at ? 'Hola Adrián Taus! Consulta por SERVICIOS.' : 'Hola ATH! Consulta por PRODUCTOS.'}\n\n${$('c-msg').value.trim() || '-'}\n\nNombre: ${$('c-name').value.trim() || '-'}\nLocalidad: ${$('c-zone').value.trim() || '-'}\nTeléfono: ${$('c-tel').value.trim() || '-'}\nEmail: ${$('c-mail').value.trim() || '-'}`;
-  saveLead({negocio: at ? 'AT' : 'ATH', tipo: 'Consulta', nombre: $('c-name').value.trim() || '-', zona: $('c-zone').value.trim() || '-', detalle: $('c-msg').value.trim(), telefono: $('c-tel').value.trim(), email: $('c-mail').value.trim()});
+  saveLead({negocio: at ? 'AT' : 'ATH', tipo: 'Consulta', nombre: $('c-name').value.trim() || '-', zona: $('c-zone').value.trim() || '-', detalle: $('c-msg').value.trim(), telefono: $('c-tel').value.trim(), email: $('c-mail').value.trim(), resumen: $('c-msg').value.trim()});
   openWA(at ? WA_AT : WA_ATH, t);
 });
 
@@ -1477,10 +1481,10 @@ const plan = () => {
   const sel = [...$('p-areas').querySelectorAll('input:checked')].map(i => AREAS.find(a => a[0] === i.value));
   const f = segVal('p-freq'), n = +f.dataset.n, step = 12 / n;
   $('pout').innerHTML = `<h3>${n} visitas al año · ${f.textContent.toLowerCase()}</h3><div class="cal">${MES.map((m, i) => `<div class="${i % step === 0 ? 'on' : ''}">${m}</div>`).join('')}</div>${sel.length ? `<div class="pgrid">${sel.map(a => `<div class="grp"><b>${a[1]}</b><ul>${a[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>` : '<p>Elegí al menos un área.</p>'}<button class="btn y" type="button" id="planSend" ${sel.length ? '' : 'disabled'}>Pedir propuesta por WhatsApp</button>`;
-  const b = $('planSend'); if (b) b.addEventListener('click', () => { saveLead({negocio: 'AT', tipo: 'Consulta', nombre: $('p-co').value.trim() || '-', zona: $('p-zone').value.trim() || '-', detalle: 'Plan de mantenimiento preventivo · Áreas: ' + sel.map(a => a[1]).join(', ') + ' · Frecuencia: ' + f.textContent + ' (' + n + ' visitas al año)'}); openWA(WA_AT, `Hola Adrián Taus! Quiero una propuesta de MANTENIMIENTO PREVENTIVO.\n\nÁreas: ${sel.map(a => a[1]).join(', ')}\nFrecuencia: ${f.textContent} (${n} visitas al año)\nEmpresa: ${$('p-co').value.trim() || '-'}\nLocalidad: ${$('p-zone').value.trim() || '-'}`); });
+  const b = $('planSend'); if (b) b.addEventListener('click', () => { saveLead({negocio: 'AT', tipo: 'Consulta', nombre: $('p-co').value.trim() || '-', zona: $('p-zone').value.trim() || '-', detalle: 'Plan de mantenimiento preventivo · Áreas: ' + sel.map(a => a[1]).join(', ') + ' · Frecuencia: ' + f.textContent + ' (' + n + ' visitas al año)', web: 'plan_mantenimiento'}); openWA(WA_AT, `Hola Adrián Taus! Quiero una propuesta de MANTENIMIENTO PREVENTIVO.\n\nÁreas: ${sel.map(a => a[1]).join(', ')}\nFrecuencia: ${f.textContent} (${n} visitas al año)\nEmpresa: ${$('p-co').value.trim() || '-'}\nLocalidad: ${$('p-zone').value.trim() || '-'}`); });
 };
 $('p-areas').addEventListener('change', plan); $('p-freq').addEventListener('seg', plan); plan();
-$('urgBtn').addEventListener('click', () => { saveLead({negocio: 'AT', tipo: 'Consulta', nombre: '-', zona: '-', detalle: 'URGENTE: botón de urgencia pulsado desde la web'}); openWA(WA_AT, '🚨 URGENTE - Hola Adrián Taus! Tengo una urgencia / se paró la producción.\n\nQué pasó: \nEquipo: \nDirección: \nContacto: \n\n(Te mando foto o video del equipo)'); });
+$('urgBtn').addEventListener('click', () => { saveLead({negocio: 'AT', tipo: 'Consulta', web: 'urgencia', nombre: '-', zona: '-', detalle: 'URGENTE: botón de urgencia pulsado desde la web', resumen: 'URGENTE: botón de urgencia pulsado desde la web (se espera el detalle por WhatsApp)'}); openWA(WA_AT, '🚨 URGENTE - Hola Adrián Taus! Tengo una urgencia / se paró la producción.\n\nQué pasó: \nEquipo: \nDirección: \nContacto: \n\n(Te mando foto o video del equipo)'); });
 
 
 const INSTALL = /Protección|Tableros|Iluminación|Llaves/;
@@ -1678,7 +1682,7 @@ $('rvSend').addEventListener('submit', e => {
   let t = 'Hola Adrián Taus! Les mando un RELEVAMIENTO TÉCNICO para coordinar una visita.\n\n';
   t += `Empresa: ${$('rv-co').value.trim() || '-'}\nDirección: ${$('rv-zone').value.trim() || '-'}\nContacto: ${$('rv-name').value.trim() || '-'}\nTeléfono: ${$('rv-tel').value.trim() || '-'}\nEmail: ${$('rv-mail').value.trim() || '-'}\nDisponibilidad: ${$('rv-when').value.trim() || '-'}\n`;
   items.forEach((it, i) => { const d = RV[it.t]; t += `\nEQUIPO ${i + 1}: ${d.name}${it.v.sym.some(s => d.urg.includes(s)) ? ' (PRIORIDAD ALTA)' : ''}\n`; d.f.forEach(([k, l]) => { if (it.v[k]) t += `• ${l}: ${it.v[k]}\n`; }); t += `• Qué le pasa: ${it.v.sym.length ? it.v.sym.map(s => d.s.find(x => x[0] === s)[1]).join(', ') : '-'}\n`; if (it.v.note) t += `• Comentarios: ${it.v.note}\n`; });
-  saveLead({negocio: 'AT', tipo: 'Relevamiento', empresa: $('rv-co').value.trim() || '-', direccion: $('rv-zone').value.trim() || '-', contacto: $('rv-name').value.trim() || '-', disponibilidad: $('rv-when').value.trim() || '-', telefono: $('rv-tel').value.trim(), email: $('rv-mail').value.trim(), equipos: items.map(it => RV[it.t].name).join(', ')});
+  saveLead({negocio: 'AT', tipo: 'Relevamiento', empresa: $('rv-co').value.trim() || '-', direccion: $('rv-zone').value.trim() || '-', contacto: $('rv-name').value.trim() || '-', disponibilidad: $('rv-when').value.trim() || '-', telefono: $('rv-tel').value.trim(), email: $('rv-mail').value.trim(), equipos: items.map(it => RV[it.t].name).join(', '), resumen: 'Empresa: ' + ($('rv-co').value.trim() || '-') + ' · Equipos: ' + items.map(it => RV[it.t].name).join(', ') + ' · Dirección: ' + ($('rv-zone').value.trim() || '-') + ' · Contacto: ' + ($('rv-name').value.trim() || '-') + ' · Disponibilidad: ' + ($('rv-when').value.trim() || '-')});
   t += '\nLes mando fotos de las placas por acá.';
   openWA(WA_AT, t);
 });
