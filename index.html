@@ -1129,7 +1129,7 @@ const SB_RPC = 'https://wgouyeruqaersmvcjuyv.supabase.co/rest/v1/rpc/recibir_con
 const SB_PUB = 'sb_publishable_G3P_NYZONt-G9xbVZQBA1A_eUN0AakN';
 const WEB_TIPO = {Presupuesto: 'presupuesto', Relevamiento: 'relevamiento', Consulta: 'consulta'};
 const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString()}, datos))}).catch(() => {}); } catch (e) {}
-  if (datos.negocio === 'AT') { try { fetch(SB_RPC, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_PUB}, body: JSON.stringify({p: {tipo: datos.web || WEB_TIPO[datos.tipo] || 'consulta', resumen: datos.resumen || datos.detalle || '-', nombre: datos.nombre || datos.cliente || datos.empresa || '', telefono: datos.telefono || '', email: datos.email || '', zona: datos.zona || datos.direccion || ''}})}).catch(() => {}); } catch (e) {} } };
+  if (datos.negocio === 'AT') { try { fetch(SB_RPC, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_PUB}, body: JSON.stringify({p: {tipo: datos.web || WEB_TIPO[datos.tipo] || 'consulta', resumen: datos.resumen || datos.detalle || '-', nombre: datos.nombre || datos.cliente || datos.empresa || '', telefono: datos.telefono || '', email: datos.email || '', zona: datos.zona || datos.direccion || '', codigo: datos.codigo || ''}})}).catch(() => {}); } catch (e) {} } };
 const waLink = (num, text) => 'https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(text);
 const st = p => p.s <= 0 ? ['no', 'Sin stock · a pedido'] : (p.u === 'm' ? (p.s < 20 ? ['low', 'Quedan ' + p.s + ' m'] : ['ok', 'En stock']) : (p.s <= 2 ? ['low', p.s === 1 ? 'Última unidad' : 'Últimas ' + p.s] : ['ok', 'En stock']));
 const unitTxt = p => p.u === 'm' ? ' / m' : '';
@@ -1280,10 +1280,13 @@ const need = (id, msg, noteId) => { const el = $(id); if (el.value.trim().length
 $('qform').addEventListener('submit', e => {
   e.preventDefault();
   if (!need('q-desc', 'Contanos qué necesitás para poder ayudarte.', 'q-note')) return;
+  if (!need('q-tel', 'Dejá un teléfono para poder responderte.', 'q-note')) return;
   const t = `Hola Adrián Taus! Quiero pedir un presupuesto.\n\nRubro: ${$('q-svc').value}\nPara: ${segVal('q-who').textContent}\nTipo de trabajo: ${segVal('q-kind').textContent}\nZona: ${$('q-zone').value.trim() || '-'}\nTeléfono: ${$('q-tel').value.trim() || '-'}\nEmail: ${$('q-mail').value.trim() || '-'}\n\n${$('q-desc').value.trim() || '(sin descripción)'}\n\n${$('q-name').value.trim() || ''}${$('q-cuit').value.trim() ? '\nCUIT: ' + $('q-cuit').value.trim() : ''}`;
-  saveLead({negocio: 'AT', tipo: 'Presupuesto', cliente: $('q-name').value.trim() || '-', servicio: $('q-svc').value, zona: $('q-zone').value.trim(), cuit: $('q-cuit').value.trim(), detalle: $('q-desc').value.trim(), notas: segVal('q-who').textContent + ' · ' + segVal('q-kind').textContent, telefono: $('q-tel').value.trim(), email: $('q-mail').value.trim(), resumen: 'Rubro: ' + $('q-svc').value + ' · Para: ' + segVal('q-who').textContent + ' · Trabajo: ' + segVal('q-kind').textContent + ' · Zona: ' + ($('q-zone').value.trim() || '-') + ' · ' + $('q-desc').value.trim()});
-  const a = document.createElement('a'); a.href = waLink(WA_AT, t); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
-  $('q-note').style.color = ''; $('q-note').textContent = 'Se abre WhatsApp con el mensaje listo para enviar.';
+  const cod = 'AT' + Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, 'X');
+  saveLead({negocio: 'AT', tipo: 'Presupuesto', codigo: cod, cliente: $('q-name').value.trim() || '-', servicio: $('q-svc').value, zona: $('q-zone').value.trim(), cuit: $('q-cuit').value.trim(), detalle: $('q-desc').value.trim(), notas: segVal('q-who').textContent + ' · ' + segVal('q-kind').textContent, telefono: $('q-tel').value.trim(), email: $('q-mail').value.trim(), resumen: 'Rubro: ' + $('q-svc').value + ' · Para: ' + segVal('q-who').textContent + ' · Trabajo: ' + segVal('q-kind').textContent + ' · Zona: ' + ($('q-zone').value.trim() || '-') + ' · ' + $('q-desc').value.trim()});
+  const qn = $('q-note'); qn.style.color = ''; qn.textContent = 'Recibimos tu pedido. Tu código es ' + cod + '. Te respondemos por WhatsApp.';
+  const wa = document.createElement('a'); wa.className = 'btn wa'; wa.href = waLink(WA_AT, t + '\n\nCódigo: ' + cod); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Escribir ahora por WhatsApp';
+  qn.appendChild(document.createTextNode(' ')); qn.appendChild(wa);
 });
 
 /* ===== store facts ===== */
