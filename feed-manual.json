@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "img": "img/feed/genrod-c10.png",
+   "account": "ath.electricidad",
+   "caption": "Interruptor termomagnético Genrod Energy C10",
+   "permalink": "https://www.instagram.com/ath.electricidad/"
+  },
+  {
    "img": "img/feed/preventivo-vs-correctivo.png",
    "account": "adriantaus",
    "caption": "Mantenimiento preventivo vs correctivo",
