@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "img": "img/feed/nuevo-local.png",
+   "account": "ath.electricidad",
+   "caption": "Nuevo local: productos eléctricos y electromecánica",
+   "permalink": "https://www.instagram.com/p/DfAa4ybMA5Y/"
+  },
+  {
    "img": "img/feed/genrod-c10.png",
    "account": "ath.electricidad",
    "caption": "Interruptor termomagnético Genrod Energy C10",
