@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "img": "img/feed/preventivo-vs-correctivo.png",
+   "account": "adriantaus",
+   "caption": "Mantenimiento preventivo vs correctivo",
+   "permalink": "https://www.instagram.com/p/DVd_k-2gMf3/"
+  },
+  {
    "img": "img/feed/revisa-instalacion.png",
    "account": "adriantaus",
    "caption": "Revisá la instalación eléctrica de tu comercio",
