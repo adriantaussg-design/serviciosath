@@ -1974,8 +1974,10 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
       : `<button type="button" class="igpost" role="listitem" data-r="${esc(p.r)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"><span class="igcap"><b>${esc(p.tag)}</b>${esc(p.title)}</span></button>`).join('');
   };
   draw(works);
-  fetch('feed.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
-    if (d && Array.isArray(d.posts) && d.posts.length) draw(d.posts.map(p => ({img: p.img, title: p.caption, tag: p.account, href: p.permalink})));
+  const getJson = f => fetch(f + '?v=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([getJson('feed-manual.json'), getJson('feed.json')]).then(([m, a]) => {
+    const list = [...((m && m.posts) || []), ...((a && a.posts) || [])];
+    if (list.length) draw(list.map(p => ({img: p.img, title: p.caption || '', tag: p.account || 'instagram', href: p.permalink})));
   });
   box.addEventListener('click', e => { const b = e.target.closest('button.igpost'); if (b && window.galFilter) window.galFilter(b.dataset.r); });
   const step = dir => { const card = box.querySelector('.igpost'); box.scrollBy({left: dir * ((card ? card.offsetWidth : 260) + 14), behavior: 'smooth'}); };
