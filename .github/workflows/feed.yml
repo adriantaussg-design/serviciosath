@@ -1,0 +1,29 @@
+name: Actualizar feed de Instagram
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Leer publicaciones
+        run: python3 scripts/fetch_feed.py
+        env:
+          IG_TOKEN_ADRIANTAUS: ${{ secrets.IG_TOKEN_ADRIANTAUS }}
+          IG_TOKEN_ATH: ${{ secrets.IG_TOKEN_ATH }}
+      - name: Guardar cambios
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A feed.json img/ig
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar feed de Instagram"
+            git push
+          fi
