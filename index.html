@@ -1970,7 +1970,9 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     ? `<a class="igpost" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="${esc(p.title) || 'Ver publicación'}"><img src="${esc(p.img)}" alt="" loading="lazy"></a>`
     : `<button type="button" class="igpost" data-r="${esc(p.r)}" aria-label="${esc(p.title)}"><img src="${esc(p.img)}" alt="" loading="lazy"></button>`;
   const interleave = list => { const groups = {}; list.forEach(p => (groups[p.tag] = groups[p.tag] || []).push(p));
-    const keys = Object.keys(groups), out = []; for (let i = 0; keys.some(k => groups[k][i]); i++) keys.forEach(k => { if (groups[k][i]) out.push(groups[k][i]); }); return out; };
+    const keys = Object.keys(groups), tagged = [];
+    keys.forEach((k, g) => groups[k].forEach((p, i) => tagged.push({p, key: (i + 0.5) / groups[k].length, g})));
+    return tagged.sort((a, b) => a.key - b.key || a.g - b.g).map(t => t.p); };
   const draw = items => {
     let base = items.slice(); if (!base.length) return;
     let half = []; while (half.length < 8) half = half.concat(base);
