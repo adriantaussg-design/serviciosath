@@ -985,7 +985,6 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
       <div>
         <div class="tools">
           <div class="search"><input id="q" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></div>
-          <label class="tog"><input type="checkbox" id="onlyStock"> Solo en stock</label>
           <select id="sort" aria-label="Ordenar"><option value="cat">Por categoría</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="az">Nombre A-Z</option></select>
         </div>
         <div class="crumb" id="crumb"></div>
@@ -1396,7 +1395,7 @@ const SYN = {termica:['termomag'],termicas:['termomag'],disyuntor:['diferencial'
 const STOPW = new Set(['de','del','la','el','los','las','para','con','y','en','un','una','a','por','mi']);
 const filt = () => {
   const q = norm($('q').value.trim()), words = q ? q.split(/\s+/).filter(w => w && !STOPW.has(w)) : [];
-  let r = P.filter(p => (!fC || p.c === fC) && (!fS || p.sc === fS) && (!$('onlyStock').checked || p.s > 0));
+  let r = P.filter(p => (!fC || p.c === fC) && (!fS || p.sc === fS));
   if (words.length) {
     const hit = (t, w) => t.includes(w) || (SYN[w] || []).some(x => t.includes(x));
     r = r.map(p => { const t = norm(p.n + ' ' + p.b + ' ' + p.sc + ' ' + p.id), tn = norm(p.n); let sc = 0, all = true;
@@ -1427,7 +1426,6 @@ const pickCat = e => { const b = e.target.closest('[data-c]'); if (!b) return; f
 const pickAndClear = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (!b.dataset.c) $('q').value = ''; pickCat(e); if (e.currentTarget.id !== 'mcats') $('catalogo').scrollIntoView({behavior: 'smooth'}); };
 $('rail').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('cathome').addEventListener('click', pickAndClear); $('crumb').addEventListener('click', pickAndClear);
 $('q').addEventListener('input', () => { shown = 24; drawCat(); });
-$('onlyStock').addEventListener('change', () => { shown = 24; drawCat(); });
 $('sort').addEventListener('change', drawCat);
 $('more').addEventListener('click', () => { shown += 24; drawCat(); });
 $('heroSearch').addEventListener('submit', e => { e.preventDefault(); $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if (location.hash === '#catalogo') route(); else location.hash = 'catalogo'; });
@@ -1875,10 +1873,10 @@ const close = () => { win.hidden = true; $('fab').hidden = false; };
 const goTo = h => { if (innerWidth < 700) close(); if (location.hash === h) route(); else location.hash = h; };
 const menu = () => say('¿Qué necesitás?', ['Un servicio técnico', 'Materiales eléctricos', 'Certificado DCI', 'Horarios y ubicación', 'Hablar con una persona'].map(x => btn(x, 'say', x)));
 const searchProducts = text => {
-  const oq = $('q').value, oc = fC, os = fS, ost = $('onlyStock').checked;
-  $('q').value = text; fC = ''; fS = ''; $('onlyStock').checked = false;
+  const oq = $('q').value, oc = fC, os = fS;
+  $('q').value = text; fC = ''; fS = '';
   let r = []; try { r = filt(); } catch (e) {}
-  $('q').value = oq; fC = oc; fS = os; $('onlyStock').checked = ost;
+  $('q').value = oq; fC = oc; fS = os;
   return r;
 };
 const sv = n => svc.find(x => x.t === n);
