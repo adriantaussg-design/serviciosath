@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "img": "img/feed/revisa-instalacion.png",
+   "account": "adriantaus",
+   "caption": "Revisá la instalación eléctrica de tu comercio",
+   "permalink": "https://www.instagram.com/p/Dbd7sKbgOeK/"
+  },
+  {
    "img": "img/feed/por-que-elegirnos.png",
    "account": "adriantaus",
    "caption": "Por qué elegirnos: nuestra gestión",
