@@ -1793,7 +1793,7 @@ const fdate = s => s ? s.split('-').reverse().join('/') : '';
 const waText = (d, code, sent) => [
   'Hola, quiero coordinar la visita para ' + ((d.servicios || []).join(', ') || 'el certificado DCI') + '.' + (code ? ' Código de trámite: ' + code + '.' : ''),
   'Trámite: ' + d.tramite + ' · ' + d.distribuidora + ' · ' + d.suministro + ' · ' + d.tipo_inmueble,
-  'Titular: ' + d.titular_nombre + (sent ? '' : ' · DNI ' + d.titular_dni + (d.titular_cuit ? ' · CUIT ' + d.titular_cuit : '')),
+  'Titular: ' + d.titular_nombre + (sent ? '' : ' (DNI y CUIT: los mando en este chat)'),
   'Dirección: ' + d.direccion + ', ' + d.localidad + (d.partido ? ' (' + d.partido + ')' : ''),
   sent ? '' : (d.nomenclatura_catastral ? 'Nomenclatura catastral: ' + d.nomenclatura_catastral : '') + (d.partida ? ' · Partida: ' + d.partida : '') + (d.numero_cliente ? ' · N° cliente: ' + d.numero_cliente : ''),
   (turnoOk ? 'Turno reservado: ' + lblT(turnoOk) : 'Turno: a coordinar'),
