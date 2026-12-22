@@ -793,6 +793,7 @@ html{overscroll-behavior-y:none}
 .shopinfo .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 .shopinfo h1{font-size:17px;letter-spacing:-.01em}
 .shopinfo .howbuy{margin:0;font-size:13.5px}
+.shipline{display:none;font-weight:700;font-size:13.5px;color:var(--ok);text-decoration:none}
 #catalogo{background:var(--soft);padding-block:20px 40px}
 #v-productos [data-tab]{scroll-margin-top:236px}
 #catalogo .cat{scroll-margin-top:150px}
@@ -824,7 +825,7 @@ html{overscroll-behavior-y:none}
 #catalogo .buy{padding:0 14px 4px}
 #catalogo .note{margin-top:18px}
 @media(max-width:1000px){
- .shopbar .shipbadge{display:none}
+ .shopbar .shipbadge{display:none}.shipline{display:block}
  #catalogo .cat{grid-template-columns:minmax(0,1fr)}
  #mcats:not(:empty){display:flex;margin-bottom:12px}
  .railopen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#141414;color:#ffc22e;font-weight:800;font-size:15px;cursor:pointer}
@@ -846,7 +847,7 @@ html{overscroll-behavior-y:none}
  .subtabs.ath a,.subtabs.ath a:hover{padding:4px;min-height:38px;font-size:12.5px;border-bottom-width:2px!important}
  .shopinfo h1{display:none}
  .shopinfo .howbuy{margin:0;font-size:12px;width:100%}
- #v-productos [data-tab]{scroll-margin-top:290px}
+ #v-productos [data-tab]{scroll-margin-top:320px}
  #catalogo .cat{scroll-margin-top:148px}
  #catalogo{padding-block:14px 28px;padding-inline:12px}
  #catalogo .tools{gap:8px}
@@ -1094,6 +1095,7 @@ html{overscroll-behavior-y:none}
   </div></nav>
   <div class="band shopinfo"><div class="wrap">
     <h1>Productos eléctricos y electromecánicos</h1>
+    <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
     <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
