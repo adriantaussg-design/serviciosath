@@ -1002,6 +1002,19 @@ html{overscroll-behavior-y:none}
  .kmore{-webkit-tap-highlight-color:transparent}
 }
 @media(max-width:345px){.homeb .dgo i{display:none}}
+/* ===== Mis pedidos ===== */
+.mpl{display:inline-flex;align-items:center;gap:6px}.mpl svg{flex:none}
+.mp{max-width:860px;display:grid;gap:16px}.mp .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;display:block}
+#v-mis-pedidos{background:var(--soft)}.mp h1{font-size:32px}.mp h2{font-size:21px}.mp .mut{color:var(--mut)}.mp .sm{font-size:14px}
+.mp form{display:grid;gap:14px;margin-top:16px}.mpin{max-width:460px;width:100%;margin-inline:auto}.mpseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.mpseg .btn[aria-pressed=false]{background:transparent;color:inherit;border:1.5px solid var(--line)}
+.mp .mpp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;width:100%;text-align:left;cursor:pointer;color:inherit}.mpp .est{grid-column:1/-1;font-weight:700;font-size:18px}.mpp:hover{border-color:var(--mut)}
+.mp .ok{color:var(--ok)}.mp .am{color:var(--at2)}.mp .no{color:var(--red)}.mprow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mpit{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.mpit span{flex:1}.mpit>b{white-space:nowrap}.mpit>b:last-child{flex:none}
+.mppasos{list-style:none;margin:18px 0 0;padding:0}.mppasos li{position:relative;padding:0 0 18px 34px}.mppasos li::before{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #b9c0c9}.mppasos li::after{content:"";position:absolute;left:12px;top:24px;bottom:0;width:2px;background:#d5d9de}.mppasos li:last-child{padding-bottom:0}.mppasos li:last-child::after{display:none}.mppasos .si::before{background:var(--ok);border-color:var(--ok)}.mppasos .si::after{background:var(--ok)}.mppasos li:not(.si){color:var(--mut)}
+.mpsw{display:flex;align-items:center;gap:12px}.mpsw input{width:22px;height:22px;flex:none}.mperr{color:var(--red);font-weight:600}.mpnota{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:12px}
+.dok{padding:20px 0;display:grid;gap:12px}.dok h3{font-size:22px}
+@media(max-width:600px){.mpl span{display:none}.tabs a{flex:none}.tabs a.mpl{padding-inline:7px}}
+@media(max-width:389px){.tabs a,.cartbtn{padding-inline:5px!important}.tabs a.mpl{padding-inline:4px!important}}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1010,6 +1023,7 @@ html{overscroll-behavior-y:none}
     <a href="#" data-v="home" class="hm">Inicio</a>
     <a href="#servicios" data-v="servicios">Servicios</a>
     <a href="#productos" data-v="productos">Productos</a>
+    <a href="#mis-pedidos" data-v="mis-pedidos" class="mpl" aria-label="Mis pedidos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mis pedidos</span></a>
     <button class="cartbtn" id="openCart" type="button"><span class="lg">Presupuesto</span><span class="sm2">Pedido</span> <b id="ncart">0</b></button>
   </div>
 </div></nav>
@@ -1242,7 +1256,7 @@ html{overscroll-behavior-y:none}
   <div class="band shopinfo"><div class="wrap">
     <h1>Productos eléctricos y electromecánicos</h1>
     <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
-    <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
+    <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Confirmá tu pedido</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
     <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.<span class="ilunote"> Imágenes ilustrativas.</span></p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
@@ -1323,11 +1337,14 @@ html{overscroll-behavior-y:none}
       <p class="addr">Av. Hipólito Yrigoyen 30500<br>Alejandro Korn, Provincia de Buenos Aires</p>
       <div><span class="open" id="openNow"></span>
       <dl class="hours" style="margin-top:10px"><dt>Lunes a viernes</dt><dd>7 a 17 h</dd><dt>Sábados</dt><dd>8 a 15 h</dd><dt>Domingos y feriados</dt><dd>8 a 12 h</dd></dl></div>
-      <div class="ship"><b>Envío gratis a San Vicente y Alejandro Korn</b><span>Armá tu pedido y elegí "Envío a domicilio" al mandarlo por WhatsApp.</span></div>
+      <div class="ship"><b>Envío gratis a San Vicente y Alejandro Korn</b><span>Armá tu pedido y elegí "Envío a domicilio" al confirmarlo.</span></div>
       <div class="chips"><a class="btn" href="https://www.google.com/maps/place/ATH+Electricidad+y+Electromecanica/@-34.9949032,-58.380961,17z/data=!3m1!4b1!4m6!3m5!1s0x95bd2da6345e0063:0xbbd8f2c179c2502c!8m2!3d-34.9949076!4d-58.3783861!16s%2Fg%2F11z_rmc16s" target="_blank" rel="noopener">Cómo llegar</a><a class="btn o" href="#catalogo">Ver catálogo</a></div>
     </div>
   </div></section>
 </main>
+
+<!-- MIS PEDIDOS (ATH) -->
+<main id="v-mis-pedidos" hidden><section class="band"><div class="wrap mp" id="mp"></div></section></main>
 
 <section class="band homeonly igband" id="instagram"><div class="wrap igrow">
   <div><h2>Seguinos en Instagram</h2><p>Trabajos terminados y novedades del local.</p></div>
@@ -1393,14 +1410,14 @@ html{overscroll-behavior-y:none}
   <form class="botform" id="botform"><input id="botin" type="text" maxlength="200" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Escribí tu consulta"><button class="btn sm" type="submit">Enviar</button></form>
 </section>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Tu presupuesto">
-  <header><div><h3>Tu presupuesto</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
+  <header><div><h3>Tu pedido</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
   <div class="dbody" id="dbody"></div>
   <div class="dfoot" id="dfoot">
     <div class="tot"><span>Total estimado</span><b id="dtot">$0</b></div>
     <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
     <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
     <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis en San Vicente y Alejandro Korn)</option></select></div><div class="field"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
-    <button class="btn wa" type="button" id="send">Enviar pedido por WhatsApp</button>
+    <button class="btn y" type="button" id="send">Confirmar pedido</button><p class="note" style="margin:0">No se paga ahora. ATH revisa stock y precio, y te confirma el total.</p>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="link" type="button" id="copy">Copiar el pedido</button><button class="link" type="button" id="clear">Vaciar</button></div>
   </div>
 </aside>
@@ -1548,12 +1565,29 @@ document.addEventListener('change', e => {
   const i = e.target.closest('[data-ci]');
   if (i) { const v = Math.max(0, Math.round(+i.value || 0)); if (v) cart[i.dataset.ci] = v; else delete cart[i.dataset.ci]; save(); drawCart(); }
 });
-const openCart = () => { $('drawer').hidden = false; $('scrim').hidden = false; $('cbar').hidden = true; $('closeCart').focus(); };
+const openCart = () => { $('dfoot').hidden = false; drawCart(); MP.completar(); $('drawer').hidden = false; $('scrim').hidden = false; $('cbar').hidden = true; $('closeCart').focus(); };
 const closeCart = () => { $('drawer').hidden = true; $('scrim').hidden = true; drawCart(); };
 ['openCart', 'openCart2', 'openCart3'].forEach(id => $(id).addEventListener('click', openCart));
 $('closeCart').addEventListener('click', closeCart); $('scrim').addEventListener('click', closeCart);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeCart(); });
-$('send').addEventListener('click', () => { saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: $('o-name').value.trim() || '-', telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
+$('send').addEventListener('click', async () => {
+  const nombre = $('o-name').value.trim(), telefono = $('o-tel').value.trim(), email = $('o-mail').value.trim();
+  if (nombre.length < 2) { toast('Escribí tu nombre'); $('o-name').focus(); return; }
+  if (telefono.replace(/\D/g, '').length < 8) { toast('Escribí tu teléfono con característica'); $('o-tel').focus(); return; }
+  if (email && !$('o-mail').checkValidity()) { toast('Revisá el email'); $('o-mail').focus(); return; }
+  const b = $('send'); b.disabled = true; b.textContent = 'Enviando…';
+  const items = Object.keys(cart).map(id => { const p = byId[id]; return {codigo: p.id, nombre: p.n + (p.b ? ' ' + p.b : ''), unidad: p.u === 'm' ? 'm' : 'u', cantidad: cart[id], precio: p.p || 0, a_pedido: p.s < cart[id]}; });
+  let ped = null;
+  try { ped = await MP.crear({nombre, telefono, email, tipo: $('o-type').value, entrega: /^Env/.test($('o-del').value) ? 'envio' : 'retiro', localidad: $('o-zone').value.trim(), items}); } catch (e) {}
+  const texto = msg() + (ped ? `\nPedido web: ATH-${ped.numero}` : ''), wa = waLink(WA_ATH, texto);
+  saveLead({negocio: 'ATH', tipo: 'Pedido', nombre, telefono, email, detalle: texto});
+  b.textContent = 'Confirmar pedido'; b.disabled = false;
+  if (ped) { cart = {}; save(); drawCart(); }
+  $('dfoot').hidden = true; $('dsum').textContent = '';
+  // Si el sistema no responde, el pedido sale por WhatsApp como siempre.
+  $('dbody').innerHTML = ped ? `<div class="dok"><h3>¡Recibimos tu pedido!</h3><p>Tu número es <b>ATH-${esc(ped.numero)}</b>. Ahora revisamos stock y precio, y te avisamos cuando esté confirmado. Todavía no hace falta que vengas.</p><a class="btn y" href="#pedido=${esc(ped.clave)}" data-close>Ver mi pedido</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Mandarlo también por WhatsApp</a></div>`
+    : `<div class="dok"><h3>Falta un paso</h3><p>No pudimos registrar el pedido en la página. Mandalo por WhatsApp y lo tomamos igual.</p><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a><button class="btn o" type="button" data-close>Volver</button></div>`;
+});
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); toast('Pedido copiado'); } catch (e) { toast('No se pudo copiar'); } });
 let clearT; $('clear').addEventListener('click', () => { const b = $('clear'); if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = '¿Vaciar todo? Tocá de nuevo'; clearT = setTimeout(() => { delete b.dataset.ok; b.textContent = 'Vaciar'; }, 3000); return; } clearTimeout(clearT); delete b.dataset.ok; b.textContent = 'Vaciar'; cart = {}; save(); drawCart(); toast('Pedido vaciado'); });
 
@@ -2407,8 +2441,142 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     });
   },2500);
 })();
+/* ===== MIS PEDIDOS: cuentas y seguimiento de ATH =====
+   Base propia de ATH. La clave es pública: los permisos los controla la base (web-pedidos/*.sql). */
+const MP = (() => {
+  const BASE = 'https://kkysubxfitsyvxevebnc.supabase.co', PUB = 'sb_publishable_rNgiB1RtWT1oFibri4nQcQ_fHLA21b8';
+  const VUELTA = 'https://serviciosath.com.ar/';
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let ses = leer('ath-cuenta', null), cuenta = null, lista = null, modo = 'entrar', turno = 0, renovando = null;
+  const fecha = f => { const [a, m, d] = f.split('-'); return +d + '/' + +m; };
+  const dia = t => new Date(t).toLocaleDateString('es-AR', {timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'numeric', year: 'numeric'});
+  const pedir = async (ruta, datos, op = {}) => {
+    let r;
+    try { r = await fetch(BASE + ruta, {method: op.metodo || 'POST', signal: AbortSignal.timeout(op.espera || 15000), headers: {apikey: PUB, 'Content-Type': 'application/json', ...(op.token ? {Authorization: 'Bearer ' + op.token} : {})}, body: JSON.stringify(datos || {})}); }
+    catch (e) { throw new Error('No pudimos conectarnos. Revisá internet y probá de nuevo.'); }
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+    if (!r.ok) { const e = new Error((j && (j.message || j.msg || j.error_description)) || 'No se pudo completar. Probá de nuevo.'); e.cod = j && (j.error_code || j.code); e.st = r.status; throw e; }
+    return j;
+  };
+  const abrir = j => { ses = {a: j.access_token, r: j.refresh_token, v: Date.now() + (+j.expires_in || 3600) * 1000}; guardar('ath-cuenta', ses); };
+  const cerrar = () => { ses = null; cuenta = null; lista = null; guardar('ath-cuenta', null); };
+  const token = async () => {
+    if (!ses) return null;
+    if (ses.v - Date.now() < 60000) {
+      renovando = renovando || pedir('/auth/v1/token?grant_type=refresh_token', {refresh_token: ses.r}).then(abrir).finally(() => { renovando = null; });
+      try { await renovando; } catch (e) { if (e.st >= 400 && e.st < 500) { cerrar(); return null; } throw e; }
+    }
+    return ses && ses.a;
+  };
+  const rpc = async (f, datos, op = {}) => {
+    const t = await token();
+    try { return await pedir('/rest/v1/rpc/' + f, datos, {...op, token: t}); }
+    catch (e) { if (e.st === 401 && t) { cerrar(); e.message = 'Se venció la sesión. Entrá de nuevo.'; } throw e; }
+  };
+  const ERR = {invalid_credentials: 'El mail o la contraseña no coinciden.', email_not_confirmed: 'Falta confirmar tu mail. Buscá el mensaje que te mandamos y tocá el link.', weak_password: 'Elegí una contraseña más larga, de 8 caracteres o más.', user_already_exists: 'Ese mail ya tiene cuenta. Entrá con tu contraseña.', over_email_send_rate_limit: 'Mandamos muchos mails seguidos. Probá de nuevo en un rato.', over_request_rate_limit: 'Hubo muchos intentos seguidos. Esperá unos minutos.', same_password: 'Elegí una contraseña distinta a la anterior.', email_address_invalid: 'Revisá el mail.'};
+  const decir = e => ERR[e.cod] || e.message;
+
+  /* Pedidos hechos en este dispositivo, para quien compra sin cuenta. */
+  const propios = () => leer('ath-pedidos', []);
+  const crear = async p => { const r = await rpc('crear_pedido', {p}, {espera: 9000}); guardar('ath-pedidos', [r.clave, ...propios()].slice(0, 20)); lista = null; return r; };
+  const completar = async () => {
+    if (!ses) return;
+    try { cuenta = cuenta || await rpc('mi_cuenta'); if (!cuenta) return; [['o-name', cuenta.nombre], ['o-tel', cuenta.telefono], ['o-mail', cuenta.email]].forEach(([i, v]) => { if (!$(i).value && v) $(i).value = v; }); } catch (e) {}
+  };
+
+  const caja = h => { $('mp').innerHTML = h; };
+  const campo = (id, t, x) => `<div class="field"><label for="${id}">${t}</label><input id="${id}" ${x} required></div>`;
+  const FORM = {
+    entrar: ['Entrar', () => campo('mp-mail', 'Mail', 'type="email" autocomplete="username" maxlength="120"') + campo('mp-pass', 'Contraseña', 'type="password" autocomplete="current-password"')],
+    crear: ['Crear mi cuenta', () => campo('mp-nom', 'Nombre y apellido', 'autocomplete="name" minlength="2" maxlength="120"') + campo('mp-tel', 'WhatsApp', 'type="tel" autocomplete="tel" maxlength="30" placeholder="Con característica"') + campo('mp-mail', 'Mail', 'type="email" autocomplete="username" maxlength="120"') + campo('mp-pass', 'Contraseña (8 caracteres o más)', 'type="password" autocomplete="new-password" minlength="8"') + '<p class="sm mut">Usamos tus datos solo para tus pedidos en ATH. Para corregirlos o borrar tu cuenta, escribinos por WhatsApp.</p>'],
+    olvido: ['Mandarme el mail', () => '<p>Escribí tu mail y te mandamos un link para elegir otra contraseña.</p>' + campo('mp-mail', 'Mail', 'type="email" autocomplete="username" maxlength="120"')],
+    nueva: ['Guardar contraseña', () => '<p>Elegí tu contraseña nueva.</p>' + campo('mp-pass', 'Contraseña (8 caracteres o más)', 'type="password" autocomplete="new-password" minlength="8"')]
+  };
+  const acceso = (nota, mal) => {
+    const [boton, campos] = FORM[modo], dosBotones = modo === 'entrar' || modo === 'crear';
+    caja(`<div class="card mpin"><h1>Mis pedidos</h1><p class="mut" style="margin-top:8px">Mirá tus compras en ATH y en qué estado está cada una.</p>${dosBotones ? `<div class="mpseg"><button class="btn" type="button" data-mp="crear" aria-pressed="${modo === 'crear'}">Crear cuenta</button><button class="btn" type="button" data-mp="entrar" aria-pressed="${modo === 'entrar'}">Ya tengo cuenta</button></div>` : ''}
+      <p id="mp-aviso" role="alert" class="${mal ? 'mperr' : 'mpnota'}" ${nota ? '' : 'hidden'} style="margin-top:14px">${esc(nota || '')}</p>
+      <form id="mp-form">${campos()}<button class="btn y" type="submit">${boton}</button></form>${modo === 'entrar' ? '<p style="margin-top:14px"><button class="link" type="button" data-mp="olvido">Olvidé mi contraseña</button></p>' : modo === 'olvido' ? '<p style="margin-top:14px"><button class="link" type="button" data-mp="entrar">Volver</button></p>' : ''}</div><div id="mp-locales"></div>`);
+    if (dosBotones) locales();
+  };
+  const color = p => p.estado === 'cancelado' ? 'no' : p.estado === 'listo' || p.estado === 'entregado' ? 'ok' : 'am';
+  const titulo = p => p.estado === 'listo' && p.entrega === 'envio' ? 'Listo para la entrega' : p.titulo;
+  const total = p => p.total_final ?? p.total_estimado;
+  const fila = p => `<button class="card mpp" type="button" data-ped="${esc(p.clave)}"><span class="est ${color(p)}">${esc(titulo(p))}</span><span>${esc(p.items[0].nombre)}${p.items.length > 1 ? ` y ${p.items.length - 1} más` : ''}</span><b>${money(total(p))}</b><span class="sm mut">ATH-${esc(p.numero)} · ${dia(p.creado)}${p.estado === 'listo' && p.entrega !== 'envio' && p.vence ? ' · Retiralo hasta el ' + fecha(p.vence) : ''}</span></button>`;
+  const locales = async () => {
+    const cs = propios().slice(0, 5); if (!cs.length) return; const n = turno;
+    const ps = (await Promise.all(cs.map(c => rpc('ver_pedido', {p_clave: c}).then(p => p && {...p, clave: c}).catch(() => null)))).filter(Boolean);
+    if (n === turno && ps.length && $('mp-locales')) $('mp-locales').innerHTML = `<div class="mp"><h2>Pedidos hechos en este dispositivo</h2>${ps.map(fila).join('')}</div>`;
+  };
+  const verLista = async () => {
+    const n = ++turno; if (!lista) caja('<h1>Mis pedidos</h1><p class="mut">Buscando tus pedidos…</p>');
+    try {
+      cuenta = await rpc('mi_cuenta'); lista = await rpc('mis_pedidos'); if (n !== turno) return;
+      caja(`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1>Mis pedidos</h1><button class="link" type="button" data-mp="salir">Salir</button></div>${lista.map(fila).join('') || '<div class="card"><p>Todavía no tenés pedidos.</p><p style="margin-top:12px"><a class="btn y" href="#catalogo">Ver productos</a></p></div>'}
+        <div class="card"><h2>Mis datos</h2><form id="mp-datos">${campo('mp-nom', 'Nombre y apellido', `autocomplete="name" minlength="2" maxlength="120" value="${esc(cuenta.nombre)}"`)}${campo('mp-tel', 'WhatsApp', `type="tel" autocomplete="tel" maxlength="30" value="${esc(cuenta.telefono)}"`)}<label class="mpsw"><input type="checkbox" id="mp-avisos" ${cuenta.avisos_mail ? 'checked' : ''}> Avisarme por mail cuando cambie un pedido</label><p class="sm mut">Tu mail: ${esc(cuenta.email)}</p><button class="btn o" type="submit">Guardar</button></form></div>`);
+    } catch (e) { if (n !== turno) return; if (!ses) { modo = 'entrar'; acceso(decir(e), 1); } else caja(`<h1>Mis pedidos</h1><p class="mperr" role="alert">${esc(decir(e))}</p><p><button class="btn o" type="button" data-mp="lista">Probar de nuevo</button></p>`); }
+  };
+  const PASOS = [['recibido', 'Recibido'], ['confirmado', 'Confirmado'], ['preparacion', 'En preparación'], ['listo', ''], ['entregado', 'Entregado']];
+  const verUno = async clave => {
+    const n = ++turno; caja('<p class="mut">Buscando el pedido…</p>');
+    let p; try { p = await rpc('ver_pedido', {p_clave: clave}); } catch (e) { if (n === turno) caja(`<p class="mperr" role="alert">${esc(decir(e))}</p><p><a class="btn o" href="#mis-pedidos">Mis pedidos</a></p>`); return; }
+    if (n !== turno) return;
+    if (!p) { caja('<h1>No encontramos ese pedido</h1><p>Revisá que el link esté completo, o escribinos por WhatsApp.</p><p><a class="btn o" href="#mis-pedidos">Mis pedidos</a></p>'); return; }
+    const k = PASOS.findIndex(x => x[0] === p.estado), listo = p.estado === 'listo', envio = p.entrega === 'envio';
+    caja(`<p><a class="btn o sm" href="#mis-pedidos">‹ Mis pedidos</a></p><div class="card"><p class="mut">Pedido ATH-${esc(p.numero)} · ${dia(p.creado)}</p><h1 class="${color(p)}">${esc(titulo(p))}</h1>
+      <p style="margin-top:8px">${listo && envio ? 'Coordinamos la entrega por WhatsApp.' : esc(p.texto)}</p>${listo && !envio ? `${p.vence ? `<p style="margin-top:8px"><b>Te lo guardamos hasta el ${fecha(p.vence)}.</b></p>` : ''}<p style="margin-top:8px">${esc(p.direccion)}<br>${esc(p.horario)}</p><p style="margin-top:8px">Al llegar, decinos tu número de pedido. También puede retirarlo otra persona con ese número y tu nombre.</p>` : ''}
+      ${p.mensaje ? `<p class="mpnota">${esc(p.mensaje)}</p>` : ''}
+      ${k < 0 ? '' : `<ol class="mppasos">${PASOS.map((x, i) => `<li class="${i <= k ? 'si' : ''}"><b>${x[1] || (envio ? 'Listo para la entrega' : 'Listo para retirar')}</b></li>`).join('')}</ol>`}
+      <div class="mprow">${listo && !envio ? `<button class="btn y" type="button" data-mp="dias" ${p.pide_mas_dias ? 'disabled' : ''}>${p.pide_mas_dias ? 'Ya pediste más días' : 'Necesito más días'}</button>` : ''}<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(WA_ATH, `Hola ATH, les escribo por mi pedido ATH-${p.numero}.`))}">Escribir por WhatsApp</a>${p.estado === 'recibido' ? '<button class="btn o no" type="button" data-mp="cancelar">Cancelar pedido</button>' : ''}</div></div>
+      <div class="card"><h2>Productos</h2>${p.items.map(i => `<div class="mpit"><span>${esc((+i.cantidad).toLocaleString('es-AR'))}${i.unidad === 'm' ? ' m de ' : ' × '}${esc(i.nombre)}${i.a_pedido ? `<br><span class="sm mut">A pedido${i.llega ? ', llega el ' + fecha(i.llega) : ''}</span>` : ''}</span><b>${+i.precio ? money(i.cantidad * i.precio) : 'Consultar'}</b></div>`).join('')}<div class="mpit" style="border:0"><b>${p.total_final != null ? 'Total final' : 'Total estimado'}</b><b>${money(total(p))}</b></div></div>`);
+  };
+  const deHash = () => (location.hash.match(/^#pedido=([0-9a-f]{64})$/) || [])[1];
+  const ver = () => { const c = deHash(); if (c) return verUno(c); if (/^#pedido=/.test(location.hash)) return verUno('-'); if (ses && modo !== 'nueva') return verLista(); ++turno; acceso(); };
+
+  /* Al volver desde el link del mail (confirmar cuenta o cambiar contraseña). */
+  const vuelta = () => {
+    const h = location.hash.slice(1); if (!/^(access_token|error|error_code)=/.test(h)) return;
+    const q = new URLSearchParams(h); history.replaceState(null, '', location.pathname + '#mis-pedidos');
+    if (q.get('access_token')) { abrir(Object.fromEntries(q)); if (q.get('type') === 'recovery') modo = 'nueva'; }
+    else setTimeout(() => { if (!ses) acceso('Ese link ya venció o ya se usó. Entrá con tu contraseña o pedí uno nuevo.', 1); }, 0);
+  };
+
+  $('mp').addEventListener('submit', async e => {
+    e.preventDefault(); const b = e.target.querySelector('[type=submit]'); if (b.disabled) return; b.disabled = true;
+    const v = i => ($(i) ? $(i).value : '').trim(), mail = v('mp-mail'), pass = $('mp-pass') ? $('mp-pass').value : '';
+    const mal = t => { const a = $('mp-aviso'); if (a) { a.className = 'mperr'; a.textContent = t; a.hidden = false; } else toast(t); };
+    try {
+      if (e.target.id === 'mp-datos') { await rpc('guardar_cuenta', {p_nombre: v('mp-nom'), p_telefono: v('mp-tel'), p_avisos: $('mp-avisos').checked}); toast('Datos guardados'); }
+      else if (modo === 'entrar') { abrir(await pedir('/auth/v1/token?grant_type=password', {email: mail, password: pass})); await verLista(); }
+      else if (modo === 'crear') {
+        if (v('mp-tel').replace(/\D/g, '').length < 8) throw new Error('Escribí tu WhatsApp con característica.');
+        const j = await pedir('/auth/v1/signup?redirect_to=' + encodeURIComponent(VUELTA), {email: mail, password: pass, data: {nombre: v('mp-nom'), telefono: v('mp-tel')}});
+        if (j && j.access_token) { abrir(j); await verLista(); } else { modo = 'entrar'; acceso(`Te mandamos un mail a ${mail}. Tocá el link para confirmar tu cuenta y después entrá. Si no lo ves, mirá en correo no deseado.`); }
+      }
+      else if (modo === 'olvido') { await pedir('/auth/v1/recover?redirect_to=' + encodeURIComponent(VUELTA), {email: mail}); modo = 'entrar'; acceso('Si ese mail tiene cuenta, en unos minutos te llega un link para elegir otra contraseña.'); }
+      else if (modo === 'nueva') { await pedir('/auth/v1/user', {password: pass}, {metodo: 'PUT', token: await token()}); modo = 'entrar'; toast('Contraseña guardada'); await verLista(); }
+    } catch (x) { mal(decir(x)); }
+    b.disabled = false;
+  });
+  $('mp').addEventListener('click', async e => {
+    const f = e.target.closest('[data-ped]'); if (f) { location.hash = 'pedido=' + f.dataset.ped; return; }
+    const b = e.target.closest('[data-mp]'); if (!b) return; const a = b.dataset.mp, c = deHash();
+    if (FORM[a]) { modo = a; ++turno; acceso(); $('mp-form').querySelector('input').focus(); }
+    if (a === 'lista') verLista();
+    if (a === 'salir') { const t = ses && ses.a; cerrar(); modo = 'entrar'; ++turno; acceso(); if (t) pedir('/auth/v1/logout?scope=local', null, {token: t}).catch(() => {}); }
+    if (a === 'cancelar' && !b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Tocá de nuevo para cancelar'; return; }
+    if (a === 'cancelar' || a === 'dias') {
+      b.disabled = true;
+      try { const ok = await rpc(a === 'dias' ? 'pedir_mas_dias' : 'cancelar_mi_pedido', {p_clave: c}); await verUno(c); toast(!ok ? 'El pedido cambió de estado. Mirá cómo quedó.' : a === 'dias' ? 'Listo, ATH te confirma la fecha nueva' : 'Pedido cancelado'); }
+      catch (x) { toast(decir(x)); b.disabled = false; }
+    }
+  });
+  return {ver, crear, completar, vuelta};
+})();
+
 /* ===== routing ===== */
-const views = ['home', 'servicios', 'productos', 'dci'];
+const views = ['home', 'servicios', 'productos', 'dci', 'mis-pedidos'];
 let cur = 'home';
 // Al recargar (por ejemplo, tirando la página hacia abajo) mostrar siempre el principio, con el logo y el título enteros
 try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -2421,12 +2589,12 @@ const setTab = (v, t) => {
   m.querySelectorAll('.subtabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? 'true' : 'false'));
 };
 const route = () => {
-  const h = location.hash.slice(1);
+  const h = /^pedido=/.test(location.hash.slice(1)) ? 'mis-pedidos' : location.hash.slice(1);
   let v = views.includes(h) ? h : 'home', el = null;
   if (h && !views.includes(h)) { el = document.getElementById(h); const m = el && el.closest('main'); v = m ? m.id.slice(2) : cur; }
-  if (v !== cur && v !== 'home') contactTo(v === 'productos' ? 'ath' : 'at');
+  if (v !== cur && v !== 'home') contactTo(v === 'productos' || v === 'mis-pedidos' ? 'ath' : 'at');
   cur = v;
-  document.title = {home: 'Adrián Taus y ATH', servicios: 'Servicios técnicos · Adrián Taus', productos: 'Productos eléctricos · ATH', dci: 'Certificado DCI · Adrián Taus'}[v] || 'Adrián Taus y ATH';
+  document.title = {home: 'Adrián Taus y ATH', servicios: 'Servicios técnicos · Adrián Taus', productos: 'Productos eléctricos · ATH', dci: 'Certificado DCI · Adrián Taus', 'mis-pedidos': 'Mis pedidos · ATH'}[v] || 'Adrián Taus y ATH';
   views.forEach(x => $('v-' + x).hidden = x !== v);
   document.querySelectorAll('.homeonly').forEach(x => x.hidden = v !== 'home');
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
@@ -2434,9 +2602,10 @@ const route = () => {
   if (DEFT[v]) setTab(v, sec ? sec.dataset.tab : (views.includes(h) ? DEFT[v] : curT[v]));
   if (el && !reloaded) el.scrollIntoView(); else window.scrollTo(0, 0);
   reloaded = false;
+  if (v === 'mis-pedidos') MP.ver();
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && a.getAttribute('href').length > 1) { e.preventDefault(); route(); } });
-window.addEventListener('hashchange', route); route();
+MP.vuelta(); window.addEventListener('hashchange', route); route();
 drawCart();
 }
 </script>
