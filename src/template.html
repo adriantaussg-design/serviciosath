@@ -879,6 +879,48 @@ html{overscroll-behavior-y:none}
  .tgrid .tmo{border:0;background:none;padding:0;font-size:12.5px}
  .tgrid .tb .tq{font-size:12.5px}
 }
+/* v8 celular: tarjetas chicas, inicio corto, un boton flotante, formularios por pasos */
+.mq,.kmore,.wztop,.wznav,.wzhint{display:none}
+.fabmenu em{font-style:normal}
+@media(max-width:600px){
+ #catalogo .prod{gap:4px;padding-bottom:6px;align-content:start;grid-template-rows:auto 1fr auto}
+ #catalogo .prod .tileart,.offer .tileart{height:112px;min-height:0;aspect-ratio:auto}
+ #catalogo .prod .tileart img,#catalogo .prod .tileart svg,.offer .tileart img,.offer .tileart svg{height:104px;max-height:104px;object-fit:contain}
+ #catalogo .prod .sku,#catalogo .prod .qty,.offer .qty{display:none}
+ #catalogo .prod .br,.offer .br{font-size:11.5px}
+ #catalogo .prod .nm,.offer .prod .nm{font-size:13.5px;line-height:1.25;min-height:2.5em}
+ #catalogo .prod .pr{font-size:18px}
+ #catalogo .mq,.offer .mq{display:inline}
+ .shopinfo .howbuy,.moretabs,#ofertas .navbtns,.fab>.botbtn{display:none}
+ .offers{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding-bottom:0}
+ .offer{padding:8px;gap:6px;grid-template-rows:auto 1fr auto auto}
+ .offer .off{top:4px;left:4px;font-size:11px;padding:3px 6px}
+ .offer .now{font-size:18px}.offer .buy{padding:0;grid-template-columns:minmax(0,1fr)}
+ .kmore{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+ .kmore::after{content:"+";font-size:22px;color:var(--at2)}.kit.on .kmore::after{content:"−"}
+ .kit:not(.on) ol{display:none}
+ .kit .top{padding:12px 14px;grid-template-columns:minmax(0,1fr) 60px}.kit .body{padding:8px 14px 14px;gap:8px}
+ .homeb{padding-block:24px}.homeb>.wrap{display:flex;flex-direction:column}
+ .ask{margin-bottom:18px}.ask h1{font-size:34px}.ask p{font-size:15px;margin-top:10px}
+ .homeb .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-bottom:12px}
+ .homeb .door{min-height:0;padding:14px 12px;gap:10px;border-radius:14px}
+ .homeb .door .logo img{height:74px}
+ .homeb .dtxt{text-align:center}.homeb .dtxt b{font-size:18px}.homeb .dtxt span{display:none}
+ .homeb .dgo{min-height:44px;font-size:14px;gap:6px;white-space:nowrap}
+ .homeb .dcibar{order:2;width:100%;margin-bottom:0}
+ .wzoff{display:none!important}
+ .wztop{display:grid;gap:6px;margin-bottom:12px;font-size:14px;scroll-margin-top:76px}
+ #rvTop{scroll-margin-top:188px}
+ .wzbar{display:flex;gap:4px}.wzbar i{flex:1;height:5px;border-radius:9px;background:var(--line)}.wzbar i.on{background:var(--ath)}
+ .wznav{display:flex;gap:10px;margin-top:12px}.wznav .btn{flex:1;justify-content:center;min-height:48px}.wznav .btn[data-w="-1"]{flex:0 0 34%}
+ .wzhint{display:block;margin:0}
+ #relevamiento .step i,.dciform legend i{display:none}
+ #rvOut{order:-1}
+ .dciform fieldset+fieldset{border-top:0;padding-top:0}
+ .dciw .dciside{order:2}
+ .kmore{-webkit-tap-highlight-color:transparent}
+}
+@media(max-width:345px){.homeb .dgo i{display:none}}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -948,6 +990,8 @@ html{overscroll-behavior-y:none}
       <p class="note">Tus datos y documentos se guardan de forma privada y solo los usa nuestro equipo para este trámite.</p>
     </aside>
     <form class="qform dciform" id="dciform" novalidate>
+      <div class="wztop full" id="dTop"></div>
+      <p class="note full wzhint" id="dHint">Al final te pedimos fotos del DNI, frente y dorso. Tenelo a mano.</p>
       <fieldset class="full"><legend><i>1</i>Trámite</legend>
         <div class="field full"><label>¿Qué necesitás?</label><div class="seg" id="d-tram"><button type="button" aria-pressed="true">Medidor nuevo</button><button type="button" aria-pressed="false">Aumento de potencia</button><button type="button" aria-pressed="false">Regularización</button><button type="button" aria-pressed="false">Otro</button></div></div>
         <div class="field full"><label>Servicio o documentación <em>*</em> <span class="opt">(podés elegir más de uno)</span></label><div class="seg multi" id="d-srv"><button type="button" aria-pressed="true">Certificado DCI</button><button type="button" aria-pressed="false">Medición de puesta a tierra</button><button type="button" aria-pressed="false">Informe técnico / memoria técnica</button><button type="button" aria-pressed="false">Inspección y ensayo</button></div></div>
@@ -992,6 +1036,7 @@ html{overscroll-behavior-y:none}
       <label class="chk full"><input type="checkbox" id="d-ok"> <span>Acepto que ATH Electricidad use estos datos y documentos solo para gestionar el trámite y el turno (Ley 25.326 de Protección de Datos Personales). Se guardan en forma privada y no se comparten con terceros.</span></label>
       <p class="cuonote full"><b>Hasta 3 cuotas sin interés.</b> Coordinamos la forma de pago cuando agendamos la visita.</p>
       <div class="full dcisend"><button class="btn" type="submit" id="d-send">Enviar solicitud</button><span class="note" style="margin:0" id="d-note" role="status" aria-live="polite"></span></div>
+      <div class="wznav full" id="dNav"></div>
     </form>
     <div class="dcidone" id="dcidone" hidden tabindex="-1">
       <span class="ok" aria-hidden="true">✓</span>
@@ -1047,7 +1092,8 @@ html{overscroll-behavior-y:none}
 
   <section class="band tabp" data-tab="relevamiento" id="relevamiento"><div class="wrap">
     <div class="sub"><div><h2>Relevamiento técnico de tus equipos</h2><p>Cargá cada caldera, equipo de frío, motor o tablero con sus datos y lo que le pasa. Te mostramos qué puede ser, qué mantenimiento necesita y qué tener listo. Nosotros llegamos sabiendo qué vamos a ver.</p></div></div>
-    <div class="rv">
+    <div class="wztop" id="rvTop"></div>
+    <div class="rv" id="rvBox">
       <div class="cin rvf">
         <div class="step"><i>1</i><b>Contanos sobre el equipo</b></div>
         <div class="field"><label>Tipo de equipo</label><div class="seg" id="rvType"><button type="button" aria-pressed="true" data-v="cal">Caldera</button><button type="button" aria-pressed="false" data-v="fri">Equipo de frío</button><button type="button" aria-pressed="false" data-v="mot">Motor / máquina</button><button type="button" aria-pressed="false" data-v="tab">Tablero eléctrico</button></div></div>
@@ -1070,6 +1116,7 @@ html{overscroll-behavior-y:none}
       <div class="field"><label for="rv-when">Disponibilidad para la visita</label><input id="rv-when" placeholder="Ej.: lunes a viernes de 8 a 12"></div><div class="field"><label for="rv-tel">Teléfono / WhatsApp</label><input id="rv-tel" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="rv-mail">Email</label><input id="rv-mail" type="email" autocomplete="email" maxlength="120"></div>
       <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn wa" type="submit" id="rvGo">Enviar por WhatsApp</button><span class="note" style="margin:0">Orientativo: el diagnóstico real lo hace el técnico en la visita.</span></div>
     </form>
+    <div class="wznav" id="rvNav"></div>
   </div></section>
 
   <section class="band tabp" data-tab="presupuesto" id="presupuesto" style="background:var(--soft)"><div class="wrap quote">
@@ -1284,8 +1331,9 @@ html{overscroll-behavior-y:none}
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
 <div class="fab" id="fab">
   <div class="fabmenu" id="fabmenu" hidden>
-    <a id="fabAt" href="#">Adrián Taus · servicios</a>
-    <a id="fabAth" href="#">ATH · productos</a>
+    <a id="fabBot" class="smx" href="#">Asistente virtual</a>
+    <a id="fabAt" href="#"><em class="smx">WhatsApp · </em>Adrián Taus · servicios</a>
+    <a id="fabAth" href="#"><em class="smx">WhatsApp · </em>ATH · productos</a>
   </div>
   <button type="button" class="botbtn" id="botBtn" aria-haspopup="dialog" aria-controls="botwin" aria-label="Abrir el asistente virtual"><span class="botlbl">Asistente</span><span class="botic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span></button>
   <button type="button" id="fabBtn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></button>
@@ -1453,6 +1501,24 @@ const drawSvc = () => { $('svc').innerHTML = svc.map(s => `<article class="card"
 drawSvc();
 $('q-svc').innerHTML = svc.map(s => `<option>${s.t}</option>`).join('');
 $('svc').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('q-svc').value = b.dataset.q; location.hash = 'presupuesto'; setTimeout(() => $('q-desc').focus({preventScroll:true}), 400); });
+// Formularios por pasos: solo en el celular (en computadora el CSS muestra todo junto)
+const wizard = (steps, topEl, navEl, check) => {
+  const all = [...new Set(steps.flat())]; let n = 0;
+  topEl.innerHTML = `<b role="status"></b><span class="wzbar">${steps.map(() => '<i></i>').join('')}</span>`;
+  navEl.innerHTML = '<button class="btn o" type="button" data-w="-1">Atrás</button><button class="btn" type="button" data-w="1">Siguiente</button>';
+  const go = (k, move = true) => {
+    n = Math.max(0, Math.min(steps.length - 1, k));
+    all.forEach(el => el.classList.toggle('wzoff', !steps[n].includes(el)));
+    topEl.firstChild.textContent = `Paso ${n + 1} de ${steps.length}`;
+    [...topEl.lastChild.children].forEach((x, j) => x.classList.toggle('on', j <= n));
+    navEl.firstChild.hidden = n === 0; navEl.lastChild.hidden = n === steps.length - 1;
+    if (move && w.on()) topEl.scrollIntoView({block: 'start'});
+  };
+  const w = {on: () => matchMedia('(max-width:600px)').matches, last: () => n === steps.length - 1, go, next: () => { if (!check || check(steps[n])) go(n + 1); },
+    show: el => { const k = steps.findIndex(st => st.some(x => x.contains(el))); if (k >= 0 && k !== n) go(k); }};
+  navEl.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; if (b.dataset.w === '1') w.next(); else go(n - 1); });
+  go(0, false); return w;
+};
 const seg = id => { $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(c => c.setAttribute('aria-pressed', c === b)); $(id).dispatchEvent(new Event('seg')); }); };
 const segVal = id => $(id).querySelector('[aria-pressed=true]');
 ['q-who', 'q-kind'].forEach(seg);
@@ -1476,7 +1542,7 @@ const inStock = P.filter(p => p.s > 0).length;
 /* ===== offers ===== */
 // Para mostrar el ahorro, completar m con el precio de referencia del mercado (o dejar null)
 const OFERTAS = [{id:'PMTD005',m:null},{id:'CCCU001',m:null},{id:'LLMT006',m:null},{id:'ILIE002',m:null},{id:'ILLT006',m:null},{id:'IVCP003',m:null},{id:'PMMC012',m:null}].filter(o => byId[o.id]);
-const cardBuy = p => `<div class="buy"><div class="qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" min="1" value="${p.u === 'm' ? 10 : 1}" aria-label="${p.u === 'm' ? 'Metros' : 'Cantidad'}">${p.u === 'm' ? '<span class="un">m</span>' : ''}<button type="button" data-step="1" aria-label="Más">+</button></div><button class="add${p.s > 0 ? '' : ' ped'}" type="button" data-add="${esc(p.id)}">${p.s > 0 ? 'Agregar' : 'Pedir'}</button></div>`;
+const cardBuy = p => `<div class="buy"><div class="qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" min="1" value="${p.u === 'm' ? 10 : 1}" aria-label="${p.u === 'm' ? 'Metros' : 'Cantidad'}">${p.u === 'm' ? '<span class="un">m</span>' : ''}<button type="button" data-step="1" aria-label="Más">+</button></div><button class="add${p.s > 0 ? '' : ' ped'}" type="button" data-add="${esc(p.id)}">${p.s > 0 ? 'Agregar' : 'Pedir'}${p.u === 'm' ? '<span class="mq"> 10 m</span>' : ''}</button></div>`;
 $('offers').innerHTML = OFERTAS.map(o => { const p = byId[o.id], d = o.m ? Math.round((1 - p.p / o.m) * 100) : 0, [c, t] = st(p); return `<article class="offer" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}<span class="off">${d > 0 ? '-' + d + '%' : 'Destacado'}</span></div><div class="prod" style="border:0;padding:0;gap:6px;box-shadow:none"><div class="meta" style="padding:0"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div><span class="stock ${c}">${t}</span></div></div><div class="now">${money(p.p)}<small style="font:500 13px Inter;color:var(--mut)">${unitTxt(p)}</small></div>${o.m ? `<div class="mkt">Mercado: <s>${money(o.m)}</s> · <span class="save">ahorrás ${money(o.m - p.p)}</span></div>` : ''}${cardBuy(p)}</article>`; }).join('');
 document.querySelector('#ofertas .navbtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = $('offers'); s.scrollBy({left: +b.dataset.d * s.clientWidth * .8, behavior: 'smooth'}); });
 $('offers').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); $('offers').scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * 240, behavior: 'smooth'}); } });
@@ -1498,8 +1564,8 @@ const KITS = [
  {t:'Comando de motor trifásico', d:'Contactor, guardamotor, selectora y caja estanca para riel DIN.', g:'contactor', it:[['PMCG011',1],['PMCG006',1],['PMCS030',1],['TCGT016',1],['TEBR002',6]]},
  {t:'Electricista: herramientas básicas', d:'Kit de herramientas, comprobador de tensión, pelacables y cinta.', g:'toolcase', it:[['HIHM010',1],['HIIM004',1],['HIHM001',1],['IVCP003',2]]}
 ].map(k => ({...k, it: k.it.filter(([id]) => byId[id])}));
-$('kitlist').innerHTML = KITS.map((k, n) => { const tot = k.it.reduce((t, [id, q]) => t + byId[id].p * q, 0); const miss = k.it.filter(([id, q]) => byId[id].s < q).length; return `<article class="kit"><div class="top"><div><h3>${k.t}</h3><p>${k.d}</p></div><div class="tileart">${art({g:k.g, k:2, n:''})}</div></div><div class="body"><ol>${k.it.map(([id, q]) => { const p = byId[id], ok = p.s >= q; return `<li><span class="d" style="background:${ok ? 'var(--ok)' : 'var(--red)'}" title="${ok ? 'En stock' : 'A pedido'}"></span><span>${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</span><span class="q">${q}${p.u === 'm' ? ' m' : ''}</span></li>`; }).join('')}</ol><span class="stock ${miss ? 'low' : 'ok'}">${miss ? miss + (miss === 1 ? ' producto a pedido' : ' productos a pedido') : 'Todo en stock'}</span><div class="tot"><div><span class="note" style="margin:0">Total del kit</span><br><b>${money(tot)}</b></div><button class="btn y" type="button" data-kit="${n}">Agregar kit</button></div></div></article>`; }).join('');
-$('kitlist').addEventListener('click', e => { const b = e.target.closest('[data-kit]'); if (!b) return; const k = KITS[+b.dataset.kit]; k.it.forEach(([id, q]) => addCart(id, q, true)); toast('Kit agregado: ' + k.t); });
+$('kitlist').innerHTML = KITS.map((k, n) => { const tot = k.it.reduce((t, [id, q]) => t + byId[id].p * q, 0); const miss = k.it.filter(([id, q]) => byId[id].s < q).length; return `<article class="kit"><div class="top"><div><h3>${k.t}</h3><p>${k.d}</p></div><div class="tileart">${art({g:k.g, k:2, n:''})}</div></div><div class="body"><button class="kmore" type="button" aria-expanded="false">Ver qué incluye (${k.it.length} productos)</button><ol>${k.it.map(([id, q]) => { const p = byId[id], ok = p.s >= q; return `<li><span class="d" style="background:${ok ? 'var(--ok)' : 'var(--red)'}" title="${ok ? 'En stock' : 'A pedido'}"></span><span>${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</span><span class="q">${q}${p.u === 'm' ? ' m' : ''}</span></li>`; }).join('')}</ol><span class="stock ${miss ? 'low' : 'ok'}">${miss ? miss + (miss === 1 ? ' producto a pedido' : ' productos a pedido') : 'Todo en stock'}</span><div class="tot"><div><span class="note" style="margin:0">Total del kit</span><br><b>${money(tot)}</b></div><button class="btn y" type="button" data-kit="${n}">Agregar kit</button></div></div></article>`; }).join('');
+$('kitlist').addEventListener('click', e => { const m = e.target.closest('.kmore'); if (m) { const on = m.closest('.kit').classList.toggle('on'); m.setAttribute('aria-expanded', on); return; } const b = e.target.closest('[data-kit]'); if (!b) return; const k = KITS[+b.dataset.kit]; k.it.forEach(([id, q]) => addCart(id, q, true)); toast('Kit agregado: ' + k.t); });
 
 /* ===== cable calculator ===== */
 const SECS = [1.5, 2.5, 4, 6, 10, 16, 25, 35];
@@ -1712,6 +1778,8 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pv').hidden) closePV(); });
 
 $('fabBtn').addEventListener('click', () => { $('fabmenu').hidden = !$('fabmenu').hidden; });
+$('fabBot').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; $('botBtn').click(); });
+document.addEventListener('click', e => { if (!e.target.closest('#fab')) $('fabmenu').hidden = true; });
 $('fabAt').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; openWA(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.'); });
 $('fabAth').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; openWA(WA_ATH, 'Hola ATH! Quiero hacer una consulta por productos.'); });
 
@@ -1874,7 +1942,7 @@ const rvDirty = () => { const v = rvVal(); return v.sym.length || v.note || RV[r
 const rvList = () => {
   $('rvList').innerHTML = rvItems.map((it, i) => `<div class="rvi"><span class="note" style="margin:0">Equipo guardado ${i + 1}</span><b>${esc(rvTitle(it.t, it.v))}</b><span>${it.v.sym.length ? it.v.sym.map(s => RV[it.t].s.find(x => x[0] === s)[1]).join(', ') : 'Sin síntomas marcados'}</span><button class="x2" type="button" data-rm="${i}">Quitar</button></div>`).join('');
   const n = rvItems.length + (rvDirty() ? 1 : 0);
-  $('rvSum').textContent = rvItems.length ? `Vas a enviar ${n} ${n === 1 ? 'equipo' : 'equipos'}: ${rvItems.length === 1 ? 'el que guardaste' : 'los ' + rvItems.length + ' que guardaste'}${rvDirty() ? ' y el que estás cargando arriba' : ''}.` : 'Se envía el equipo que cargaste arriba, con tus datos, en un solo mensaje de WhatsApp.';
+  $('rvSum').textContent = rvItems.length ? `Vas a enviar ${n} ${n === 1 ? 'equipo' : 'equipos'}: ${rvItems.length === 1 ? 'el que guardaste' : 'los ' + rvItems.length + ' que guardaste'}${rvDirty() ? ' y el que estás cargando' : ''}.` : 'Se envía el equipo que cargaste, con tus datos, en un solo mensaje de WhatsApp.';
   $('rvGo').textContent = n > 1 ? `Enviar ${n} equipos por WhatsApp` : 'Enviar por WhatsApp';
 };
 seg('rvType');
@@ -1894,6 +1962,11 @@ $('rvSend').addEventListener('submit', e => {
   openWA(WA_AT, t);
 });
 rvForm(); rvList();
+{
+  const box = $('rvBox'), cin = box.querySelector('.rvf'), [h1, type, fields, syms, com, h2, more, add] = cin.children;
+  const w = wizard([[box, cin, h1, type, fields], [box, cin, syms, com], [box, cin, h2, more, add, $('rvOut')], [$('rvSend')]], $('rvTop'), $('rvNav'));
+  $('rvAdd').addEventListener('click', () => { if (w.on()) w.go(0); });
+}
 
 /* ===== tab icons + "más secciones" ===== */
 const TI = {rubros:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7a4 4 0 0 0-2-2z"/>',relevamiento:'<path d="M9 5h6M9 3h6v4H9zM6 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M8 12l2 2 4-4"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',presupuesto:'<path d="M4 4h16v12H8l-4 4z"/>',catalogo:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',ofertas:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',kits:'<path d="M3 7h18v13H3zM8 7V4h8v3"/>',calculadora:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>','consulta-ath':'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',local:'<path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'};
@@ -2010,20 +2083,35 @@ const done = (code, msg, d, sent) => {
   $('d-wa').href = waLink(WA_AT, waText(d, code, sent));
   $('dcidone').focus(); $('dcidone').scrollIntoView({block: 'center'});
 };
-$('d-new').addEventListener('click', () => { pend = {}; turno = ''; turnoOk = ''; f.reset(); perUI(); $('d-srv').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); loadSlots(); f.querySelectorAll('.up').forEach(u => { u.classList.remove('has', 'bad'); u.querySelector('.upn').textContent = ''; }); note.textContent = ''; $('d-send').disabled = false; $('dcidone').hidden = true; f.hidden = false; f.scrollIntoView(); });
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  const d = data();
+$('d-new').addEventListener('click', () => { pend = {}; turno = ''; turnoOk = ''; f.reset(); perUI(); $('d-srv').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); loadSlots(); f.querySelectorAll('.up').forEach(u => { u.classList.remove('has', 'bad'); u.querySelector('.upn').textContent = ''; }); note.textContent = ''; $('d-send').disabled = false; $('dcidone').hidden = true; f.hidden = false; wz.go(0, false); f.scrollIntoView(); });
+const faltan = d => {
   const miss = [];
   [['d-nom', d.titular_nombre.length >= 3], ['d-dni', d.titular_dni.length >= 6 && d.titular_dni.length <= 12], ['d-tel', d.telefono.replace(/\D/g, '').length >= 6], ['d-dir', d.direccion.length >= 3], ['d-loc', d.localidad.length >= 2]].forEach(([id, ok]) => { if (!ok) { $(id).setAttribute('aria-invalid', 'true'); miss.push(id); } });
   if (!d.servicios.length) { miss.push('d-srv'); $('d-srv').setAttribute('tabindex', '-1'); }
   if (d.tipo_persona !== 'Persona física' && d.razon_social && d.razon_social.length < 2) { $('d-rs').setAttribute('aria-invalid', 'true'); miss.push('d-rs'); }
   if (d.tipo_persona !== 'Persona física' && !d.razon_social) { $('d-rs').setAttribute('aria-invalid', 'true'); miss.push('d-rs'); }
   if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { $('d-mail').setAttribute('aria-invalid', 'true'); miss.push('d-mail'); }
+  return miss;
+};
+const wz = (() => {
+  const sets = [...f.querySelectorAll(':scope > fieldset')], rest = [...f.children].slice([...f.children].indexOf(sets[4])).filter(x => x.id !== 'dNav');
+  return wizard([[sets[0], $('dHint')], [sets[1]], [sets[2]], [sets[3]], rest], $('dTop'), $('dNav'), step => {
+    const bad = faltan(data()), mine = bad.filter(id => step.some(x => x.contains($(id))));
+    bad.filter(id => !mine.includes(id)).forEach(id => $(id).removeAttribute('aria-invalid'));
+    if (!mine.length) return true;
+    toast(mine[0] === 'd-srv' ? 'Elegí al menos un servicio o documentación.' : 'Completá los campos marcados en rojo.'); $(mine[0]).focus(); return false;
+  });
+})();
+// "Enter" o "Ir" en el teclado del celular avanza de paso en lugar de enviar
+f.addEventListener('submit', e => { if (wz.on() && !wz.last()) { e.preventDefault(); e.stopImmediatePropagation(); wz.next(); } }, true);
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = data();
+  const miss = faltan(d);
   const ups = [...f.querySelectorAll('.up')].filter(u => !u.hidden);
   let upOk = ups.map(checkUp).every(Boolean);
   ups.filter(u => u.dataset.req && !u.querySelector('input').files.length).forEach(u => { u.classList.add('bad'); u.querySelector('.upn').textContent = 'Falta este documento'; upOk = false; });
-  if (miss.length || !upOk) { note.textContent = 'Revisá los campos marcados en rojo.'; const first = miss.length ? $(miss[0]) : f.querySelector('.up.bad input'); if (miss.includes('d-srv')) note.textContent = 'Elegí al menos un servicio o documentación.'; first && first.focus && first.focus(); return; }
+  if (miss.length || !upOk) { note.textContent = 'Revisá los campos marcados en rojo.'; const first = miss.length ? $(miss[0]) : f.querySelector('.up.bad input'); if (miss.includes('d-srv')) note.textContent = 'Elegí al menos un servicio o documentación.'; if (first && wz.on()) { wz.show(first); toast(note.textContent); } first && first.focus && first.focus(); return; }
   if (!d.consentimiento) { note.textContent = 'Para enviar, aceptá el uso de tus datos para el trámite.'; $('d-ok').focus(); return; }
   $('d-send').disabled = true; note.textContent = 'Enviando solicitud…';
   const id = pend.id || (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
@@ -2046,7 +2134,7 @@ f.addEventListener('submit', async e => {
       $('d-send').disabled = false; note.textContent = '';
       const lost = turno; turno = '';
       await loadSlots(res === 'ocupado' ? 'Ese horario (' + lblT(lost) + ') se acaba de ocupar. Elegí otro y volvé a enviar.' : 'No pudimos reservar el turno. Elegí un horario y volvé a enviar.');
-      $('d-days').scrollIntoView({block: 'center'}); return;
+      wz.show($('d-days')); if (wz.on()) toast($('d-pick').textContent); $('d-days').scrollIntoView({block: 'center'}); return;
     }
     turnoOk = turno;
   }
