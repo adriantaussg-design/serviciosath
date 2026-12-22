@@ -730,6 +730,15 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
  .urg p{display:none}
  .about{margin:8px 0 0;padding:10px 12px}.about p{font-size:14px}
 }
+/* contacto: en el celular, solo botones directos a WhatsApp */
+.cdir{display:none}
+@media(max-width:760px){
+ #contacto{padding-block:22px}
+ #contacto .quote{display:none}
+ .cdir{display:grid;gap:8px}
+ .cdir h2{font-size:24px;margin-bottom:4px}
+ .cdir .btn{justify-content:center;width:100%}
+}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1072,6 +1081,12 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
 
 
 <section class="band contact" id="contacto"><div class="wrap">
+  <div class="cdir">
+    <h2>Hablemos por WhatsApp</h2>
+    <a class="btn b" id="cdAt" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Adrián Taus · servicios</a>
+    <a class="btn y" id="cdAth" href="https://wa.me/5492224462073" target="_blank" rel="noopener">ATH · productos</a>
+    <a class="btn o" href="tel:+5492224462073">Llamar al (02224) 46-2073</a>
+  </div>
   <div class="quote">
     <div><h2>Hablemos</h2><p style="color:var(--mut);margin-top:10px">Un solo WhatsApp para los dos. Elegí con quién querés hablar y el mensaje llega con el área indicada.</p>
       <dl style="margin:20px 0 0;display:grid;gap:12px">
@@ -1470,6 +1485,8 @@ $('aform').addEventListener('submit', e => {
 });
 const cPh = () => { $('c-msg').placeholder = segVal('c-to').dataset.v === 'at' ? 'Ej.: necesito mantenimiento preventivo para una cámara de frío' : 'Ej.: ¿tienen gabinete estanco de 24 módulos?'; };
 $('c-to').addEventListener('seg', cPh); cPh();
+$('cdAt').href = waLink(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.');
+$('cdAth').href = waLink(WA_ATH, 'Hola ATH! Quiero hacer una consulta por productos.');
 $('cform').addEventListener('submit', e => {
   e.preventDefault();
   if (!need('c-msg', 'Escribí tu mensaje para poder enviarlo.')) return;
