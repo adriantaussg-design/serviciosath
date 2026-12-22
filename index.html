@@ -879,6 +879,87 @@ html{overscroll-behavior-y:none}
  .tgrid .tmo{border:0;background:none;padding:0;font-size:12.5px}
  .tgrid .tb .tq{font-size:12.5px}
 }
+/* v8 Adrián Taus con el formato de ATH: barra fija, secciones subrayadas, rubros al costado y trabajos a la vista */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.svcbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 61px);z-index:16;padding-block:10px!important}
+.svcbar .wrap{display:flex;align-items:center;gap:22px}
+#v-servicios .svcbar .herologo{height:52px!important;width:auto;margin:0;flex:none}
+.svcbar .need{flex:1;min-width:0;position:relative}
+.svcbar .need select{width:100%;min-height:48px;border:0;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 14px center/20px no-repeat;color:#141414;font:600 16px/1.2 inherit;font-family:inherit;padding:8px 42px 8px 16px;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.svcbar .need select:focus-visible{outline:3px solid #ffc22e;outline-offset:2px}
+.urgpill{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 18px;border-radius:999px;background:#ffc22e;color:#141414;font-weight:800;font-size:15px;text-decoration:none}
+.urgpill:hover{background:#ffd05e}
+.urgpill i{width:9px;height:9px;border-radius:50%;background:#c81e1e}
+.subtabs:not(.ath){position:static!important;padding-block:0!important;border-bottom:0!important;box-shadow:none!important}
+.subtabs:not(.ath) .lead{display:none}
+.subtabs:not(.ath) .wrap{gap:4px}
+.subtabs:not(.ath) a,.subtabs:not(.ath) a:hover{background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0;box-shadow:none;transform:none;color:#141414;padding:10px 14px}
+.subtabs:not(.ath) a:hover{border-bottom-color:rgba(20,20,20,.35)!important}
+.subtabs:not(.ath) a[aria-current=true]{background:none!important;color:#141414!important;border-bottom-color:#141414!important}
+.svcinfo{padding-block:12px;background:#fff;border-bottom:1px solid var(--line)}
+.svcinfo .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+.svcinfo h1{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.svcinfo p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.svcinfo .howbuy{margin:0;font-size:13.5px}.svcinfo .howbuy b{background:#ffc22e;color:#141414}
+#rubros{background:var(--soft);padding-block:20px 40px!important}
+.svlay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.svrail{position:sticky;top:150px;background:#fff;border-radius:8px;box-shadow:var(--sh);padding:14px 10px}
+.svrail .svh{display:block;padding:0 10px 8px;font:800 16px Archivo,system-ui,sans-serif}
+#svc{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px}
+#svc button{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer}
+#svc button svg{width:19px;height:19px;flex:none}
+#svc button:hover{background:var(--soft)}
+#svc button[aria-pressed=true]{background:#141414;color:#ffc22e;font-weight:700}
+#svc button:focus-visible{outline:3px solid #ffc22e;outline-offset:1px}
+.svmain{scroll-margin-top:152px;min-width:0}
+#v-servicios #trabajos{padding-top:0!important}
+#urgencias{scroll-margin-top:134px}
+.svpanel{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 28px;background:#fff;border-radius:8px;box-shadow:var(--sh);padding:18px 20px}
+.svpanel h2{font-size:clamp(21px,2.4vw,28px)}
+.svpanel p{margin:4px 0 0;color:var(--mut)}
+.svpanel ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.svpanel li{position:relative;padding-left:18px;font-size:15px;line-height:1.35}
+.svpanel li::before{content:'';position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:2px;background:#ffc22e}
+.svpanel .btn{flex:none}
+.svh3{margin:20px 0 0;font:800 20px Archivo,system-ui,sans-serif}
+#rubros .tgrid{margin-top:12px;gap:14px}
+#rubros .tc{border:0;border-radius:8px}
+#v-servicios [data-tab]{scroll-margin-top:260px}
+@media(max-width:1000px){
+ .svlay{grid-template-columns:minmax(0,1fr);gap:14px}
+ .svrail{position:static}
+ #svc{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ #svc button{border:1px solid var(--line)}
+ #svc button[aria-pressed=true]{border-color:#141414}
+ #svc .svall{grid-column:1/-1;justify-content:center}
+}
+@media(min-width:601px) and (max-width:900px){.svcbar{position:static}.svmain{scroll-margin-top:120px}#v-servicios [data-tab]{scroll-margin-top:310px}}
+@media(max-width:600px){
+ .svcbar{top:calc(env(safe-area-inset-top,0px) + 58px);padding-block:8px!important}
+ .svcbar .wrap{gap:10px}
+ #v-servicios .svcbar .herologo{height:40px!important;margin:0}
+ .svcbar .need select{min-height:44px;padding:6px 30px 6px 12px;background-position:right 8px center}
+ .urgpill{padding:8px 12px;font-size:14px;gap:7px}
+ .subtabs:not(.ath) .wrap{gap:0}
+ .subtabs:not(.ath) a,.subtabs:not(.ath) a:hover{padding:4px;min-height:38px;border-bottom-width:2px!important}
+ .svcinfo h1{font-size:18px}.svcinfo p{font-size:13px}
+ .svcinfo .howbuy{display:none}
+ #rubros{padding-block:14px 28px!important;padding-inline:12px}
+ .svrail{padding:12px 10px 10px}
+ .svrail .svh{padding:0 2px 8px;font-size:19px}
+ #svc button{min-height:44px;padding:6px 8px;font-size:13px;gap:7px}
+ #svc button svg{width:17px;height:17px}
+ .svpanel{display:block;padding:14px}
+ .svpanel p{font-size:14px}
+ .svpanel ul{grid-template-columns:minmax(0,1fr)}.svpanel li{font-size:14px}
+ .svpanel .btn{width:100%;margin-top:12px;justify-content:center}
+ #rubros .tgrid{gap:8px}
+ .svmain{scroll-margin-top:128px}
+ #v-servicios [data-tab]{scroll-margin-top:322px}
+ .svpanel.todos{display:none}.svpanel.todos+.svh3{margin-top:4px}
+ #v-servicios #rvTop{scroll-margin-top:142px}
+}
+@media(max-width:345px){#svc button{font-size:12px;padding:6px;gap:5px}.urgpill{padding:8px 9px;font-size:13px}.urgpill i{display:none}#v-servicios .svcbar .herologo{height:34px!important}.svcbar .wrap{gap:7px}.svcbar .need select{padding:6px 24px 6px 8px;background-position:right 4px center;font-size:16px}}
 /* v8 celular: tarjetas chicas, inicio corto, un boton flotante, formularios por pasos */
 .mq,.kmore,.wztop,.wznav,.wzhint{display:none}
 .fabmenu em{font-style:normal}
@@ -1050,31 +1131,28 @@ html{overscroll-behavior-y:none}
 
 <!-- SERVICIOS -->
 <main id="v-servicios" hidden>
-  <section class="band hero-at"><div class="wrap">
-    <div class="head">
-      <div><img class="herologo" src="img/logo-at.png" alt="Adrián Taus Servicios Generales"><h1>Soluciones técnicas completas, con respaldo y experiencia</h1></div>
-      <div><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p></div>
-    </div>
-    <h2 class="pathq">¿Cuál es tu inconveniente?</h2>
-    <div class="paths">
-      <a href="#relevamiento"><b>Algo se rompió</b><span>Contanos qué equipo falla y lo atendemos según urgencia.</span><i>Cargar equipo →</i></a>
-      <a href="#plan"><b>Querés evitar paradas</b><span>Plan preventivo con visitas programadas.</span><i>Armar plan →</i></a>
-      <a href="#presupuesto"><b>Tenés un proyecto</b><span>Instalaciones, montajes y fabricaciones a medida.</span><i>Pedir presupuesto →</i></a>
-    </div>
-  </div></section>
+  <div class="band hero-at svcbar"><div class="wrap">
+    <img class="herologo" src="img/logo-at.png" alt="Adrián Taus Servicios Generales">
+    <label class="need"><span class="sr">Elegí un rubro</span><select id="svNeed"></select></label>
+    <a class="urgpill" href="#urgencias"><i aria-hidden="true"></i>Urgencias</a>
+  </div></div>
   <nav class="subtabs" aria-label="Secciones de servicios"><div class="wrap"><span class="lead">Elegí qué ver:</span>
     <a href="#rubros" data-t="rubros">Qué hacemos</a><a href="#relevamiento" data-t="relevamiento">Relevamiento de equipos</a><a href="#plan" data-t="plan">Plan preventivo</a><a href="#presupuesto" data-t="presupuesto">Pedir presupuesto</a>
   </div></nav>
+  <div class="band svcinfo"><div class="wrap">
+    <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p></div>
+    <ol class="howbuy"><li><b>1</b>Contanos el trabajo</li><li><b>2</b>Lo evaluamos</li><li><b>3</b>Te pasamos el presupuesto</li></ol>
+  </div></div>
   <section class="band tabp" data-tab="rubros" id="rubros"><div class="wrap">
-    <div class="sub"><div><h2>Qué hacemos</h2><p>Para hogares, comercios, frigoríficos, fábricas, farmacéuticas e industria alimenticia. Tocá un rubro para ver sus trabajos.</p></div></div>
-    <div class="grid" id="svc"></div>
-    <div class="svcact"><button class="btn b" type="button" id="svcQuote">Pedir presupuesto</button></div>
-  </div></section>
-  <section class="band tabp" data-tab="rubros" id="trabajos"><div class="wrap">
-    <div class="sub"><div><h2>Trabajos realizados</h2><p>Obras reales de nuestro equipo. Elegí un rubro para ver sus fotos.</p></div></div>
-    <div class="chips" id="tcats" role="group" aria-label="Filtrar trabajos por rubro"></div>
-    <div class="tgrid" id="tgrid"></div>
-    <p class="tmore"><button class="chip" id="tmoreBtn" type="button" hidden>Ver más trabajos</button></p>
+    <div class="svlay">
+      <aside class="svrail" aria-label="Rubros"><b class="svh">Qué hacemos</b><div id="svc" role="group" aria-label="Elegí un rubro"></div></aside>
+      <div class="svmain" id="trabajos">
+        <div class="svpanel"><div id="svInfo" aria-live="polite"></div><button class="btn y" type="button" id="svcQuote">Pedir presupuesto</button></div>
+        <h3 class="svh3">Trabajos realizados</h3>
+        <div class="tgrid" id="tgrid"></div>
+        <p class="tmore"><button class="chip" id="tmoreBtn" type="button" hidden>Ver más trabajos</button></p>
+      </div>
+    </div>
   </div></section>
   <div class="lbx" id="lbx" hidden role="dialog" aria-label="Foto ampliada"><button type="button" class="lbc" id="lbc" aria-label="Cerrar">✕</button><button type="button" class="lbp" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button type="button" class="lbn" id="lbn" aria-label="Siguiente">›</button><div class="lbt" id="lbt"></div></div>
 
@@ -1496,11 +1574,7 @@ const svc = [
 {k:'steel',t:'Acero inoxidable',d:'Fabricación a medida donde la higiene no es opcional.',i:['Equipamiento para alimenticias y farmacéuticas','Instrumental quirúrgico','Reparaciones y adaptaciones de equipos']},
 {k:'anvil',t:'Herrería y fabricaciones',d:'Estructuras y piezas metálicas hechas a tu medida.',i:['Fabricaciones metálicas a medida','Estructuras y soportes','Reparaciones y refuerzos']},
 {k:'plug',t:'Montajes y proyectos',d:'Si no está en la lista, contanos: lo resolvemos.',i:['Montaje de equipos y cámaras de seguridad','Adecuaciones de establecimientos','Trabajos técnicos específicos']}];
-const drawSvc = () => { $('svc').innerHTML = svc.map(s => `<article class="card" role="button" tabindex="0" data-t="${s.t}" aria-label="Ver trabajos de ${s.t}"><div class="sh"><span class="ic">${ic(s.k)}</span><h3>${s.t}</h3></div><div class="sb"><p class="pitch">${s.d}</p><ul class="sl">${s.i.slice(0, 4).map(x => `<li>${x}</li>`).join('')}</ul></div><span class="sgo">Ver trabajos →</span></article>`).join(''); };
-
-drawSvc();
 $('q-svc').innerHTML = svc.map(s => `<option>${s.t}</option>`).join('');
-$('svc').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('q-svc').value = b.dataset.q; location.hash = 'presupuesto'; setTimeout(() => $('q-desc').focus({preventScroll:true}), 400); });
 // Formularios por pasos: solo en el celular (en computadora el CSS muestra todo junto)
 const wizard = (steps, topEl, navEl, check) => {
   const all = [...new Set(steps.flat())]; let n = 0;
@@ -2272,13 +2346,20 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
 })();
 (function(){
   const cats=['Todos',...new Set(TRAB.map(j=>j.r))];
-  /* en el celular, "Todos" arranca con un trabajo de cada rubro */
-  const cel=()=>matchMedia('(max-width:700px)').matches, page=()=>cel()?8:6;
+  /* "Todos" arranca con un trabajo de cada rubro */
+  const cel=()=>matchMedia('(max-width:700px)').matches, page=()=>cel()?8:9;
   const primero=new Set(cats.slice(1).map(c=>TRAB.find(j=>j.r===c))), variados=[...primero,...TRAB.filter(j=>!primero.has(j))];
   let cur='Todos', shown=page(), lb={j:null,i:0};
-  const bar=$('tcats'), grid=$('tgrid'), more=$('tmoreBtn');
-  function list(){ return cur==='Todos'?(cel()?variados:TRAB):TRAB.filter(j=>j.r===cur); }
-  function drawCats(){ bar.innerHTML=cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join(''); }
+  const MAP = {'Electricidad':'Electricidad','Mantenimiento':'Mantenimiento industrial','Electromecánica':'Mantenimiento industrial','Calderas':'Calderas','Refrigeración':'Refrigeración','Acero inoxidable':'Acero inoxidable','Herrería y fabricaciones':'Herrería y estructuras','Montajes y proyectos':'Montajes y proyectos'};
+  const bar=$('svc'), grid=$('tgrid'), more=$('tmoreBtn');
+  function list(){ return cur==='Todos'?variados:TRAB.filter(j=>j.r===MAP[cur]); }
+  function drawCats(){
+    const x=svc.find(o=>o.t===cur);
+    bar.innerHTML=`<button type="button" class="svall" aria-pressed="${!x}" data-c="Todos">${tIcon('catalogo')}<span>Todos los rubros</span></button>`+svc.map(o=>`<button type="button" aria-pressed="${o===x}" data-c="${esc(o.t)}">${ic(o.k)}<span>${esc(o.t)}</span></button>`).join('');
+    $('svInfo').innerHTML=x?`<h2>${esc(x.t)}</h2><p>${esc(x.d)}</p><ul>${x.i.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<h2>Todos los rubros</h2><p>Para hogares, comercios, frigoríficos, fábricas, farmacéuticas e industria alimenticia. Tocá un rubro para ver sus trabajos.</p>';
+    $('svInfo').parentNode.classList.toggle('todos',!x);
+    $('svNeed').value=x?x.t:'';
+  }
   function card(j){
     const vs=j.v||[], n=j.i.length+vs.length;
     const wa=waLink(WA_AT,'Hola Adrián! Vi en la web el trabajo "'+j.t+'" y quiero consultar por algo parecido.');
@@ -2290,7 +2371,10 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     more.hidden=L.length<=shown;
     if(!more.hidden) more.textContent='Ver más trabajos ('+(L.length-shown)+')';
   }
-  bar.addEventListener('click',e=>{const b=e.target.closest('[data-c]'); if(!b) return; cur=b.dataset.c; shown=page(); draw();});
+  const pick=t=>{ cur=t; shown=page(); draw(); $('trabajos').scrollIntoView({behavior:'smooth',block:'start'}); };
+  $('svNeed').innerHTML='<option value="">¿Qué necesitás?</option>'+svc.map(o=>`<option>${esc(o.t)}</option>`).join('');
+  $('svNeed').addEventListener('change',e=>{ const t=e.target.value||'Todos'; if($('rubros').hidden) location.hash='rubros'; setTimeout(()=>pick(t),60); });
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-c]'); if(!b) return; const t=b.dataset.c; pick(t); [...bar.children].find(c=>c.dataset.c===t).focus({preventScroll:true});});
   more.addEventListener('click',()=>{shown+=page(); draw();});
   function go(art,d){ const s=art.querySelector('.tsl'); const w=s.clientWidth; const k=Math.round(s.scrollLeft/w)+d; const n=s.children.length; s.scrollTo({left:Math.max(0,Math.min(n-1,k))*w,behavior:'smooth'}); }
   grid.addEventListener('click',e=>{
@@ -2308,11 +2392,8 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
   $('lbc').onclick=()=>{lbx.hidden=true}; $('lbp').onclick=()=>step(-1); $('lbn').onclick=()=>step(1);
   lbx.addEventListener('click',e=>{ if(e.target===lbx) lbx.hidden=true; });
   document.addEventListener('keydown',e=>{ if(lbx.hidden) return; if(e.key==='Escape') lbx.hidden=true; if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
-  window.galFilter = r => { cur = r || 'Todos'; shown = page(); draw(); $('trabajos').scrollIntoView({behavior: 'smooth', block: 'start'}); };
-  $('svcQuote').addEventListener('click', () => { location.hash = 'presupuesto'; });
-  const MAP = {'Electricidad':'Electricidad','Mantenimiento':'Mantenimiento industrial','Electromecánica':'Mantenimiento industrial','Calderas':'Calderas','Refrigeración':'Refrigeración','Acero inoxidable':'Acero inoxidable','Herrería y fabricaciones':'Herrería y estructuras','Montajes y proyectos':'Montajes y proyectos'};
-  $('svc').addEventListener('click', e => { const c = e.target.closest('.card[data-t]'); if (c) window.galFilter(MAP[c.dataset.t]); });
-  $('svc').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const c = e.target.closest('.card[data-t]'); if (c) { e.preventDefault(); window.galFilter(MAP[c.dataset.t]); } });
+  window.galFilter = r => pick((svc.find(o => o.t === r || MAP[o.t] === r) || {t: 'Todos'}).t);
+  $('svcQuote').addEventListener('click', () => { if (cur !== 'Todos') $('q-svc').value = cur; location.hash = 'presupuesto'; });
   draw();
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hold=0; grid.addEventListener('pointerdown',()=>{hold=Date.now()+7000;}); grid.addEventListener('mouseover',()=>{hold=Date.now()+3000;});
