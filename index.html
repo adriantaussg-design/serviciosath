@@ -739,6 +739,42 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
  .cdir h2{font-size:24px;margin-bottom:4px}
  .cdir .btn{justify-content:center;width:100%}
 }
+/* v6 celular más liviano */
+html{overscroll-behavior-y:none}
+.cbar em{font-style:normal}
+.smx,.ilunote{display:none}
+@media(max-width:600px){
+ .lgx{display:none}.smx{display:inline}
+ .cbar{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 82px);gap:10px;padding:6px 6px 6px 14px}
+ .cbar span{font-size:13px;white-space:nowrap}
+ .cbar b{font-size:16px}
+ .cbar .btn{white-space:nowrap}
+ .toast{left:12px;right:70px;transform:none;width:fit-content;max-width:calc(100% - 82px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .fab{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .fab>button#fabBtn,.botic{width:46px;height:46px}
+ .fab>.botbtn{height:46px}
+ .botlbl{display:none}
+ .fab svg{width:22px;height:22px}
+ #v-productos .hero-ath,#v-servicios .hero-at{padding-block:14px!important}
+ #v-productos .herologo,#v-servicios .herologo{height:44px!important;margin-bottom:8px}
+ #v-productos .hero-ath h1,#v-servicios .hero-at h1{font-size:25px!important}
+ #heroSearch{display:none}
+ .howbuy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;font-size:12px;line-height:1.2}
+ .howbuy li{align-items:flex-start;gap:5px}
+ .howbuy b{flex:none;width:18px;height:18px;font-size:11px}
+ .storehead{gap:0}
+ .prod .ilu,.offer .ilu{display:none}
+ .ilunote{display:inline}
+}
+@media(max-width:389px){
+ nav.top .wrap{gap:6px}.marks{gap:4px}.marks img{height:19px}
+ .tabs{gap:3px}.tabs a,.cartbtn{padding:8px 7px;font-size:12.5px}
+}
+@media(max-width:345px){
+ .marks img{height:16px}.tabs a,.cartbtn{padding:8px 5px;font-size:12px}
+ .cbar span{display:none}.cbar b{flex:1}
+ .prod .tileart .stock{font-size:10.5px;padding-inline:4px;left:3px;gap:4px;white-space:nowrap}
+}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -979,7 +1015,7 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
     <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Lista de materiales</a><a href="#local" data-t="local">Local y envíos</a>
   </div></nav>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
-    <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.</p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
+    <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.<span class="ilunote"> Imágenes ilustrativas.</span></p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
     <div class="offers" id="offers" tabindex="0"></div>
   </div></section>
 
@@ -1004,7 +1040,7 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
   </div></section>
 
   <section class="band tabp" data-tab="catalogo" id="catalogo"><div class="wrap">
-    <div class="sub"><div><h2>Catálogo</h2><p>Precios minoristas actualizados al 4/12/2026. Te confirmamos stock y precio final por WhatsApp.</p></div></div>
+    <div class="sub"><div><h2>Catálogo</h2><p>Precios minoristas actualizados al 4/12/2026. Te confirmamos stock y precio final por WhatsApp.<span class="ilunote"> Imágenes ilustrativas.</span></p></div></div>
     <div class="cat">
       <aside class="rail" id="rail" aria-label="Categorías"></aside>
       <div>
@@ -1113,7 +1149,7 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
   <div><b>Productos</b><p><a href="#catalogo">Catálogo</a><br><a href="#calculadora">Calculadora de cables</a><br><a href="#kits">Kits armados</a><br><a href="#local">Local y envíos</a></p></div>
 </div><div class="wrap fbot"><span>© 2026 Adrián Taus Servicios Generales · ATH Electricidad y Electromecánica</span><span>Precios sujetos a confirmación</span></div></footer>
 
-<div class="cbar" id="cbar" hidden><span id="cbarTxt"></span><b id="cbarTot"></b><button class="btn y sm" type="button" id="openCart3">Ver presupuesto</button></div>
+<div class="cbar" id="cbar" hidden><span id="cbarTxt"></span><b id="cbarTot"></b><button class="btn y sm" type="button" id="openCart3"><em class="lgx">Ver presupuesto</em><em class="smx">Ver pedido</em></button></div>
 <div class="scrim" id="scrim" hidden></div>
 
 <section class="botwin" id="botwin" role="dialog" aria-label="Asistente virtual de Adrián Taus y ATH" hidden>
@@ -1247,7 +1283,7 @@ const drawCart = () => {
   const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
   $('ncart').textContent = n;
   $('cbar').hidden = !n || !$('drawer').hidden;
-  $('cbarTxt').textContent = n + (n === 1 ? ' producto en tu presupuesto' : ' productos en tu presupuesto');
+  $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu presupuesto</em>';
   $('cbarTot').textContent = money(tot);
   $('dtot').textContent = money(tot);
   const noStock = ids.filter(id => byId[id].s <= 0 || cart[id] > byId[id].s).length;
@@ -1487,6 +1523,8 @@ const cPh = () => { $('c-msg').placeholder = segVal('c-to').dataset.v === 'at' ?
 $('c-to').addEventListener('seg', cPh); cPh();
 $('cdAt').href = waLink(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.');
 $('cdAth').href = waLink(WA_ATH, 'Hola ATH! Quiero hacer una consulta por productos.');
+// Deja elegido el negocio de la sección donde está la persona (no pisa un mensaje ya empezado)
+const contactTo = v => { if ($('c-msg').value.trim()) return; [...$('c-to').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); cPh(); };
 $('cform').addEventListener('submit', e => {
   e.preventDefault();
   if (!need('c-msg', 'Escribí tu mensaje para poder enviarlo.')) return;
@@ -2069,6 +2107,8 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
 /* ===== routing ===== */
 const views = ['home', 'servicios', 'productos', 'dci'];
 let cur = 'home';
+// Al recargar (por ejemplo, tirando la página hacia abajo) no saltar a la sección: se queda donde estaba, con el logo a la vista
+let reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
 const DEFT = {servicios: 'rubros', productos: 'catalogo'}, curT = {...DEFT};
 const setTab = (v, t) => {
   const m = $('v-' + v); if (!m || !DEFT[v]) return;
@@ -2080,6 +2120,7 @@ const route = () => {
   const h = location.hash.slice(1);
   let v = views.includes(h) ? h : 'home', el = null;
   if (h && !views.includes(h)) { el = document.getElementById(h); const m = el && el.closest('main'); v = m ? m.id.slice(2) : cur; }
+  if (v !== cur && v !== 'home') contactTo(v === 'productos' ? 'ath' : 'at');
   cur = v;
   document.title = {home: 'Adrián Taus y ATH', servicios: 'Servicios técnicos · Adrián Taus', productos: 'Productos eléctricos · ATH', dci: 'Certificado DCI · Adrián Taus'}[v] || 'Adrián Taus y ATH';
   views.forEach(x => $('v-' + x).hidden = x !== v);
@@ -2087,7 +2128,7 @@ const route = () => {
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
   const sec = el && el.closest('[data-tab]');
   if (DEFT[v]) setTab(v, sec ? sec.dataset.tab : (views.includes(h) ? DEFT[v] : curT[v]));
-  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  if (reloaded) reloaded = false; else if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && a.getAttribute('href').length > 1) { e.preventDefault(); route(); } });
 window.addEventListener('hashchange', route); route();
