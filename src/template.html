@@ -718,6 +718,10 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
  .subtabs .wrap::-webkit-scrollbar{display:none}
  .subtabs .lead{display:none}
  .subtabs a{flex:none;padding:8px 12px;font-size:13px}
+ /* servicios: las 4 opciones siempre a la vista, sin correr */
+ .subtabs:not(.ath) .wrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ .subtabs:not(.ath) a{justify-content:center;padding:6px 6px;gap:6px}
+ #v-servicios [data-tab]{scroll-margin-top:170px}
  #v-servicios .herologo{height:40px}
  .urg h2{font-size:20px!important}
  .urg p{display:none}
