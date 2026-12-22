@@ -9,7 +9,7 @@
 <meta property="og:image" content="img/logo-ath.png">
 <meta name="theme-color" content="#ffc22e">
 <link rel="icon" type="image/png" href="img/mark-ath.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ElectricalSupplyStore","name":"ATH Electricidad y Electromecánica","telephone":"+54 9 2224 46-2073","address":{"@type":"PostalAddress","streetAddress":"Av. Hipólito Yrigoyen 30500","addressLocality":"Alejandro Korn","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.9949076,"longitude":-58.3783861},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"12:00"}],"sameAs":["https://www.instagram.com/ath.electricidad/","https://www.instagram.com/adriantaus/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ElectricalSupplyStore","name":"ATH Electricidad y Electromecánica","address":{"@type":"PostalAddress","streetAddress":"Av. Hipólito Yrigoyen 30500","addressLocality":"Alejandro Korn","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.9949076,"longitude":-58.3783861},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"12:00"}],"sameAs":["https://www.instagram.com/ath.electricidad/","https://www.instagram.com/adriantaus/"]}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -779,6 +779,106 @@ html{overscroll-behavior-y:none}
  .cbar span{display:none}.cbar b{flex:1}
  .prod .tileart .stock{font-size:10.5px;padding-inline:4px;left:3px;gap:4px;white-space:nowrap}
 }
+/* v7 ATH como tienda: buscador fijo arriba, categorías al costado, productos a la vista */
+.shopbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 61px);z-index:16;padding-block:10px!important}
+.shopbar .wrap{display:flex;align-items:center;gap:22px}
+#v-productos .shopbar .herologo{height:52px!important;width:auto;margin:0;flex:none}
+.shopbar .search{flex:1;margin:0;padding:4px;border-radius:8px;border-color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.shopbar .search:focus-within{border-color:var(--athink)}
+.shopbar .search .btn{padding:8px 14px;border-radius:6px}
+#v-productos .shopbar .shipbadge{margin:0;flex:none}
+#v-productos .subtabs.ath{position:static!important;padding-block:0!important;border-bottom:0!important;box-shadow:none!important}
+.subtabs.ath .lead{display:none}
+.subtabs.ath .wrap{gap:4px}
+.subtabs.ath a,.subtabs.ath a:hover{background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0;box-shadow:none;transform:none;color:#fff;padding:10px 14px}
+.subtabs.ath a:hover{color:#ffc22e}
+.subtabs.ath a[aria-current=true]{background:none!important;color:#ffc22e!important;border-bottom-color:#ffc22e!important}
+.shopinfo{padding-block:10px;background:#fff;border-bottom:1px solid var(--line)}
+.shopinfo .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.shopinfo h1{font-size:17px;letter-spacing:-.01em}
+.shopinfo .howbuy{margin:0;font-size:13.5px}
+.shipline{display:none;font-weight:700;font-size:13.5px;color:var(--ok);text-decoration:none}
+#catalogo{background:var(--soft);padding-block:20px 40px}
+#v-productos [data-tab]{scroll-margin-top:236px}
+#catalogo .cat{scroll-margin-top:150px}
+#catalogo .cat{grid-template-columns:250px minmax(0,1fr);gap:20px}
+.rail{top:150px;max-height:calc(100svh - 166px);background:#fff;border-radius:8px;box-shadow:var(--sh);padding:14px 10px;gap:0;overscroll-behavior:contain}
+.rail>div{display:grid}
+.railhd{padding:0 10px 6px}.railhd b,.rail .fh{font:800 16px Archivo,system-ui,sans-serif}
+.rail .fh{padding:14px 10px 4px;margin-top:10px;border-top:1px solid var(--line)}
+.railhd button,.railopen,.railbg{display:none}
+.rail button{padding:7px 10px;border-radius:6px}
+.rail button.c0{margin-top:0;font-weight:600}
+.rail #rail button:not(.c0){padding-left:22px}
+.rail button{color:var(--ink)}.rail button span:last-child{opacity:1}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-pressed=true]{background:var(--ath);font-weight:700}
+#catalogo .tools{margin-bottom:12px}
+#catalogo .tools h2{flex:1 1 200px;font-size:clamp(21px,2.4vw,28px)}
+.crumb{gap:4px 8px;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.crumb button{padding:4px 0;font-size:14px;font-weight:600}.crumb i{font-style:normal}
+#mcats{display:none}.mcats.fon .chip{background:#fff}
+#catalogo .prods{gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+#catalogo .prod{border:0;border-radius:8px;box-shadow:var(--sh);padding:0 0 10px;overflow:hidden;transition:box-shadow .15s}
+#catalogo .prod:hover{box-shadow:0 8px 24px rgba(0,0,0,.16)}
+#catalogo .prod .tileart{border:0;border-bottom:1px solid #eef0f3;border-radius:0}
+#catalogo .prod .meta{padding:0 14px}
+#catalogo .prod .nm{font-weight:500}
+#catalogo .prod .pr{font-size:23px}
+#catalogo .prod .ds{display:none}
+#catalogo .buy{padding:0 14px 4px}
+#catalogo .note{margin-top:18px}
+@media(max-width:1000px){
+ .shopbar .shipbadge{display:none}.shipline{display:block}
+ #catalogo .cat{grid-template-columns:minmax(0,1fr)}
+ #mcats:not(:empty){display:flex;margin-bottom:12px}
+ .railopen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#141414;color:#ffc22e;font-weight:800;font-size:15px;cursor:pointer}
+ .railbg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50}
+ .rail{display:none}
+ .rail.open{display:block;position:fixed;z-index:51;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;border-radius:0;padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(20px + env(safe-area-inset-bottom,0px))}
+ .rail>.railhd{display:flex;justify-content:space-between;align-items:center}.railhd b{font-size:19px}
+ .rail .railhd button{display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:18px;color:var(--ink)}
+ .rail button{width:100%;min-height:44px;align-items:center;font-size:15px}
+}
+@media(min-width:601px) and (max-width:900px){.shopbar{position:static}#catalogo .cat{scroll-margin-top:120px}}
+@media(max-width:600px){
+ .shopbar{top:calc(env(safe-area-inset-top,0px) + 58px);padding-block:8px!important}
+ .shopbar .wrap{gap:12px}
+ #v-productos .shopbar .herologo{height:40px!important;margin:0}
+ #v-productos .shopbar #heroSearch{display:flex}
+ .shopbar .search input{font-size:16px;padding:6px 8px}
+ .subtabs.ath .wrap{gap:0}
+ .subtabs.ath a,.subtabs.ath a:hover{padding:4px;min-height:38px;font-size:12.5px;border-bottom-width:2px!important}
+ .shopinfo h1{display:none}
+ .shopinfo .howbuy{margin:0;font-size:12px;width:100%}
+ #v-productos [data-tab]{scroll-margin-top:320px}
+ #catalogo .cat{scroll-margin-top:148px}
+ #catalogo{padding-block:14px 28px;padding-inline:12px}
+ #catalogo .tools{gap:8px}
+ #catalogo .tools h2{flex:1 0 100%}
+ .railopen,#catalogo .tools select{flex:1;min-height:44px}
+ #catalogo .tools select{font-size:15px;background:#fff}
+ #catalogo .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #catalogo .prod .meta{padding:0 10px}#catalogo .buy{padding:0 10px 2px}
+ #catalogo .prod .pr{font-size:20px}
+}
+/* trabajos: en el celular, rubros y fotos en 2 columnas, sin deslizar */
+@media(max-width:700px){
+ #tcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;margin-right:0;padding-right:0}
+ #tcats .chip{width:100%;min-width:0;padding:8px 4px;font-size:clamp(11px,3.3vw,13px);text-align:center;justify-content:center}
+ .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin-right:0;padding:0}
+ .tgrid .tsl>div{aspect-ratio:1/1}
+ .tgrid .tnav{width:32px;height:32px;font-size:20px}.tgrid .tnav.p{left:5px}.tgrid .tnav.n{right:5px}
+ .tgrid .ttag{left:6px;top:6px;font-size:10.5px;padding:3px 7px}
+ .tgrid .tcnt{right:6px;bottom:6px;font-size:11px;padding:2px 7px}
+ .tgrid .tb{padding:10px 10px 6px;gap:4px;align-content:space-between}
+ .tgrid .tb h3{font-size:14px}
+ .tgrid .tb .tbl{display:none}
+ .tgrid .tb .tds{font-size:13px}
+ .tgrid .tact{gap:0 8px;margin:0}
+ .tgrid .tmo{border:0;background:none;padding:0;font-size:12.5px}
+ .tgrid .tb .tq{font-size:12.5px}
+}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -926,7 +1026,7 @@ html{overscroll-behavior-y:none}
     <div class="svcact"><button class="btn b" type="button" id="svcQuote">Pedir presupuesto</button></div>
   </div></section>
   <section class="band tabp" data-tab="rubros" id="trabajos"><div class="wrap">
-    <div class="sub"><div><h2>Trabajos realizados</h2><p>Obras reales de nuestro equipo. Elegí un rubro y deslizá.</p></div></div>
+    <div class="sub"><div><h2>Trabajos realizados</h2><p>Obras reales de nuestro equipo. Elegí un rubro para ver sus fotos.</p></div></div>
     <div class="chips" id="tcats" role="group" aria-label="Filtrar trabajos por rubro"></div>
     <div class="tgrid" id="tgrid"></div>
     <p class="tmore"><button class="chip" id="tmoreBtn" type="button" hidden>Ver más trabajos</button></p>
@@ -1005,19 +1105,20 @@ html{overscroll-behavior-y:none}
 
 <!-- PRODUCTOS -->
 <main id="v-productos" hidden>
-  <section class="band hero-ath"><div class="wrap">
-    <div class="storehead">
-      <div><img class="herologo blk" src="img/logo-ath.png" alt="ATH"><a class="shipbadge" href="#local">Envío gratis a San Vicente y Alejandro Korn</a><p class="kick">El local de Adrián Taus</p><h1>Productos eléctricos y electromecánicos</h1></div>
-      <div>
-        <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
-        <form class="search" id="heroSearch" role="search"><input id="hq" type="search" placeholder="Buscá: térmica 2x32, cable 2,5, reflector…" aria-label="Buscar productos"><button class="btn sm" type="submit">Buscar</button></form>
-      </div>
-    </div>
-  </div></section>
+  <div class="band hero-ath shopbar"><div class="wrap">
+    <img class="herologo blk" src="img/logo-ath.png" alt="ATH">
+    <form class="search" id="heroSearch" role="search"><input id="hq" type="search" placeholder="Buscar productos" aria-label="Buscar productos"><button class="btn sm" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button></form>
+    <a class="shipbadge" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
+  </div></div>
 
   <nav class="subtabs ath" aria-label="Secciones de productos"><div class="wrap"><span class="lead">Elegí qué ver:</span>
     <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Lista de materiales</a><a href="#local" data-t="local">Local y envíos</a>
   </div></nav>
+  <div class="band shopinfo"><div class="wrap">
+    <h1>Productos eléctricos y electromecánicos</h1>
+    <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
+    <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
+  </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
     <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.<span class="ilunote"> Imágenes ilustrativas.</span></p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
     <div class="offers" id="offers" tabindex="0"></div>
@@ -1044,20 +1145,26 @@ html{overscroll-behavior-y:none}
   </div></section>
 
   <section class="band tabp" data-tab="catalogo" id="catalogo"><div class="wrap">
-    <div class="sub"><div><h2>Catálogo</h2><p>Precios minoristas actualizados al 4/12/2026. Te confirmamos stock y precio final por WhatsApp.<span class="ilunote"> Imágenes ilustrativas.</span></p></div></div>
     <div class="cat">
-      <aside class="rail" id="rail" aria-label="Categorías"></aside>
+      <div class="railbg" id="railBg" hidden></div>
+      <aside class="rail" aria-label="Categorías y filtros" id="railBox">
+        <div class="railhd"><b>Categorías</b><button type="button" id="railClose" aria-label="Cerrar categorías">✕</button></div>
+        <div id="rail"></div><div id="railF"></div>
+      </aside>
       <div>
-        <div class="tools">
-          <div class="search"><input id="q" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></div>
-          <select id="sort" aria-label="Ordenar"><option value="cat">Por categoría</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="az">Nombre A-Z</option></select>
-        </div>
         <div class="crumb" id="crumb"></div>
-        <div class="catcards cathome" id="cathome"></div>
+        <div class="tools">
+          <h2 id="catTitle">Todos los productos</h2>
+          <button type="button" class="railopen" id="railOpen" aria-controls="railBox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Categorías</button>
+          <input id="q" type="hidden">
+          <select id="sort" aria-label="Ordenar"><option value="cat">Más relevantes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="az">Nombre A-Z</option></select>
+        </div>
         <div class="mcats" id="mcats"></div>
+        <div class="mcats fon" id="fon"></div>
         <p class="count" id="count"></p>
         <div class="prods" id="prods"></div>
         <div class="more"><button class="btn o" id="more" type="button">Ver más productos</button></div>
+        <p class="note">Precios minoristas actualizados al 4/12/2026. Te confirmamos stock y precio final por WhatsApp. Imágenes ilustrativas.</p>
       </div>
     </div>
   </div></section>
@@ -1125,12 +1232,11 @@ html{overscroll-behavior-y:none}
     <h2>Hablemos por WhatsApp</h2>
     <a class="btn b" id="cdAt" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Adrián Taus · servicios</a>
     <a class="btn y" id="cdAth" href="https://wa.me/5492224462073" target="_blank" rel="noopener">ATH · productos</a>
-    <a class="btn o" href="tel:+5492224462073">Llamar al (02224) 46-2073</a>
   </div>
   <div class="quote">
     <div><h2>Hablemos</h2><p style="color:var(--mut);margin-top:10px">Un solo WhatsApp para los dos. Elegí con quién querés hablar y el mensaje llega con el área indicada.</p>
       <dl style="margin:20px 0 0;display:grid;gap:12px">
-        <div><dt style="font-size:13px;color:var(--mut)">WhatsApp y teléfono</dt><dd style="margin:0;font:800 24px Archivo,system-ui,sans-serif"><a href="https://wa.me/5492224462073" style="text-decoration:none;display:inline-block;padding:6px 0">(02224) 46-2073</a> <a class="btn o sm" href="tel:+5492224462073" style="vertical-align:middle;margin-left:6px">Llamar</a></dd></div>
+        <div><dt style="font-size:13px;color:var(--mut)">WhatsApp</dt><dd style="margin:0;font:800 24px Archivo,system-ui,sans-serif"><a href="https://wa.me/5492224462073" style="text-decoration:none;display:inline-block;padding:6px 0">(02224) 46-2073</a></dd></div>
         <div><dt style="font-size:13px;color:var(--mut)">Servicios</dt><dd style="margin:0;font-weight:600">Adrián Taus · CABA y provincia de Buenos Aires · <a href="https://www.instagram.com/adriantaus/">@adriantaus</a></dd></div>
         <div><dt style="font-size:13px;color:var(--mut)">Productos</dt><dd style="margin:0;font-weight:600">ATH · Av. Hipólito Yrigoyen 30500, Alejandro Korn · lunes a viernes 7 a 17 h, sábados 8 a 15 h, domingos y feriados 8 a 12 h · envío gratis a San Vicente y Alejandro Korn · <a href="https://www.instagram.com/ath.electricidad/">@ath.electricidad</a></dd></div>
       </dl>
@@ -1147,7 +1253,7 @@ html{overscroll-behavior-y:none}
 </div></section>
 
 <footer class="band sitefoot"><div class="wrap fgrid">
-  <div><b>Adrián Taus · ATH</b><p>Servicios técnicos y materiales eléctricos. Más de 20 años de trayectoria en el rubro.</p><p><a href="https://wa.me/5492224462073">WhatsApp (02224) 46-2073</a><br><a href="tel:+5492224462073">Llamar</a></p></div>
+  <div><b>Adrián Taus · ATH</b><p>Servicios técnicos y materiales eléctricos. Más de 20 años de trayectoria en el rubro.</p><p><a href="https://wa.me/5492224462073">WhatsApp (02224) 46-2073</a></p></div>
   <div><b>Local ATH</b><p>Av. Hipólito Yrigoyen 30500<br>Alejandro Korn, Buenos Aires</p><p>Lun a vie 7 a 17 h · Sáb 8 a 15 h<br>Dom y feriados 8 a 12 h</p><p style="margin-top:12px"><b>Taller de Adrián Taus</b><br>Tucumán 10<br>San Vicente, Buenos Aires</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Tucum%C3%A1n+10%2C+San+Vicente%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a></p></div>
   <div><b>Servicios</b><p><a href="#urgencias">Urgencias</a><br><a href="#relevamiento">Relevamiento de equipos</a><br><a href="#plan">Plan preventivo</a><br><a href="#presupuesto">Pedir presupuesto</a><br><a href="#dci">Certificado DCI</a></p></div>
   <div><b>Productos</b><p><a href="#catalogo">Catálogo</a><br><a href="#calculadora">Calculadora de cables</a><br><a href="#kits">Kits armados</a><br><a href="#local">Local y envíos</a></p></div>
@@ -1461,9 +1567,6 @@ calc();
 const cats = {};
 P.forEach(p => { (cats[p.c] = cats[p.c] || {}); cats[p.c][p.sc] = (cats[p.c][p.sc] || 0) + 1; });
 let fC = '', fS = '', shown = 24;
-const CREP = {'Protección y maniobra':{g:'breaker',k:2},'Cables y canalización':{g:'cable',n:'x'},'Iluminación':{g:'bulb'},'Tableros y cajas':{g:'cabinet'},'Llaves y tomas':{g:'socketmod'},'Terminales y borneras':{g:'terminalblock'},'Herramientas y medición':{g:'clamp'},'Insumos y varios':{g:'tape'}};
-const catN = c => Object.values(cats[c]).reduce((a, b) => a + b, 0);
-const catHomeHtml = () => Object.keys(cats).map(c => `<button type="button" class="catcard" data-c="${esc(c)}" data-s=""><div class="tileart">${art(Object.assign({n:''}, CREP[c] || {g:'box'}))}</div><div><b>${esc(c)}</b><small>${Object.keys(cats[c]).map(esc).join(' · ')}</small><i>Ver productos →</i></div></button>`).join('');
 const railHtml = () => `<button type="button" class="c0" aria-pressed="${!fC}" data-c="" data-s=""><span>Todas las categorías</span></button>` + Object.entries(cats).map(([c, subs]) => `<button type="button" class="c0" aria-pressed="${fC === c && !fS}" data-c="${esc(c)}" data-s=""><span>${esc(c)}</span></button>` + (fC !== c ? '' : Object.entries(subs).map(([s, n]) => `<button type="button" aria-pressed="${fC === c && fS === s}" data-c="${esc(c)}" data-s="${esc(s)}"><span>${esc(s)}</span></button>`).join(''))).join('');
 const mcatsHtml = () => !fC ? '' : `<button type="button" class="chip" aria-pressed="${!fS}" data-c="${esc(fC)}" data-s="">Todo</button>` + Object.entries(cats[fC]).map(([s, n]) => `<button type="button" class="chip" aria-pressed="${fS === s}" data-c="${esc(fC)}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
 const SYN = {termica:['termomag'],termicas:['termomag'],disyuntor:['diferencial'],disyuntores:['diferencial'],diferencial:['disyuntor'],foco:['lampara'],focos:['lampara'],bombita:['lampara'],bombilla:['lampara'],llave:['interruptor','selector','conmutador'],llaves:['interruptor','selector'],enchufe:['toma','ficha'],tester:['comprobador','detector','amperometrica','voltamperometrica','multimetro'],multimetro:['amperometrica','voltamperometrica','tester'],zapatilla:['prolongador'],alargue:['prolongador'],alargador:['prolongador'],caja:['gabinete'],contactora:['contactor'],reflectores:['reflector','proyector'],reflector:['proyector'],fotocelula:['fotocontrol'],fotocontrol:['fotocelula'],luz:['interruptor','lampara','led'],cable:['cable'],sintenax:['subterraneo'],taller:['tpr'],tpr:['taller'],puntera:['tubular'],terminal:['puntera'],cinta:['cinta'],aisladora:['aisladora'],canaleta:['cable canal'],cablecanal:['cable canal'],tablero:['termicas','gabinete'],medidor:['voltimetro','multimedidor'],timer:['horario'],motor:['guardamotor','contactor'],bomba:['guardamotor','contactor']};
@@ -1484,13 +1587,32 @@ const filt = () => {
   return r;
 };
 const prodCard = p => { const [c, t] = st(p); return `<article class="prod" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}<span class="stock ${c}">${t}</span></div><div class="meta"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div>${p.d ? `<div class="ds">${esc(p.d)}</div>` : ''}<div class="sku">${p.id.startsWith('ATH') ? esc(p.sc) : 'Cód. ' + esc(p.id)}</div><div class="pr">${p.p ? money(p.p) + `<small>${unitTxt(p)}</small>` : '<small style="font-size:15px;color:var(--ink);font-weight:600">Precio a consultar</small>'}</div></div>${cardBuy(p)}</article>`; };
+// filtros del costado: marca y precio (se limpian al cambiar de categoría o de búsqueda)
+let fB = '', fP = '', fKey = '';
+const PR = [['Hasta $5.000', 0, 5000], ['$5.000 a $20.000', 5000, 20000], ['$20.000 a $50.000', 20000, 50000], ['Más de $50.000', 50000, 1e12]];
+const inPr = (p, k) => p.p > 0 && p.p > PR[k][1] - (k ? 0 : 1) && p.p <= PR[k][2];
+const extra = (r, b, k) => r.filter(p => (!b || p.b === b) && (k === '' || inPr(p, +k)));
+const filtHtml = base => {
+  const n = {}; extra(base, '', fP).forEach(p => { if (p.b) n[p.b] = (n[p.b] || 0) + 1; });
+  const bs = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 8), ps = PR.map((x, k) => k).filter(k => extra(base, fB, k + '').length);
+  if (fB && !bs.includes(fB)) bs.unshift(fB);
+  const b = (t, v, l, on) => `<button type="button" aria-pressed="${on}" data-${t}="${esc(v)}"><span>${esc(l)}</span></button>`;
+  return (ps.length > 1 || fP !== '' ? '<b class="fh">Precio</b>' + ps.map(k => b('fp', k + '', PR[k][0], fP === k + '')).join('') : '') + (bs.length > 1 || fB ? '<b class="fh">Marca</b>' + bs.map(x => b('fb', x, x, fB === x)).join('') : '');
+};
+// portada de la tienda: primero los destacados, después un producto de cada categoría por vez, primero lo que hay con precio
+const mixCats = r => { const g = {}; [...r].sort((a, b) => (b.s > 0 && b.p > 0) - (a.s > 0 && a.p > 0)).forEach(p => (g[p.sc] = g[p.sc] || []).push(p));
+  const l = Object.values(g), out = []; for (let k = 0; out.length < r.length; k++) l.forEach(x => { if (x[k]) out.push(x[k]); }); const dest = OFERTAS.map(o => byId[o.id]).filter(p => p && p.s > 0 && r.includes(p)); return [...dest, ...out.filter(p => !dest.includes(p))]; };
 function drawCat() {
-  const r = filt(), qv = $('q').value.trim(), home = !fC && !qv;
-  $('rail').innerHTML = railHtml(); $('mcats').innerHTML = mcatsHtml();
-  $('cathome').innerHTML = home ? catHomeHtml() : '';
-  $('crumb').innerHTML = fC ? `<button type="button" data-c="" data-s="">← Todas las categorías</button><h3>${esc(fC)}</h3>` : (qv ? `<button type="button" data-c="" data-s="">← Todas las categorías</button>` : '');
-  $('count').hidden = true; $('prods').hidden = home;
-  if (home) { $('more').hidden = true; return; }
+  const qv = $('q').value.trim(), key = [fC, fS, qv].join('|');
+  if (key !== fKey) { fKey = key; fB = ''; fP = ''; }
+  const base = filt(); let r = extra(base, fB, fP);
+  if (!fC && !qv && $('sort').value === 'cat') r = mixCats(r);
+  if ($('hq').value.trim() !== qv) $('hq').value = $('q').value;
+  $('rail').innerHTML = railHtml(); $('railF').innerHTML = filtHtml(base); $('mcats').innerHTML = mcatsHtml();
+  $('fon').innerHTML = (fP !== '' ? `<button type="button" class="chip" data-fp="${fP}">${PR[fP][0]} ✕</button>` : '') + (fB ? `<button type="button" class="chip" data-fb="${esc(fB)}">${esc(fB)} ✕</button>` : '');
+  $('catTitle').textContent = qv ? `Resultados para “${qv}”` : fS || fC || 'Todos los productos';
+  $('crumb').innerHTML = fC || qv ? `<button type="button" data-c="" data-s="">Todos los productos</button>` + (fC ? '<i>›</i>' + (fS ? `<button type="button" data-c="${esc(fC)}" data-s="">${esc(fC)}</button><i>›</i><span>${esc(fS)}</span>` : `<span>${esc(fC)}</span>`) : '') : '';
+  $('count').hidden = true;
   $('count').textContent = `${r.length} ${r.length === 1 ? 'producto' : 'productos'}${fS ? ' en ' + fS : fC ? ' en ' + fC : ''}${$('q').value.trim() ? ' para “' + $('q').value.trim() + '”' : ''}`;
   $('prods').innerHTML = r.length ? r.slice(0, shown).map(prodCard).join('') : `<div class="empty" style="grid-column:1/-1">No encontramos ese producto en el catálogo. Pedilo igual por WhatsApp: muchas cosas las conseguimos en el día.<br><br><button class="btn y sm" type="button" id="askMissing">Preguntar por WhatsApp</button></div>`;
   $('more').hidden = r.length <= shown;
@@ -1498,9 +1620,14 @@ function drawCat() {
   const ask = $('askMissing'); if (ask) ask.addEventListener('click', () => { const a = document.createElement('a'); a.href = waLink(WA_ATH, 'Hola ATH! ¿Tienen ' + $('q').value.trim() + '?'); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
 }
 const pickCat = e => { const b = e.target.closest('[data-c]'); if (!b) return; fC = b.dataset.c; fS = b.dataset.s; shown = 24; drawCat(); };
-const pickAndClear = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (!b.dataset.c) $('q').value = ''; pickCat(e); if (e.currentTarget.id !== 'mcats') $('catalogo').scrollIntoView({behavior: 'smooth'}); };
-$('rail').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('cathome').addEventListener('click', pickAndClear); $('crumb').addEventListener('click', pickAndClear);
-$('q').addEventListener('input', () => { shown = 24; drawCat(); });
+const railShow = on => { $('railBox').classList.toggle('open', on); $('railBg').hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; if (on) $('railClose').focus(); };
+const pickAndClear = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (!b.dataset.c) $('q').value = ''; pickCat(e); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
+const pickF = e => { const b = e.target.closest('[data-fb],[data-fp]'); if (!b) return; if ('fb' in b.dataset) fB = fB === b.dataset.fb ? '' : b.dataset.fb; else fP = fP === b.dataset.fp ? '' : b.dataset.fp; shown = 24; drawCat(); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
+$('rail').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('crumb').addEventListener('click', pickAndClear);
+$('railF').addEventListener('click', pickF); $('fon').addEventListener('click', pickF);
+$('railOpen').addEventListener('click', () => railShow(true)); $('railClose').addEventListener('click', () => { railShow(false); $('railOpen').focus(); }); $('railBg').addEventListener('click', () => railShow(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('railBox').classList.contains('open')) { railShow(false); $('railOpen').focus(); } });
+$('hq').addEventListener('input', () => { $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); });
 $('sort').addEventListener('change', drawCat);
 $('more').addEventListener('click', () => { shown += 24; drawCat(); });
 $('heroSearch').addEventListener('submit', e => { e.preventDefault(); $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if (location.hash === '#catalogo') route(); else location.hash = 'catalogo'; });
@@ -2057,14 +2184,17 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
 })();
 (function(){
   const cats=['Todos',...new Set(TRAB.map(j=>j.r))];
-  let cur='Todos', shown=6, lb={j:null,i:0};
+  /* en el celular, "Todos" arranca con un trabajo de cada rubro */
+  const cel=()=>matchMedia('(max-width:700px)').matches, page=()=>cel()?8:6;
+  const primero=new Set(cats.slice(1).map(c=>TRAB.find(j=>j.r===c))), variados=[...primero,...TRAB.filter(j=>!primero.has(j))];
+  let cur='Todos', shown=page(), lb={j:null,i:0};
   const bar=$('tcats'), grid=$('tgrid'), more=$('tmoreBtn');
-  function list(){ return cur==='Todos'?TRAB:TRAB.filter(j=>j.r===cur); }
+  function list(){ return cur==='Todos'?(cel()?variados:TRAB):TRAB.filter(j=>j.r===cur); }
   function drawCats(){ bar.innerHTML=cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join(''); }
   function card(j){
     const vs=j.v||[], n=j.i.length+vs.length;
     const wa=waLink(WA_AT,'Hola Adrián! Vi en la web el trabajo "'+j.t+'" y quiero consultar por algo parecido.');
-    return `<article class="tc" data-id="${j.id}"><div class="tcar"><div class="tsl" tabindex="0" aria-label="Fotos de ${esc(j.t)}">${j.i.map((s,k)=>`<div data-k="${k}" style="--bg:url('${s}')"><img src="${s}" srcset="${s.replace('.webp', '-m.webp')} 800w, ${s} 1280w" sizes="(max-width:700px) 86vw, 33vw" alt="${esc(j.t)} (foto ${k+1} de ${n})" loading="lazy" decoding="async"></div>`).join('')}${vs.map(v=>`<div class="tv" data-v="1"><video src="${v.s}" poster="${v.p}" controls muted playsinline preload="none" aria-label="Video: ${esc(j.t)}"></video></div>`).join('')}</div><span class="ttag">${esc(j.r)}</span>${n>1?`<button type="button" class="tnav p" aria-label="Foto anterior">‹</button><button type="button" class="tnav n" aria-label="Foto siguiente">›</button><span class="tcnt">1 / ${n}</span>`:''}</div><div class="tb"><h3>${esc(j.t)}</h3><p class="tbl">${esc(j.b)}</p><p class="tds" hidden>${esc(j.d)}</p><div class="tact"><button type="button" class="tmo" aria-expanded="false">Ver detalle</button><a class="tq" href="${wa}" target="_blank" rel="noopener">Consultar →</a></div></div></article>`;
+    return `<article class="tc" data-id="${j.id}"><div class="tcar"><div class="tsl" tabindex="0" aria-label="Fotos de ${esc(j.t)}">${j.i.map((s,k)=>`<div data-k="${k}" style="--bg:url('${s}')"><img src="${s}" srcset="${s.replace('.webp', '-m.webp')} 800w, ${s} 1280w" sizes="(max-width:700px) 46vw, 33vw" alt="${esc(j.t)} (foto ${k+1} de ${n})" loading="lazy" decoding="async"></div>`).join('')}${vs.map(v=>`<div class="tv" data-v="1"><video src="${v.s}" poster="${v.p}" controls muted playsinline preload="none" aria-label="Video: ${esc(j.t)}"></video></div>`).join('')}</div><span class="ttag">${esc(j.r)}</span>${n>1?`<button type="button" class="tnav p" aria-label="Foto anterior">‹</button><button type="button" class="tnav n" aria-label="Foto siguiente">›</button><span class="tcnt">1 / ${n}</span>`:''}</div><div class="tb"><h3>${esc(j.t)}</h3><p class="tbl">${esc(j.b)}</p><p class="tds" hidden>${esc(j.d)}</p><div class="tact"><button type="button" class="tmo" aria-expanded="false">Ver detalle</button><a class="tq" href="${wa}" target="_blank" rel="noopener">Consultar →</a></div></div></article>`;
   }
   function draw(){
     const L=list(); drawCats();
@@ -2072,8 +2202,8 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     more.hidden=L.length<=shown;
     if(!more.hidden) more.textContent='Ver más trabajos ('+(L.length-shown)+')';
   }
-  bar.addEventListener('click',e=>{const b=e.target.closest('[data-c]'); if(!b) return; cur=b.dataset.c; shown=6; draw(); grid.scrollLeft=0;});
-  more.addEventListener('click',()=>{shown+=6; draw();});
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-c]'); if(!b) return; cur=b.dataset.c; shown=page(); draw();});
+  more.addEventListener('click',()=>{shown+=page(); draw();});
   function go(art,d){ const s=art.querySelector('.tsl'); const w=s.clientWidth; const k=Math.round(s.scrollLeft/w)+d; const n=s.children.length; s.scrollTo({left:Math.max(0,Math.min(n-1,k))*w,behavior:'smooth'}); }
   grid.addEventListener('click',e=>{
     const art=e.target.closest('.tc'); if(!art) return;
@@ -2090,7 +2220,7 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
   $('lbc').onclick=()=>{lbx.hidden=true}; $('lbp').onclick=()=>step(-1); $('lbn').onclick=()=>step(1);
   lbx.addEventListener('click',e=>{ if(e.target===lbx) lbx.hidden=true; });
   document.addEventListener('keydown',e=>{ if(lbx.hidden) return; if(e.key==='Escape') lbx.hidden=true; if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
-  window.galFilter = r => { cur = r || 'Todos'; shown = 6; draw(); grid.scrollLeft = 0; $('trabajos').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  window.galFilter = r => { cur = r || 'Todos'; shown = page(); draw(); $('trabajos').scrollIntoView({behavior: 'smooth', block: 'start'}); };
   $('svcQuote').addEventListener('click', () => { location.hash = 'presupuesto'; });
   const MAP = {'Electricidad':'Electricidad','Mantenimiento':'Mantenimiento industrial','Electromecánica':'Mantenimiento industrial','Calderas':'Calderas','Refrigeración':'Refrigeración','Acero inoxidable':'Acero inoxidable','Herrería y fabricaciones':'Herrería y estructuras','Montajes y proyectos':'Montajes y proyectos'};
   $('svc').addEventListener('click', e => { const c = e.target.closest('.card[data-t]'); if (c) window.galFilter(MAP[c.dataset.t]); });
