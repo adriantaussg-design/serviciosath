@@ -2107,7 +2107,8 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
 /* ===== routing ===== */
 const views = ['home', 'servicios', 'productos', 'dci'];
 let cur = 'home';
-// Al recargar (por ejemplo, tirando la página hacia abajo) no saltar a la sección: se queda donde estaba, con el logo a la vista
+// Al recargar (por ejemplo, tirando la página hacia abajo) mostrar siempre el principio, con el logo y el título enteros
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 let reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
 const DEFT = {servicios: 'rubros', productos: 'catalogo'}, curT = {...DEFT};
 const setTab = (v, t) => {
@@ -2128,7 +2129,8 @@ const route = () => {
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
   const sec = el && el.closest('[data-tab]');
   if (DEFT[v]) setTab(v, sec ? sec.dataset.tab : (views.includes(h) ? DEFT[v] : curT[v]));
-  if (reloaded) reloaded = false; else if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  if (el && !reloaded) el.scrollIntoView(); else window.scrollTo(0, 0);
+  reloaded = false;
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && a.getAttribute('href').length > 1) { e.preventDefault(); route(); } });
 window.addEventListener('hashchange', route); route();
