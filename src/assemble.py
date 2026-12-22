@@ -14,6 +14,8 @@ def save(src,dst,h=None):
     if h and im.height>h: im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS)
     im.save('img/'+dst,'PNG',optimize=True)
 save('at_mark.png','mark-at.png',96);save('ath_mark.png','mark-ath.png',96);save('at_d_logo.png','logo-at.png');save('ath_logo.png','logo-ath.png')
+# icono de la pestaña: cuadrado, con el logo entero centrado para que no se achate
+m=Image.open('ath_mark.png').convert('RGBA');n=max(m.size);ic=Image.new('RGBA',(n,n),(0,0,0,0));ic.paste(m,((n-m.width)//2,(n-m.height)//2));ic.resize((192,192),Image.LANCZOS).save('img/icono-ath.png','PNG',optimize=True)
 for k,v in {'__AT_MARK__':'img/mark-at.png','__ATH_MARK__':'img/mark-ath.png','__AT_LOGO_D__':'img/logo-at.png','__ATH_LOGO__':'img/logo-ath.png'}.items(): s=s.replace(k,v)
 s=s.replace('/*DATA*/[]',open('products.json').read())
 s=s.replace('/*GMAP*/{}',open('gmap.json').read())
