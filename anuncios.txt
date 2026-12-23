@@ -1,0 +1,19 @@
+# ANUNCIOS DE LA BARRA SUPERIOR DE ATH
+#
+# Cada renglón es un anuncio. Para cambiar uno, editá el texto y guardá.
+# Los renglones que empiezan con # no se muestran: sirven para apagar un anuncio sin borrarlo.
+#
+# Opcional, separado con una barra vertical |
+#   a dónde lleva        | #catalogo   (también #ofertas #kits #calculadora #consulta-ath #local)
+#   desde y hasta cuándo | desde 2/1/2027 | hasta 15/1/2027
+#   solo algunos días    | días martes, jueves
+#
+# Lo que va entre *asteriscos* sale en amarillo.
+
+*10% DE DESCUENTO* ABONANDO EN EFECTIVO EN COMPRAS SUPERIORES A $150.000 | #catalogo
+*Envío gratis* a San Vicente y Alejandro Korn | #local
+*¿Tenés una lista de materiales?* Mandala y te la cotizamos por WhatsApp | #consulta-ath
+
+# Este renglón no es un anuncio: es la cuenta que ve el cliente en su pedido ("te faltan $... para el descuento").
+# Si cambia la promoción de arriba, cambialo también acá. Para apagarlo, ponele # adelante.
+Descuento en efectivo: 10% desde $150.000
