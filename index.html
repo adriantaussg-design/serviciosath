@@ -1213,7 +1213,7 @@ body.atx-at .athline{display:none!important}
 }
 /* ===== ATH: luz que se mueve en la línea de envío (solo animación, respeta reduced motion) ===== */
 .athline{position:relative;overflow:hidden}
-.athline .wrap{position:relative;z-index:1;align-items:center}
+.athline .wrap{position:relative;z-index:1;align-items:center;justify-content:center;text-align:center}
 .athline::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,rgba(255,194,46,0),rgba(255,194,46,.34),rgba(255,194,46,0));pointer-events:none;animation:athluz 9s ease-in-out infinite}
 @keyframes athluz{0%{transform:translateX(-110%)}55%,100%{transform:translateX(420%)}}
 @media (prefers-reduced-motion:reduce){.athline::after{animation:none;display:none}}
@@ -1278,7 +1278,7 @@ body.atx-at .amphead{display:none!important}
 }
 /* ===== ATH: una sola línea con envío y retiro, sin bloques encima del catálogo ===== */
 .athline{background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
-.athline .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
+.athline .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;align-items:center;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
 .athline span{display:inline-flex;align-items:center;gap:7px}
 .athline svg{width:17px;height:17px;flex:none;color:#17834a}
 .athline .promo{display:none}
