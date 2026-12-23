@@ -1283,6 +1283,12 @@ body.atx-at .amphead{display:none!important}
 .athline svg{width:17px;height:17px;flex:none;color:#17834a}
 .athline .promo{display:none}
 @media(max-width:600px){.athline{padding-block:6px}.athline .wrap{gap:2px 14px;font-size:12px}.athline span:nth-child(3){display:none}}
+.wa-tool{display:none}
+@media(max-width:600px){
+ html:has(#v-productos:not([hidden])) .fab{display:none}
+ html:has(#v-productos:not([hidden])) .cbar{left:12px;width:calc(100% - 24px)}
+ .wa-tool{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1584,11 +1590,13 @@ body.atx-at .amphead{display:none!important}
           <h2 id="catTitle">Todos los productos</h2>
           <button type="button" class="railopen" id="railOpen" aria-controls="railBox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Categorías</button>
           <input id="q" type="hidden">
+          <a class="wa-tool" id="waCat" href="#" target="_blank" rel="noopener">WhatsApp</a>
           <select id="sort" aria-label="Ordenar"><option value="cat">Más relevantes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="az">Nombre A-Z</option></select>
         </div>
         <div class="mcats" id="mcats"></div>
         <div class="mcats fon" id="fon"></div>
         <p class="count" id="count"></p>
+        <p class="note" style="margin:0 0 10px">Algunas fotos son ilustrativas: el producto puede variar un poco respecto de la imagen.</p>
         <div class="prods" id="prods"></div>
         <div class="more"><button class="btn o" id="more" type="button">Ver más productos</button></div>
         <p class="note">Precios minoristas actualizados al <span id="fechaPrecios">4/12/2026</span>. Te confirmamos stock y precio final por WhatsApp. Imágenes ilustrativas.</p>
@@ -1704,7 +1712,7 @@ body.atx-at .amphead{display:none!important}
     <button class="link dback" type="button" id="dback">← Volver a los productos</button>
     <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name" maxlength="120" aria-required="true"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
     <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30" aria-required="true"></div><div class="field"><label for="o-mail">Email (opcional)</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
-    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis en San Vicente y Alejandro Korn)</option></select></div><div class="field"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
+    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis)</option></select></div><div class="field"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
     <p class="note derr" id="o-note" role="alert" hidden></p>
     <button class="btn wa" type="button" id="send">Enviar pedido por WhatsApp</button>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="link" type="button" id="copy">Copiar el pedido</button><button class="link" type="button" id="clear">Vaciar</button></div>
@@ -1859,9 +1867,9 @@ const ART = {
 };
 const GM = /*GMAP*/{};
 const PH = new Set(["ATH311", "ATH342", "ATH373", "CCAC007", "CCCA005", "CCCA006", "HIHM015", "HIIM005", "HIIM006", "ILIE001", "ILIE010", "ILLT012", "ILLT014", "ILPE001", "ILPE007", "ILPE010", "ILPE011", "IVCP007", "IVCP008", "IVCP010", "IVFA010", "IVSD004", "LLTB001", "LLTB004", "LLTB008", "LLTB009", "PMTD019", "PMTD020", "PMTD025", "TCCE014", "TCGT002"]);
-const art = p => {
+const art = (p, lab) => {
   if (p.id && PH.has(p.id)) return `<img src="photos/${p.id}.jpg" alt="" loading="lazy">`;
-  if (p.id && GM[p.id]) return `<img src="photos/g/${GM[p.id]}.jpg" alt="" loading="lazy"><span class="ilu">Imagen ilustrativa</span>`;
+  if (p.id && GM[p.id]) return `<img src="photos/g/${GM[p.id]}.jpg" alt="" loading="lazy">${lab ? '<span class="ilu">Imagen ilustrativa</span>' : ''}`;
   let inner;
   if (p.g === 'breaker' || p.g === 'rcd') inner = breaker(p.k, p.g === 'rcd');
   else if (p.g === 'cable') { const c = cableCol(p); inner = SH + [36, 30, 24, 18].map((r, i) => `<ellipse cx="60" cy="62" rx="${r+6}" ry="${r}" fill="none" stroke="${c}" stroke-width="7" opacity="${1-i*.08}"/>`).join('') + `<ellipse cx="60" cy="62" rx="16" ry="12" fill="var(--tile)"/><path d="M96 62q10 20 20 22" stroke="${c}" stroke-width="7" fill="none"/><circle cx="114" cy="84" r="4" fill="#c8743a"/>`; }
@@ -1939,8 +1947,8 @@ const closeCart = luego => { if ($('drawer').classList.contains('paso2')) cerrar
 $('closeCart').addEventListener('click', () => closeCart()); $('scrim').addEventListener('click', () => closeCart());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeCart(); });
 const faltaDato = () => {
-  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : null;
-  ['o-name', 'o-tel'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
+  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : $('o-del').value.startsWith('Envío') && $('o-zone').value.trim().length < 2 ? ['o-zone', 'Para el envío a domicilio escribí la localidad.'] : null;
+  ['o-name', 'o-tel', 'o-zone'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
   $('o-note').hidden = !falta; $('o-note').textContent = falta ? falta[1] : ''; if (falta) $(falta[0]).focus();
   return !!falta;
 };
@@ -2237,6 +2245,7 @@ const cPh = () => { $('c-msg').placeholder = segVal('c-to').dataset.v === 'at' ?
 $('c-to').addEventListener('seg', cPh); cPh();
 $('cdAt').href = waLink(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.');
 $('cdAth').href = waLink(WA_ATH, 'Hola ATH! Quiero hacer una consulta por productos.');
+$('waCat').href = waLink(WA_ATH, 'Hola ATH! Quiero consultar por productos.');
 // Deja elegido el negocio de la sección donde está la persona (no pisa un mensaje ya empezado)
 const contactTo = v => { if ($('c-msg').value.trim()) return; [...$('c-to').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); cPh(); };
 $('cform').addEventListener('submit', e => {
@@ -2281,7 +2290,7 @@ const INSTALL = /Protección|Tableros|Iluminación|Llaves/;
 let pvLast = null;
 const openPV = id => {
   const p = byId[id]; if (!p) return; const [c, t] = st(p); pvLast = document.activeElement;
-  $('pv').innerHTML = `<button class="x" type="button" id="pvX" aria-label="Cerrar">×</button><div class="tileart">${art(p)}</div><div class="info"><div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${esc(p.b || 'ATH')}</div><h3>${esc(p.n)}</h3>${p.d ? `<p style="color:var(--mut);font-size:15px">${esc(p.d)}</p>` : ''}<span class="stock ${c}">${t}</span><div class="pr">${p.p ? precioTxt(p) + `<small style="font:500 15px Inter;color:var(--mut)">${unitTxt(p)}</small>` : 'Precio a consultar'}</div><dl><dt>Código</dt><dd>${p.id.startsWith('ATH') ? '-' : esc(p.id)}</dd><dt>Categoría</dt><dd>${esc(p.c)} · ${esc(p.sc)}</dd>${p.u === 'm' ? '<dt>Venta</dt><dd>Por metro</dd>' : ''}</dl>${cardBuy(p).replace('class="buy"', 'class="buy" style="padding:0"')}<div class="acts"><button class="btn wa" type="button" id="pvAsk">Consultar este producto</button>${INSTALL.test(p.c) ? '<button class="btn b" type="button" id="pvInst">¿Lo instalamos? Pedí presupuesto</button>' : ''}</div><p class="note" style="margin:0">Precio de lista actualizado al ${TIENDA.fecha}. Te confirmamos stock y precio final por WhatsApp.</p></div>`;
+  $('pv').innerHTML = `<button class="x" type="button" id="pvX" aria-label="Cerrar">×</button><div class="tileart">${art(p, true)}</div><div class="info"><div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${esc(p.b || 'ATH')}</div><h3>${esc(p.n)}</h3>${p.d ? `<p style="color:var(--mut);font-size:15px">${esc(p.d)}</p>` : ''}<span class="stock ${c}">${t}</span><div class="pr">${p.p ? precioTxt(p) + `<small style="font:500 15px Inter;color:var(--mut)">${unitTxt(p)}</small>` : 'Precio a consultar'}</div><dl><dt>Código</dt><dd>${p.id.startsWith('ATH') ? '-' : esc(p.id)}</dd><dt>Categoría</dt><dd>${esc(p.c)} · ${esc(p.sc)}</dd>${p.u === 'm' ? '<dt>Venta</dt><dd>Por metro</dd>' : ''}</dl>${cardBuy(p).replace('class="buy"', 'class="buy" style="padding:0"')}<div class="acts"><button class="btn wa" type="button" id="pvAsk">Consultar este producto</button>${INSTALL.test(p.c) ? '<button class="btn b" type="button" id="pvInst">¿Lo instalamos? Pedí presupuesto</button>' : ''}</div><p class="note" style="margin:0">Precio de lista actualizado al ${TIENDA.fecha}. Te confirmamos stock y precio final por WhatsApp.</p></div>`;
   $('pv').hidden = false; $('pvScrim').hidden = false; $('pvX').focus({preventScroll: true}); abrirCapa(() => { $('pv').hidden = true; $('pvScrim').hidden = true; if (pvLast) pvLast.focus({preventScroll: true}); });
   $('pvAsk').addEventListener('click', () => openWA(WA_ATH, `Hola ATH! Consulta por: ${p.n}${p.b ? ' ' + p.b : ''}${p.id.startsWith('ATH') ? '' : ' (' + p.id + ')'}. ¿Tienen stock y cuál es el precio?`));
   const ins = $('pvInst'); if (ins) ins.addEventListener('click', () => closePV(() => { location.hash = 'presupuesto'; $('q-svc').value = 'Montajes y proyectos'; $('q-desc').value = `Necesito la instalación de: ${p.n}${p.b ? ' ' + p.b : ''}.`; }));
