@@ -1,0 +1,10 @@
+{
+  "_ayuda": "Mensajes de la barra de arriba de Adrián Taus (Servicios y Certificado DCI). Para cambiar un anuncio se edita solo este archivo. fuerte: lo que va destacado. texto: el resto. corto: versión para el celular (hasta 45 letras). enlace: a dónde lleva (opcional). desde y hasta: fechas AAAA-MM-DD para que aparezca y se quite solo (opcional).",
+  "avisos": [
+    {"fuerte": "¿Se paró tu producción?", "texto": "Las urgencias pasan primero.", "corto": "Las urgencias pasan primero", "enlace": "#urgencias"},
+    {"fuerte": "Certificado DCI", "texto": "Hasta 3 cuotas sin interés.", "corto": "DCI: hasta 3 cuotas sin interés", "enlace": "#dci"},
+    {"fuerte": "Más de 20 años de trayectoria", "texto": "Trabajamos en CABA y toda la provincia de Buenos Aires.", "corto": "CABA y provincia de Buenos Aires"},
+    {"fuerte": "Mantenimiento preventivo", "texto": "Visitas mensuales, trimestrales o semestrales. Armá tu plan.", "corto": "Armá tu plan de mantenimiento", "enlace": "#plan"},
+    {"fuerte": "Relevamiento de equipos", "texto": "Cargá tus equipos y llegamos sabiendo qué vamos a ver.", "corto": "Hacé el relevamiento de tus equipos", "enlace": "#relevamiento"}
+  ]
+}

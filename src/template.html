@@ -1016,6 +1016,141 @@ html{overscroll-behavior-y:none}
 .tabs a.regb{background:var(--ink);color:var(--bg);border-color:var(--ink)}.regm{display:none}
 #v-registrarse{background:var(--soft)}.regc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:460px;margin-inline:auto}.regc h1{font-size:32px}.regc form{display:grid;gap:14px;margin-top:16px}.regc .mut{color:var(--mut);margin-top:8px}.regc .sm{font-size:14px;margin:0}
 @media(max-width:600px){.tabs a.regb{display:none}.regm:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}.regm .regb{flex:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:8px}}
+/* ===== Adrián Taus: movimiento y luz. Todo con prefijo atx- y solo dentro de Servicios y DCI ===== */
+.atx-av{background:linear-gradient(180deg,#30353c,#23272d);color:#fff;height:38px;position:relative;overflow:hidden}
+.atx-av:empty{visibility:hidden}.atx-off .atx-av{display:none}
+.atx-avb{height:100%;display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto}
+.atx-avt{flex:1;height:100%;position:relative;overflow:hidden}
+.atx-avt>*{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap;color:#fff;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,visibility 0s .5s}
+.atx-avt>.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.atx-avt>.fue{transform:translateY(-100%)}
+.atx-avt b{color:#ffc22e;font-weight:700}
+.atx-avt a i{font-style:normal;color:#ffc22e;transition:transform .2s}.atx-avt a:hover i{transform:translateX(4px)}
+.atx-avt a:hover span{text-decoration:underline;text-underline-offset:3px}
+.atx-avt a:focus-visible,.atx-avb button:focus-visible{outline:2px solid #ffc22e;outline-offset:-3px}
+.atx-avt .cor{display:none}
+.atx-avb button{flex:none;width:36px;height:38px;border:0;background:none;color:#fff;opacity:.75;cursor:pointer;display:grid;place-items:center}
+.atx-avb button:hover{opacity:1}
+.atx-avp{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffc22e;transform:scaleX(0);transform-origin:left}
+@keyframes atx-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.atx-hero{position:relative;overflow:hidden;background:#14171b!important;color:#fff;border-bottom:0!important;padding-block:0!important;isolation:isolate}
+.atx-ph{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:60% 46%;z-index:-2}
+.atx-ph.lz{display:none}
+.atx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,17,21,.95) 0,rgba(14,17,21,.86) 45%,rgba(14,17,21,.5) 100%)}
+.atx-hero .wrap{min-height:300px;padding-block:34px 0;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:22px 48px!important}
+.svcinfo.atx-hero h1{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em;line-height:1.06;max-width:17em;text-wrap:balance}
+.svcinfo.atx-hero p{color:rgba(255,255,255,.86);font-size:17px;max-width:46ch;margin-top:10px}
+.atx-hero .btn{margin-top:18px}
+.atx-num{display:flex;gap:30px;margin:0}
+.atx-num div{border-left:2px solid #ffc22e;padding-left:14px;display:flex;flex-direction:column-reverse}
+.atx-num dt{font-size:14px;opacity:.86}
+.atx-num dd{margin:0;font:900 clamp(34px,3.6vw,50px)/1 Archivo,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.svcinfo.atx-hero .howbuy{grid-column:1/-1;align-self:end;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:14px 0 16px;font-size:15px;position:relative}
+.atx-hero .howbuy li{position:relative;padding-top:14px}
+.atx-hero .howbuy li::before,.atx-hero .howbuy li::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:rgba(255,255,255,.22)}
+.atx-hero .howbuy li::after{background:#ffc22e;transform:scaleX(0);transform-origin:left}
+.atx-hero.atx-in .howbuy li::after{transform:none;transition:transform .7s ease-out calc(.3s + var(--n)*.6s)}
+.atx-hero .howbuy li:nth-child(1){--n:0}.atx-hero .howbuy li:nth-child(2){--n:1}.atx-hero .howbuy li:nth-child(3){--n:2}
+/* en los formularios la portada queda chica para llegar antes a lo que hay que completar */
+#v-servicios:has(#rubros[hidden]) .atx-hero .wrap{min-height:0;padding-block:18px}
+#v-servicios:has(#rubros[hidden]) .atx-hero :is(.atx-num,.howbuy,.btn){display:none}
+#v-servicios:has(#rubros[hidden]) .atx-hero h1{font-size:24px;max-width:none}
+#v-servicios:has(#rubros[hidden]) .atx-hero p{font-size:15px;max-width:none;margin-top:4px}
+/* linterna: en la computadora, el mouse ilumina la foto del trabajo */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .atx-ph.lz{display:block;z-index:-1;opacity:0;transition:opacity .35s;-webkit-mask:radial-gradient(circle 210px at var(--mx,70%) var(--my,50%),rgba(0,0,0,.72),transparent);mask:radial-gradient(circle 210px at var(--mx,70%) var(--my,50%),rgba(0,0,0,.72),transparent)}
+ .atx-hero.luz .lz{opacity:1}
+}
+/* portada del certificado */
+.atx-dci{background:#14171b;color:#fff}
+.atx-dci .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 56px;align-items:center}
+.atx-dci .wrap>:not(figure){grid-column:1}
+.atx-dci figure{grid-column:2;grid-row:1/span 4;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.atx-dci figure img{width:100%;height:100%;object-fit:cover;display:block}
+.dcihero.atx-dci .kick{color:#ffc22e}.dcihero.atx-dci .lede{color:rgba(255,255,255,.86)}
+/* botones: reflejo, elevación y estados */
+:is(#v-servicios,#v-dci) :is(.btn.y,.btn.wa,.btn.b,.urgpill,.urgbtn){position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background-color .2s,filter .2s}
+:is(#v-servicios,#v-dci) :is(.btn.y,.btn.wa,.btn.b,.urgpill,.urgbtn)::after,.cuobanner::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%) skewX(-16deg);pointer-events:none}
+:is(#v-servicios,#v-dci) .urgbtn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+:is(#v-servicios,#v-dci) :is(.btn.wa,.btn.y,.urgbtn).atx-brilla::after,.cuobanner.atx-brilla::after{animation:atx-brillo 1s .5s ease-out}
+@keyframes atx-brillo{to{transform:translateX(330%) skewX(-16deg)}}
+:is(#v-servicios,#v-dci) :is(.btn,.urgpill,.urgbtn):focus-visible{outline:3px solid #8a5d00;outline-offset:3px}
+:is(.atx-hero,.svcbar,.pout) :is(.btn,.urgpill):focus-visible{outline-color:#fff!important}
+:is(#v-servicios,#v-dci) :is(.btn,.urgpill,.urgbtn):not(:disabled):active{transform:scale(.97)!important}
+#v-dci .cuobanner{position:relative;overflow:hidden}
+@media(hover:hover){
+ :is(#v-servicios,#v-dci) :is(.btn.y,.btn.b,.urgpill,.urgbtn):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,20,20,.24)}
+ :is(#v-servicios,#v-dci) .btn.wa:not(:disabled):hover{transform:translateY(-2px);background:#178347;box-shadow:0 8px 22px rgba(31,157,85,.42)}
+ :is(#v-servicios,#v-dci) :is(.btn.y,.btn.wa,.btn.b,.urgpill,.urgbtn):hover::after{animation:atx-brillo .8s ease-out}
+ #urgencias:has(.urgbtn:hover)::before,#urgencias:has(.urgbtn:hover)::after{animation:atx-cinta .8s linear infinite}
+ #rubros .tc{transition:box-shadow .25s}
+ #rubros .tc:hover{box-shadow:0 16px 34px rgba(16,24,40,.18)}
+ #rubros .tsl img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+ #rubros .tc:hover .tsl img{transform:scale(1.07)}
+ #rubros .tcar::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+ #rubros .tc:hover .tcar::after{transform:translateX(100%);transition:transform .8s ease-out}
+ #rubros .tq:hover{background:#178347;box-shadow:0 5px 14px rgba(31,157,85,.35)}
+ #svc button:hover svg{animation:atx-ico .5s ease-out}
+}
+@keyframes atx-cinta{to{background-position:39.6px 0}}
+@keyframes atx-ico{40%{transform:scale(1.28) rotate(-10deg)}70%{transform:scale(.96) rotate(5deg)}}
+/* consultar por un trabajo: ahora se ve como botón */
+#rubros .tcar{overflow:hidden}
+#rubros .tb .tq{background:#1a8549;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-size:13px;transition:background-color .2s,box-shadow .2s}
+#rubros .tb .tq:active,#rubros .tmo:active{transform:scale(.97)}
+#rubros .tb .tq:focus-visible,#rubros .tmo:focus-visible,#rubros .tnav:focus-visible{outline:3px solid #8a5d00;outline-offset:2px}
+/* rubro elegido: se pinta de izquierda a derecha y el panel suma una foto de ese rubro */
+#svc button[aria-pressed=true]{animation:atx-pinta .35s ease-out}
+@keyframes atx-pinta{from{clip-path:inset(0 100% 0 0 round 6px)}to{clip-path:inset(0 round 6px)}}
+.atx-foto{display:none}
+@media(min-width:1001px){
+ .svpanel:not(.todos){display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:1fr auto;position:relative;overflow:hidden}
+ .svpanel:not(.todos) .btn{justify-self:start}
+ .svpanel:not(.todos) .atx-foto{display:block;grid-column:2;grid-row:1/3;position:relative;margin:-18px -20px -18px 0;overflow:hidden}
+ .svpanel .atx-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:atx-abre .7s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes atx-abre{from{transform:scale(1.14);opacity:0}}
+/* secciones: subrayado que se desliza y entrada suave */
+#v-servicios .subtabs a{position:relative}
+#v-servicios .subtabs a[aria-current=true]{border-bottom-color:transparent!important}
+#v-servicios .subtabs a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:#141414;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+#v-servicios .subtabs a[aria-current=true]::after{transform:none}
+#v-servicios [data-tab]:not([hidden]){animation:atx-fade .35s ease-out}
+@keyframes atx-fade{from{opacity:0}}
+#pout .cal div.on{animation:atx-mes .4s ease-out backwards}
+#pout .cal div:nth-child(n+4){animation-delay:.08s}#pout .cal div:nth-child(n+7){animation-delay:.16s}#pout .cal div:nth-child(n+10){animation-delay:.24s}
+@keyframes atx-mes{from{transform:scale(.6);opacity:0}}
+.atx-sale{opacity:0;transform:translateY(22px)}
+.atx-sale.ya{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+/* foto ampliada: entrada suave y consulta directa */
+#lbx:not([hidden]){animation:atx-fade .2s ease-out}
+.atx-lbw{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#1a8549;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.atx-lbw:hover{background:#178347}.atx-lbw:focus-visible,.lbx button:focus-visible{outline:3px solid #ffc22e;outline-offset:2px}
+.lbx{padding-bottom:112px}.lbx .lbt{bottom:68px}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){
+ .atx-ph{animation:atx-par linear both;animation-timeline:scroll();animation-range:0 520px}
+ @keyframes atx-par{to{transform:translateY(9%)}}
+}}
+@media(max-width:1000px){
+ .atx-hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .atx-dci .wrap{grid-template-columns:minmax(0,1fr)}.atx-dci figure{display:none}
+}
+@media(max-width:600px){
+ .atx-avt .lar{display:none}.atx-avt .cor{display:inline;font-weight:600;color:#fff}
+ .atx-avt>*{font-size:13.5px}.atx-avb [data-a="-1"]{display:none}.atx-av{padding-inline:12px 4px}.atx-avt>*{justify-content:flex-start}
+ .atx-avb button{width:40px}
+ .atx-hero .wrap{min-height:0;padding-block:20px!important}
+ .svcinfo.atx-hero h1{font-size:23px}.svcinfo.atx-hero p{font-size:14px;margin-top:6px}
+ .svcinfo.atx-hero :is(.atx-num,.howbuy,.btn){display:none}
+ #v-servicios:has(#rubros[hidden]) .atx-hero h1{font-size:18px}#v-servicios:has(#rubros[hidden]) .atx-hero p{font-size:13px}
+ #v-servicios:has(#rubros[hidden]) .atx-hero .wrap{padding-block:12px!important}
+ #v-servicios .subtabs a::after{height:2px;bottom:-2px}
+ #rubros .tb .tq{padding:6px 10px;font-size:12.5px}#rubros .tc .tact{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+ #v-servicios *,#v-servicios *::before,#v-servicios *::after,#v-dci *,#v-dci *::before,#v-dci *::after,#lbx{animation:none!important;transition:none!important}
+ .atx-sale{opacity:1;transform:none}.atx-hero .howbuy li::after{transform:none}
+}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1071,11 +1206,13 @@ html{overscroll-behavior-y:none}
 
 <!-- DCI -->
 <main id="v-dci" hidden>
-  <section class="band dcihero"><div class="wrap">
+  <div class="atx-av"></div>
+  <section class="band dcihero atx-dci"><div class="wrap">
     <p class="kick">Adrián Taus · Electricidad</p>
     <h1>Certificado DCI</h1>
     <div class="cuobanner"><span class="cuoi" aria-hidden="true">%</span><div><b>Hasta 3 cuotas sin interés</b><span>Facilidades de pago para que hacer tu certificado sea accesible. Consultanos al coordinar el turno.</span></div></div>
     <p class="lede">La Declaración de Conformidad de Instalación (DCI) la pide la distribuidora para conectar un medidor nuevo, aumentar la potencia o regularizar un suministro. Revisamos tu instalación en el lugar y, si está en condiciones, firmamos el certificado. Si hay que adecuar algo, te pasamos el presupuesto.</p>
+    <figure><img src="t/tableros-ind-1-m.webp" alt="Tablero eléctrico armado por Adrián Taus" loading="lazy" decoding="async"></figure>
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap quote dciw">
     <aside class="dciside">
@@ -1159,6 +1296,7 @@ html{overscroll-behavior-y:none}
 
 <!-- SERVICIOS -->
 <main id="v-servicios" hidden>
+  <div class="atx-av"></div>
   <div class="band hero-at svcbar"><div class="wrap">
     <img class="herologo" src="__AT_LOGO_D__" alt="Adrián Taus Servicios Generales">
     <label class="need"><span class="sr">Elegí un rubro</span><select id="svNeed"></select></label>
@@ -1167,22 +1305,25 @@ html{overscroll-behavior-y:none}
   <nav class="subtabs" aria-label="Secciones de servicios"><div class="wrap"><span class="lead">Elegí qué ver:</span>
     <a href="#rubros" data-t="rubros">Qué hacemos</a><a href="#relevamiento" data-t="relevamiento">Relevamiento de equipos</a><a href="#plan" data-t="plan">Plan preventivo</a><a href="#presupuesto" data-t="presupuesto">Pedir presupuesto</a>
   </div></nav>
-  <div class="band svcinfo"><div class="wrap">
-    <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p></div>
+  <div class="band svcinfo atx-hero">
+    <img class="atx-ph" src="t/tablero-tanques-1.webp" srcset="t/tablero-tanques-1-m.webp 800w, t/tablero-tanques-1.webp 1280w" sizes="100vw" alt="" loading="lazy" decoding="async"><img class="atx-ph lz" src="t/tablero-tanques-1.webp" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+    <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p><a class="btn wa" id="atxWa" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+    <dl class="atx-num"><div><dt>años de trayectoria</dt><dd>+<span>20</span></dd></div><div><dt>trabajos para ver</dt><dd><span id="atxTr">37</span></dd></div><div><dt>rubros</dt><dd><span id="atxRu">8</span></dd></div></dl>
     <ol class="howbuy"><li><b>1</b>Contanos el trabajo</li><li><b>2</b>Lo evaluamos</li><li><b>3</b>Te pasamos el presupuesto</li></ol>
   </div></div>
   <section class="band tabp" data-tab="rubros" id="rubros"><div class="wrap">
     <div class="svlay">
       <aside class="svrail" aria-label="Rubros"><b class="svh">Qué hacemos</b><div id="svc" role="group" aria-label="Elegí un rubro"></div></aside>
       <div class="svmain" id="trabajos">
-        <div class="svpanel"><div id="svInfo" aria-live="polite"></div><button class="btn y" type="button" id="svcQuote">Pedir presupuesto</button></div>
+        <div class="svpanel"><div id="svInfo" aria-live="polite"></div><button class="btn y" type="button" id="svcQuote">Pedir presupuesto</button><div class="atx-foto" id="svFoto" aria-hidden="true"></div></div>
         <h3 class="svh3">Trabajos realizados</h3>
         <div class="tgrid" id="tgrid"></div>
         <p class="tmore"><button class="chip" id="tmoreBtn" type="button" hidden>Ver más trabajos</button></p>
       </div>
     </div>
   </div></section>
-  <div class="lbx" id="lbx" hidden role="dialog" aria-label="Foto ampliada"><button type="button" class="lbc" id="lbc" aria-label="Cerrar">✕</button><button type="button" class="lbp" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button type="button" class="lbn" id="lbn" aria-label="Siguiente">›</button><div class="lbt" id="lbt"></div></div>
+  <div class="lbx" id="lbx" hidden role="dialog" aria-label="Foto ampliada"><button type="button" class="lbc" id="lbc" aria-label="Cerrar">✕</button><button type="button" class="lbp" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button type="button" class="lbn" id="lbn" aria-label="Siguiente">›</button><div class="lbt" id="lbt"></div><a class="atx-lbw" id="lbw" target="_blank" rel="noopener">Consultar por algo parecido</a></div>
 
   <section class="band tabp" data-tab="plan" id="plan" style="background:var(--soft)"><div class="wrap">
     <div class="sub"><div><h2>Armá tu plan de mantenimiento preventivo</h2><p>Elegí qué equipos querés cubrir y cada cuánto. Te armamos la propuesta con visitas programadas.</p></div></div>
@@ -2519,11 +2660,13 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     bar.innerHTML=`<button type="button" class="svall" aria-pressed="${!x}" data-c="Todos">${tIcon('catalogo')}<span>Todos los rubros</span></button>`+svc.map(o=>`<button type="button" aria-pressed="${o===x}" data-c="${esc(o.t)}">${ic(o.k)}<span>${esc(o.t)}</span></button>`).join('');
     $('svInfo').innerHTML=x?`<h2>${esc(x.t)}</h2><p>${esc(x.d)}</p><ul>${x.i.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<h2>Todos los rubros</h2><p>Para hogares, comercios, frigoríficos, fábricas, farmacéuticas e industria alimenticia. Tocá un rubro para ver sus trabajos.</p>';
     $('svInfo').parentNode.classList.toggle('todos',!x);
+    const f=x&&TRAB.find(j=>j.r===MAP[x.t]); $('svFoto').innerHTML=f?`<img src="${f.i[0].replace('.webp','-m.webp')}" alt="" loading="lazy">`:'';
     $('svNeed').value=x?x.t:'';
   }
+  const waTrab=j=>waLink(WA_AT,'Hola Adrián! Vi en la web el trabajo "'+j.t+'" y quiero consultar por algo parecido.');
   function card(j){
     const vs=j.v||[], n=j.i.length+vs.length;
-    const wa=waLink(WA_AT,'Hola Adrián! Vi en la web el trabajo "'+j.t+'" y quiero consultar por algo parecido.');
+    const wa=waTrab(j);
     return `<article class="tc" data-id="${j.id}"><div class="tcar"><div class="tsl" tabindex="0" aria-label="Fotos de ${esc(j.t)}">${j.i.map((s,k)=>`<div data-k="${k}" style="--bg:url('${s}')"><img src="${s}" srcset="${s.replace('.webp', '-m.webp')} 800w, ${s} 1280w" sizes="(max-width:700px) 46vw, 33vw" alt="${esc(j.t)} (foto ${k+1} de ${n})" loading="lazy" decoding="async"></div>`).join('')}${vs.map(v=>`<div class="tv" data-v="1"><video src="${v.s}" poster="${v.p}" controls muted playsinline preload="none" aria-label="Video: ${esc(j.t)}"></video></div>`).join('')}</div><span class="ttag">${esc(j.r)}</span>${n>1?`<button type="button" class="tnav p" aria-label="Foto anterior">‹</button><button type="button" class="tnav n" aria-label="Foto siguiente">›</button><span class="tcnt">1 / ${n}</span>`:''}</div><div class="tb"><h3>${esc(j.t)}</h3><p class="tbl">${esc(j.b)}</p><p class="tds" hidden>${esc(j.d)}</p><div class="tact"><button type="button" class="tmo" aria-expanded="false">Ver detalle</button><a class="tq" href="${wa}" target="_blank" rel="noopener">Consultar →</a></div></div></article>`;
   }
   function draw(){
@@ -2547,7 +2690,7 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
   grid.addEventListener('keydown',e=>{ const art=e.target.closest('.tc'); if(!art) return; if(e.key==='ArrowRight'){go(art,1);e.preventDefault();} if(e.key==='ArrowLeft'){go(art,-1);e.preventDefault();} });
   grid.addEventListener('scroll',e=>{ const s=e.target; if(!s.classList||!s.classList.contains('tsl')) return; const c=s.parentNode.querySelector('.tcnt'); if(c) c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+' / '+s.children.length; },true);
   const lbx=$('lbx'), lbi=$('lbi'), lbt=$('lbt');
-  function showLb(){ const j=lb.j; lbi.src=j.i[lb.i]; lbi.alt=j.t; lbt.textContent=j.t+(j.i.length>1?' · '+(lb.i+1)+' / '+j.i.length:''); }
+  function showLb(){ const j=lb.j; lbi.src=j.i[lb.i]; lbi.alt=j.t; $('lbw').href=waTrab(j); lbt.textContent=j.t+(j.i.length>1?' · '+(lb.i+1)+' / '+j.i.length:''); }
   function openLb(id,k){ lb.j=TRAB.find(x=>x.id===id); lb.i=k; showLb(); lbx.hidden=false; $('lbc').focus(); }
   function step(d){ const n=lb.j.i.length; lb.i=(lb.i+d+n)%n; showLb(); }
   $('lbc').onclick=()=>{lbx.hidden=true}; $('lbp').onclick=()=>step(-1); $('lbn').onclick=()=>step(1);
@@ -2557,16 +2700,15 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
   $('svcQuote').addEventListener('click', () => { if (cur !== 'Todos') $('q-svc').value = cur; location.hash = 'presupuesto'; });
   draw();
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hold=0; grid.addEventListener('pointerdown',()=>{hold=Date.now()+7000;}); grid.addEventListener('mouseover',()=>{hold=Date.now()+3000;});
+  let hold=0, turno=0; grid.addEventListener('pointerdown',()=>{hold=Date.now()+7000;}); grid.addEventListener('mouseover',()=>{hold=Date.now()+3000;});
   if(!rm) setInterval(()=>{
     if(document.hidden||!lbx.hidden||Date.now()<hold) return;
-    grid.querySelectorAll('.tc').forEach(art=>{
-      const r=art.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth) return;
-      const s=art.querySelector('.tsl'); const n=s.children.length; if(n<2) return;
-      if([...s.querySelectorAll('video')].some(v=>!v.paused)) return;
-      const k=Math.round(s.scrollLeft/s.clientWidth); s.scrollTo({left:((k+1)%n)*s.clientWidth,behavior:'smooth'});
-    });
-  },2500);
+    /* avanza una tarjeta por vez, no todas juntas */
+    const listas=[...grid.querySelectorAll('.tc')].filter(art=>{ const r=art.getBoundingClientRect(), s=art.querySelector('.tsl'); return r.height&&r.bottom>0&&r.top<innerHeight&&s.children.length>1&&![...s.querySelectorAll('video')].some(v=>!v.paused); });
+    if(!listas.length) return;
+    const s=listas[turno++%listas.length].querySelector('.tsl'), k=Math.round(s.scrollLeft/s.clientWidth);
+    s.scrollTo({left:((k+1)%s.children.length)*s.clientWidth,behavior:'smooth'});
+  },1800);
 })();
 /* ===== registro de clientes de ATH: queda en la planilla de ATH, en Consultas ===== */
 $('regf').addEventListener('submit', async e => {
@@ -2610,6 +2752,52 @@ const route = () => {
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && a.getAttribute('href').length > 1) { e.preventDefault(); route(); } });
 window.addEventListener('hashchange', route); route();
+/* ===== Adrián Taus: movimiento con utilidad (barra de anuncios, portada, aparición al bajar) ===== */
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, S = $('v-servicios'), D = $('v-dci');
+  /* barra de anuncios: los mensajes están en avisos-at.json */
+  const barra = document.createElement('div'); barra.className = 'atx-avb';
+  const linea = document.createElement('i'); linea.className = 'atx-avp';
+  const ubicar = () => { const m = D.hidden ? S : D; m.querySelector('.atx-av').append(barra, linea); };
+  const hoy = new Date(), dia = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  fetch('avisos-at.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    const L = j.avisos.filter(a => (a.fuerte || a.texto) && (!a.desde || a.desde <= dia) && (!a.hasta || a.hasta >= dia));
+    if (!L.length) throw 0;
+    const IC = {pausa: '<svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>', sigue: '<svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>'};
+    const item = a => { const url = /^(#|https:\/\/)/.test(a.enlace || '') ? a.enlace : '', t = url ? 'a' : 'div';
+      return `<${t}${url ? ` href="${esc(url)}"${url[0] === '#' ? '' : ' target="_blank" rel="noopener"'}` : ''}><span class="lar"><b>${esc(a.fuerte || '')}</b> ${esc(a.texto || '')}</span><span class="cor">${esc(a.corto || a.fuerte || a.texto)}</span>${url ? '<i aria-hidden="true">→</i>' : ''}</${t}>`; };
+    barra.innerHTML = (L.length > 1 ? '<button type="button" data-a="-1" aria-label="Anuncio anterior">‹</button>' : '') + `<div class="atx-avt" role="group" aria-label="Anuncios">${L.map(item).join('')}</div>` + (L.length > 1 ? `<button type="button" data-a="1" aria-label="Anuncio siguiente">›</button>${quieto ? '' : `<button type="button" data-a="0" aria-label="Pausar anuncios">${IC.pausa}</button>`}` : '');
+    const tira = barra.querySelector('.atx-avt'), H = [...tira.children]; let n = 0, frenado = false, encima = false;
+    const estado = () => { linea.style.animationPlayState = frenado || encima ? 'paused' : 'running'; };
+    const ver = k => { H[n].className = 'fue'; n = (k + H.length) % H.length; H.forEach((h, i) => { if (i !== n && h.className !== 'fue') h.className = ''; }); H[n].className = 'on'; setTimeout(() => H.forEach((h, i) => { if (i !== n) h.className = ''; }), 550);
+      if (H.length > 1 && !quieto) { linea.style.animation = 'none'; void linea.offsetWidth; linea.style.animation = 'atx-prog 6s linear forwards'; estado(); } };
+    linea.addEventListener('animationend', () => ver(n + 1));
+    barra.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const d = +b.dataset.a;
+      if (d) ver(n + d); else { frenado = !frenado; b.innerHTML = frenado ? IC.sigue : IC.pausa; b.setAttribute('aria-label', frenado ? 'Seguir pasando anuncios' : 'Pausar anuncios'); estado(); } });
+    tira.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { encima = true; estado(); } }); tira.addEventListener('pointerleave', () => { encima = false; estado(); });
+    tira.addEventListener('focusin', () => { encima = true; estado(); }); tira.addEventListener('focusout', () => { encima = false; estado(); });
+    ubicar(); addEventListener('hashchange', ubicar); H[0].className = 'on'; ver(0);
+  }).catch(() => document.body.classList.add('atx-off'));
+  /* portada: consulta directa y números que salen de los trabajos y rubros cargados */
+  $('atxWa').href = waLink(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.');
+  $('atxTr').textContent = TRAB.length; $('atxRu').textContent = svc.length;
+  const hero = S.querySelector('.atx-hero');
+  hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const l = hero.querySelector('.lz'), r = l.getBoundingClientRect(); l.style.setProperty('--mx', e.clientX - r.left + 'px'); l.style.setProperty('--my', e.clientY - r.top + 'px'); hero.classList.add('luz'); });
+  hero.addEventListener('pointerleave', () => hero.classList.remove('luz'));
+  if (quieto || !('IntersectionObserver' in window)) { hero.classList.add('atx-in'); return; }
+  const contar = el => { const fin = +el.textContent, t0 = performance.now(), paso = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
+  /* aparición al bajar: cada elemento entra una sola vez */
+  const io = new IntersectionObserver(es => { let i = 0; es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; io.unobserve(x);
+    if (x === hero) { x.classList.add('atx-in'); x.querySelectorAll('dd span').forEach(contar); return; }
+    if (x.matches('.btn,.urgbtn,.cuobanner')) { x.classList.add('atx-brilla'); return; }
+    x.style.setProperty('--i', Math.min(i++, 5)); x.classList.add('ya');
+    setTimeout(() => { x.classList.remove('atx-sale', 'ya'); x.style.removeProperty('--i'); }, 1100); }); }, {rootMargin: '0px 0px -6% 0px'});
+  const entra = x => { x.classList.add('atx-sale'); io.observe(x); };
+  [S, D].forEach(m => { m.querySelectorAll('.steps>div,.urgt,.dcineed').forEach(entra); m.querySelectorAll('.btn.wa,.btn.y,.urgbtn,.cuobanner').forEach(x => io.observe(x)); });
+  io.observe(hero);
+  const vistos = new Set(), grid = $('tgrid'), nuevos = () => grid.querySelectorAll('.tc').forEach(c => { if (vistos.has(c.dataset.id)) return; vistos.add(c.dataset.id); entra(c); });
+  nuevos(); new MutationObserver(nuevos).observe(grid, {childList: true});
+})();
 drawCart();
 }
 </script>
