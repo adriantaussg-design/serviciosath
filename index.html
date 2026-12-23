@@ -1074,6 +1074,8 @@ html{overscroll-behavior-y:none}
 :is(#v-servicios,#v-dci) .urgbtn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
 :is(#v-servicios,#v-dci) :is(.btn.wa,.btn.y,.urgbtn).atx-brilla::after,.cuobanner.atx-brilla::after{animation:atx-brillo 1s .5s ease-out}
 @keyframes atx-brillo{to{transform:translateX(330%) skewX(-16deg)}}
+:is(#v-servicios,#v-dci) :is(.btn.wa,.btn.y,.urgbtn,.btn.b){position:relative;overflow:hidden;isolation:isolate}
+:is(#v-servicios,#v-dci) :is(.btn.wa,.btn.y,.urgbtn,.btn.b)::after{z-index:-1;pointer-events:none}
 :is(#v-servicios,#v-dci) :is(.btn,.urgpill,.urgbtn):focus-visible{outline:3px solid #8a5d00;outline-offset:3px}
 :is(.atx-hero,.svcbar,.pout) :is(.btn,.urgpill):focus-visible{outline-color:#fff!important}
 :is(#v-servicios,#v-dci) :is(.btn,.urgpill,.urgbtn):not(:disabled):active{transform:scale(.97)!important}
