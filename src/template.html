@@ -20,7 +20,7 @@
    COLOUR near-black for Adrián Taus, electric yellow for ATH, white ground, near-black ink, green for stock
    TYPE Archivo 800 + Inter
    LAYOUT store: yellow band with search, then offers, kits, cable calculator, catalogue with category rail; phone stacks, cart bar fixed at bottom */
-:root{color-scheme:light;--bg:#ffffff;--ink:#12161c;--mut:#566170;--line:#e3e6ea;--soft:#f5f6f8;--tile:#ffffff;--at:#141414;--at2:#8a5d00;--ath:#ffc22e;--athink:#141414;--red:#b42318;--ok:#0f7a3d;--warn:#a15c00;--wa:#1f9d55;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
+:root{color-scheme:light;--bg:#ffffff;--ink:#12161c;--mut:#566170;--line:#e3e6ea;--soft:#f5f6f8;--tile:#ffffff;--at:#141414;--at2:#8a5d00;--ath:#ffc22e;--athink:#141414;--red:#b42318;--ok:#0f7a3d;--warn:#a15c00;--wa:#17834a;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -1176,7 +1176,7 @@ a.athav:hover span{text-decoration:underline;text-underline-offset:3px}
 /* ===== ATH: por qué comprar, búsquedas rápidas, botones que no tapan, movimiento parejo en toda la página ===== */
 .athconf{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 0;padding:0;list-style:none;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
 .athconf li{display:flex;align-items:center;gap:7px}
-.athconf svg{width:18px;height:18px;flex:none;color:#1f9d55}
+.athconf svg{width:18px;height:18px;flex:none;color:#17834a}
 .athq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
 .athq span{font:800 13px Inter,system-ui,sans-serif;margin-right:4px}
 .athq button{font:700 13.5px Inter,system-ui,sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid #141414;background:#fff;color:#141414;cursor:pointer;min-height:36px;transition:background .2s,color .2s,transform .15s}
@@ -1198,7 +1198,7 @@ html.enmov .fab{opacity:.3}
 body.atx-at .tabs a.regb,body.atx-at #openCart,body.atx-at #regm,body.atx-at #cbar,body.atx-at #cdAth,body.atx-at #athbar,body.atx-at #openCart2,body.atx-at #c-to [data-v=ath],body.atx-at .fgrid>div:nth-child(2),body.atx-at .fgrid>div:nth-child(4),body.atx-at #contacto dl>div:nth-child(3){display:none!important}
 body.atx-at #cform .field:first-child{display:none}
 body.atx-at .athline{display:none!important}
-.atx-wa{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s}
+.atx-wa{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;width:58px;height:58px;border-radius:50%;background:#17834a;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s}
 .atx-wa:hover{transform:scale(1.06)}.atx-wa:focus-visible{outline:3px solid #ffc22e;outline-offset:3px}
 .svbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .svbtns .btn{margin-top:0!important}
@@ -1278,7 +1278,7 @@ body.atx-at .amphead{display:none!important}
 .athline{background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
 .athline .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
 .athline span{display:inline-flex;align-items:center;gap:7px}
-.athline svg{width:17px;height:17px;flex:none;color:#1f9d55}
+.athline svg{width:17px;height:17px;flex:none;color:#17834a}
 .athline .promo{display:none}
 @media(max-width:600px){.athline{padding-block:6px}.athline .wrap{gap:2px 14px;font-size:12px}.athline span:nth-child(3){display:none}}
 </style>
@@ -1809,7 +1809,7 @@ const breaker = (n, rcd) => { n = Math.min(Math.max(n || 1, 1), 4); const w = 18
 const cableCol = p => /sinten|subt|tpr|concentr|red|telef|2x0|3x1|5x2/i.test(p.n) ? '#24282e' : /celeste|1x1\b|1x1,5|1\.5$|1x1\.5/i.test(p.n) ? '#4a8fd8' : /1x4|1x6|1x10/i.test(p.n) ? '#2f3338' : '#8a4b2a';
 const ART = {
  contactor: `${SH}<rect x="30" y="20" width="60" height="82" rx="6" fill="#e9ecef" stroke="#b7bec6"/><rect x="36" y="40" width="48" height="40" rx="4" fill="#fafafa" stroke="#cfd4d9"/><rect x="47" y="50" width="26" height="14" rx="2" fill="#26313d"/><rect x="51" y="53" width="18" height="8" fill="#ffd31a"/>${[42,60,78].map(x=>`<circle cx="${x}" cy="29" r="4" fill="#9aa3ad"/><circle cx="${x}" cy="92" r="4" fill="#9aa3ad"/>`).join('')}`,
- gmotor: `${SH}<rect x="32" y="18" width="56" height="84" rx="6" fill="#eceff1" stroke="#b7bec6"/>${[44,60,76].map(x=>`<circle cx="${x}" cy="27" r="3.6" fill="#9aa3ad"/><circle cx="${x}" cy="93" r="3.6" fill="#9aa3ad"/>`).join('')}<circle cx="60" cy="50" r="10" fill="#fff" stroke="#9aa3ad"/><path d="M60 50l6-5" stroke="#2a2f36" stroke-width="2.5"/><rect x="42" y="66" width="15" height="15" rx="3" fill="#1f9d55"/><rect x="63" y="66" width="15" height="15" rx="3" fill="#c4251c"/>`,
+ gmotor: `${SH}<rect x="32" y="18" width="56" height="84" rx="6" fill="#eceff1" stroke="#b7bec6"/>${[44,60,76].map(x=>`<circle cx="${x}" cy="27" r="3.6" fill="#9aa3ad"/><circle cx="${x}" cy="93" r="3.6" fill="#9aa3ad"/>`).join('')}<circle cx="60" cy="50" r="10" fill="#fff" stroke="#9aa3ad"/><path d="M60 50l6-5" stroke="#2a2f36" stroke-width="2.5"/><rect x="42" y="66" width="15" height="15" rx="3" fill="#17834a"/><rect x="63" y="66" width="15" height="15" rx="3" fill="#c4251c"/>`,
  relay: `${SH}<rect x="32" y="64" width="56" height="38" rx="3" fill="#3a3f46"/>${[42,54,66,78].map(x=>`<circle cx="${x}" cy="94" r="3" fill="#9aa3ad"/>`).join('')}<rect x="38" y="20" width="44" height="46" rx="3" fill="#cfe3f3" stroke="#8fb3cf" opacity=".95"/><rect x="46" y="30" width="16" height="26" rx="2" fill="#c8743a"/><rect x="66" y="30" width="8" height="26" fill="#9aa3ad"/>`,
  meter: `${SH}<rect x="24" y="24" width="72" height="78" rx="4" fill="#fbfbfa" stroke="#c9ced4"/><rect x="31" y="34" width="58" height="26" rx="3" fill="#0f2418"/><text x="60" y="53" font-family="Courier New,monospace" font-weight="700" font-size="17" fill="#4cd28a" text-anchor="middle">220.4</text><circle cx="42" cy="74" r="4" fill="#2a2f36"/><circle cx="60" cy="74" r="4" fill="#2a2f36"/><circle cx="78" cy="74" r="4" fill="#c4251c"/><rect x="30" y="86" width="60" height="8" rx="2" fill="#dfe3e7"/>`,
  timer: `${SH}<rect x="30" y="20" width="60" height="82" rx="4" fill="#fbfbfa" stroke="#c9ced4"/><circle cx="60" cy="58" r="23" fill="#eef0f2" stroke="#9aa3ad"/>${Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180;return `<rect x="58.5" y="35" width="3" height="6" fill="${i<10?'#c4251c':'#9aa3ad'}" transform="rotate(${i*15} 60 58)"/>`}).join('')}<circle cx="60" cy="58" r="10" fill="#fff" stroke="#9aa3ad"/><path d="M60 58V49" stroke="#2a2f36" stroke-width="2.5" stroke-linecap="round"/>`,
