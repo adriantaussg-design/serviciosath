@@ -1197,6 +1197,7 @@ html.enmov .fab{opacity:.3}
 /* v9 Adrián Taus sin lo de ATH: solo Inicio, Servicios, Certificado DCI y WhatsApp */
 body.atx-at .tabs a[data-v=productos],body.atx-at .tabs a.regb,body.atx-at #openCart,body.atx-at #regm,body.atx-at #cbar,body.atx-at .fab,body.atx-at #cdAth,body.atx-at #athbar,body.atx-at #openCart2,body.atx-at #c-to [data-v=ath],body.atx-at .fgrid>div:nth-child(2),body.atx-at .fgrid>div:nth-child(4),body.atx-at #contacto dl>div:nth-child(3){display:none!important}
 body.atx-at #cform .field:first-child{display:none}
+body.atx-at .athline,body.atx-at .ampic,body.atx-at #ampB{display:none!important}
 .atx-wa{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s}
 .atx-wa:hover{transform:scale(1.06)}.atx-wa:focus-visible{outline:3px solid #ffc22e;outline-offset:3px}
 body.atx-at .atx-wa{display:inline-flex}
@@ -1209,6 +1210,49 @@ body.atx-at .atx-wa{display:inline-flex}
  .atx-av{height:34px}
  .svbtns{display:grid;grid-template-columns:minmax(0,1fr);margin-top:10px}
 }
+/* ===== ATH: luz que se mueve en la línea de envío (solo animación, respeta reduced motion) ===== */
+.athline{position:relative;overflow:hidden}
+.athline .wrap{position:relative;z-index:1}
+.athline::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,rgba(255,194,46,0),rgba(255,194,46,.34),rgba(255,194,46,0));pointer-events:none;animation:athluz 9s ease-in-out infinite}
+@keyframes athluz{0%{transform:translateX(-110%)}55%,100%{transform:translateX(420%)}}
+@media (prefers-reduced-motion:reduce){.athline::after{animation:none;display:none}}
+/* ===== ATH: carrito con icono y resumen ===== */
+.cartbtn svg{width:18px;height:18px;flex:none}
+.cth{display:flex;align-items:center;gap:12px}
+.cti{width:46px;height:46px;border-radius:50%;background:#ffc22e;color:#141414;display:grid;place-items:center;flex:none}
+.cti svg{width:23px;height:23px}
+.drawer header h3{font-size:20px}
+#ctn{font-weight:800;color:#141414}
+/* ===== ATH: kits armados más compactos ===== */
+.kits{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.kit{border-radius:12px}
+.kit .top{padding:12px 14px;grid-template-columns:minmax(0,1fr) 52px;gap:10px}
+.kit .top h3{font-size:16px;line-height:1.2}
+.kit .top p{font-size:12.5px;margin-top:4px;line-height:1.3}
+.kit .top .tileart{border-radius:10px}
+.kit .body{padding:10px 14px 12px;gap:8px}
+.kit ol{gap:3px;font-size:13px}
+.kit .tot{padding-top:8px}
+.kit .tot b{font-size:19px}
+@media(max-width:600px){.kits{grid-template-columns:minmax(0,1fr);gap:8px}.kit .top .tileart{display:none}.kit .top{grid-template-columns:minmax(0,1fr)}.kit .top{padding:10px 12px}.kit .body{padding:8px 12px 10px}}
+/* ===== ATH: Amperito, la mascota que atiende en el asistente (imagen propia, sin redibujar) ===== */
+.botic.ampic{position:relative;width:auto;height:auto;background:none;box-shadow:none;display:block}
+.ampic img{display:block;margin-right:12px;width:74px;height:auto;mix-blend-mode:multiply;transform-origin:50% 90%;animation:ampbob 3.6s ease-in-out infinite}
+@media(max-width:600px){.ampic img{width:58px;margin-right:4px}.fab>.botbtn{display:inline-flex!important;height:auto}.fab>.botbtn .botlbl{display:none}.ampb{display:none}}
+@keyframes ampbob{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-3px) rotate(-2.5deg)}70%{transform:translateY(0) rotate(1.5deg)}}
+.ampb{position:absolute;right:calc(100% - 6px);bottom:70%;width:max-content;max-width:200px;background:#141414;color:#fff;font:700 13px/1.3 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:opacity .4s,transform .4s}
+.ampb::after{content:"";position:absolute;right:-6px;bottom:0;border:6px solid transparent;border-left-color:#141414;border-bottom:0}
+.ampb.off{opacity:0;transform:translateY(6px);pointer-events:none}
+.botbtn:hover .ampb{opacity:1;transform:none}
+@media(max-width:600px){.ampb{max-width:150px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ampic img{animation:none}.ampb{transition:none}}
+/* ===== ATH: una sola línea con envío y retiro, sin bloques encima del catálogo ===== */
+.athline{background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
+.athline .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
+.athline span{display:inline-flex;align-items:center;gap:7px}
+.athline svg{width:17px;height:17px;flex:none;color:#1f9d55}
+.athline .promo{display:none}
+@media(max-width:600px){.athline{padding-block:6px}.athline .wrap{gap:2px 14px;font-size:12px}.athline span:nth-child(3){display:none}}
 </style>
 
 <!-- ATH: anuncios en anuncios.txt -->
@@ -1220,7 +1264,7 @@ body.atx-at .atx-wa{display:inline-flex}
     <a href="#servicios" data-v="servicios">Servicios</a>
     <a href="#productos" data-v="productos">Productos</a>
     <a href="#registrarse" data-v="registrarse" class="regb">Registrarse</a>
-    <button class="cartbtn" id="openCart" type="button"><span>Pedido</span> <b id="ncart">0</b></button>
+    <button class="cartbtn" id="openCart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="lg">Carrito</span> <b id="ncart">0</b></button>
   </div>
 </div></nav>
 <div class="regm" id="regm"><span>Registrate como cliente de ATH</span><a href="#registrarse" class="regb">Registrarse</a></div>
@@ -1467,12 +1511,10 @@ body.atx-at .atx-wa{display:inline-flex}
   <nav class="subtabs ath" aria-label="Secciones de productos"><div class="wrap"><span class="lead">Elegí qué ver:</span>
     <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Lista de materiales</a><a href="#local" data-t="local">Local y envíos</a>
   </div></nav>
-  <div class="band shopinfo"><div class="wrap">
-    <h1>Productos eléctricos y electromecánicos</h1>
-    <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
-    <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
-    <ul class="athconf" aria-label="Por qué comprar en ATH"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envío gratis a San Vicente y Alejandro Korn</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retirás en Av. Hipólito Yrigoyen 30500</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Precios actualizados</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Stock confirmado por WhatsApp</li></ul>
-    <div class="athq" role="group" aria-label="Búsquedas frecuentes"><span>Buscá:</span><button type="button" data-q="térmica">Térmicas</button><button type="button" data-q="cable 2,5">Cable 2,5 mm</button><button type="button" data-q="tomacorriente">Tomacorrientes</button><button type="button" data-q="reflector">Reflectores</button><button type="button" data-q="caño">Caños</button></div>
+  <div class="athline"><div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envío gratis a San Vicente y Alejandro Korn</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retirás en Av. Hipólito Yrigoyen 30500</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun a vie 7 a 17 h · sáb 8 a 15</span>
     <ul class="promo" id="promo" hidden></ul>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
@@ -1625,7 +1667,7 @@ body.atx-at .atx-wa{display:inline-flex}
   <form class="botform" id="botform"><input id="botin" type="text" maxlength="200" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Escribí tu consulta"><button class="btn sm" type="submit">Enviar</button></form>
 </section>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Tu pedido">
-  <header><div><h3>Tu pedido</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
+  <header><div class="cth"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><div><h3>Tu carrito</h3><div class="note" style="margin:2px 0 0" id="ctn">Vacío</div><div class="note" style="margin:2px 0 0" id="dsum"></div></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
   <div class="dbody" id="dbody"></div>
   <div class="dfoot" id="dfoot">
     <div id="ddesc"></div>
@@ -1650,7 +1692,7 @@ body.atx-at .atx-wa{display:inline-flex}
     <a id="fabAt" href="#"><em class="smx">WhatsApp · </em>Adrián Taus · servicios</a>
     <a id="fabAth" href="#"><em class="smx">WhatsApp · </em>ATH · productos</a>
   </div>
-  <button type="button" class="botbtn" id="botBtn" aria-haspopup="dialog" aria-controls="botwin" aria-label="Abrir el asistente virtual"><span class="botlbl">Asistente</span><span class="botic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span></button>
+  <button type="button" class="botbtn" id="botBtn" aria-haspopup="dialog" aria-controls="botwin" aria-label="Abrir el asistente virtual"><span class="botlbl">Asistente</span><span class="botic ampic"><img src="img/amperito.png" alt="" width="237" height="360" decoding="async"><span class="ampb" id="ampB">¡Hola! Soy Amperito, preguntame lo que necesites</span></span></button>
   <button type="button" id="fabBtn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></button>
 </div>
 
@@ -1813,6 +1855,7 @@ const lineRow = (p, q) => { const [c, t] = st(p); const over = p.s > 0 && q > p.
 const drawCart = () => {
   const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
   $('ncart').textContent = n;
+  $('ctn').textContent = n ? n + (n === 1 ? ' producto en tu carrito' : ' productos en tu carrito') : 'Vacío';
   $('cbar').hidden = !n || !$('drawer').hidden;
   $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu pedido</em>';
   $('cbarTot').textContent = money(tot);
@@ -2105,6 +2148,7 @@ function drawCat() {
   $('rail').innerHTML = railHtml(); $('railF').innerHTML = filtHtml(base); $('mcats').innerHTML = mcatsHtml();
   $('fon').innerHTML = (fP !== '' ? `<button type="button" class="chip" data-fp="${fP}">${PR[fP][0]} ✕</button>` : '') + (fB ? `<button type="button" class="chip" data-fb="${esc(fB)}">${esc(fB)} ✕</button>` : '');
   $('catTitle').textContent = qv ? `Resultados para “${qv}”` : fS || fC || 'Todos los productos';
+  if ($('athN')) $('athN').textContent = P.length;
   $('tiras').hidden = !!(fC || qv);
   $('crumb').innerHTML = fC || qv ? `<button type="button" data-c="" data-s="">Todos los productos</button>` + (fC ? '<i>›</i>' + (fS ? `<button type="button" data-c="${esc(fC)}" data-s="">${esc(fC)}</button><i>›</i><span>${esc(fS)}</span>` : `<span>${esc(fC)}</span>`) : '') : '';
   $('count').hidden = true;
@@ -2223,6 +2267,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pv').hidden) closePV(); });
 
 $('fabBtn').addEventListener('click', () => { $('fabmenu').hidden = !$('fabmenu').hidden; });
+setTimeout(() => $('ampB')?.classList.add('off'), 7000);
 $('fabBot').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; $('botBtn').click(); });
 document.addEventListener('click', e => { if (!e.target.closest('#fab')) $('fabmenu').hidden = true; });
 $('fabAt').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; openWA(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.'); });
@@ -2828,7 +2873,7 @@ function drawTiras() { $('tiras').innerHTML = Object.keys(cats).map(c => `<butto
 $('tiras').addEventListener('click', pickAndClear);
 
 /* ===== ATH: búsquedas rápidas, botón Listo y foto que vuela al pedido, movimiento parejo en toda la página ===== */
-document.querySelector('#v-productos .athq').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('hq').value = b.dataset.q; $('heroSearch').dispatchEvent(new Event('submit', {cancelable: true})); });
+document.querySelector('#v-productos .athq')?.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('hq').value = b.dataset.q; $('heroSearch').dispatchEvent(new Event('submit', {cancelable: true})); });
 (() => {
   const poco = matchMedia('(prefers-reduced-motion: reduce)').matches, conf = new WeakMap();
   document.addEventListener('click', e => {
