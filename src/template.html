@@ -25,7 +25,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}h2.h1like{font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.05}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
 h2{font-size:clamp(26px,3vw,38px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 p{margin:0}
@@ -1015,7 +1015,7 @@ html{overscroll-behavior-y:none}
 /* ===== Registrarse ===== */
 .tabs a.regb{background:var(--ink);color:var(--bg);border-color:var(--ink)}.regm{display:none}body.no-regb .tabs a.regb{display:none}
 #v-registrarse{background:var(--soft)}.regc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:460px;margin-inline:auto}.regc h1{font-size:32px}.regc form{display:grid;gap:14px;margin-top:16px}.regc .mut{color:var(--mut);margin-top:8px}.regc .sm{font-size:14px;margin:0}
-@media(max-width:600px){.tabs a{min-height:44px;display:inline-flex;align-items:center}.sitefoot a{min-height:44px;display:inline-flex;align-items:center}.tabs a.regb{display:none}.regm:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}.regm .regb{flex:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:8px}}
+@media(max-width:600px){#v-servicios .svcbar a,#v-servicios .svcbar button{min-height:44px}.tnav,.tgrid .tnav{width:44px;height:44px}#v-servicios .urgpill{min-height:44px}.tabs a{min-height:44px;display:inline-flex;align-items:center}.sitefoot a{min-height:44px;display:inline-flex;align-items:center}.tabs a.regb{display:none}.regm:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}.regm .regb{flex:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:8px}}
 /* ===== Adrián Taus: movimiento y luz. Todo con prefijo atx- y solo dentro de Servicios y DCI ===== */
 .atx-av{background:#141414;color:#fff;height:38px;position:relative;overflow:hidden}
 .atx-av:empty{visibility:hidden}.atx-off .atx-av{display:none}
@@ -1300,7 +1300,7 @@ body.atx-at .amphead{display:none!important}
 
 <!-- REGISTRARSE (ATH) -->
 <main id="v-registrarse" hidden><section class="band"><div class="wrap"><div class="regc" id="regc">
-  <h2 class="h1like">Registrarse</h2><p class="mut">Dejanos tus datos y quedás registrado como cliente de ATH.</p>
+  <h1>Registrarse</h1><p class="mut">Dejanos tus datos y quedás registrado como cliente de ATH.</p>
   <form id="regf">
     <div class="field"><label for="r-name">Nombre y apellido</label><input id="r-name" autocomplete="name" minlength="2" maxlength="120" required></div>
     <div class="field"><label for="r-tel">WhatsApp</label><input id="r-tel" type="tel" autocomplete="tel" maxlength="30" placeholder="Con característica" required></div>
@@ -1342,7 +1342,7 @@ body.atx-at .amphead{display:none!important}
   <div class="atx-av"></div>
   <section class="band dcihero atx-dci"><div class="wrap">
     <p class="kick">Adrián Taus · Electricidad</p>
-    <h2 class="h1like">Certificado DCI</h2>
+    <h1>Certificado DCI</h1>
     <p class="lede">La Declaración de Conformidad de Instalación (DCI) la pide la distribuidora para conectar un medidor nuevo, aumentar la potencia o regularizar un suministro. Revisamos tu instalación en el lugar y, si está en condiciones, firmamos el certificado. Si hay que adecuar algo, te pasamos el presupuesto.</p>
     <figure><img src="t/tableros-ind-1-m.webp" alt="Tablero eléctrico armado por Adrián Taus" loading="lazy" decoding="async"></figure>
   </div></section>
@@ -2857,7 +2857,7 @@ $('regf').addEventListener('submit', async e => {
   b.disabled = true; b.textContent = 'Enviando…';
   try {
     await fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({fecha: new Date().toISOString(), negocio: 'ATH', tipo: 'Consulta', nombre: $('r-name').value.trim(), telefono, email: $('r-mail').value.trim(), detalle: 'REGISTRO DE CLIENTE desde la web', origen: 'Web - Registrarse'})});
-    $('regc').innerHTML = '<h2 class="h1like">¡Gracias!</h2><p class="mut">Recibimos tus datos y ya quedaste registrado como cliente de ATH.</p><p style="margin-top:16px"><a class="btn y" href="#productos">Ver productos</a></p>'; window.scrollTo(0, 0);
+    $('regc').innerHTML = '<h1>¡Gracias!</h1><p class="mut">Recibimos tus datos y ya quedaste registrado como cliente de ATH.</p><p style="margin-top:16px"><a class="btn y" href="#productos">Ver productos</a></p>'; window.scrollTo(0, 0);
   } catch (x) { toast('No pudimos conectarnos. Probá de nuevo.'); b.disabled = false; b.textContent = 'Registrarme'; }
 });
 
