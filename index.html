@@ -1009,6 +1009,35 @@ html{overscroll-behavior-y:none}
 .tabs a.regb{background:var(--ink);color:var(--bg);border-color:var(--ink)}.regm{display:none}
 #v-registrarse{background:var(--soft)}.regc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:460px;margin-inline:auto}.regc h1{font-size:32px}.regc form{display:grid;gap:14px;margin-top:16px}.regc .mut{color:var(--mut);margin-top:8px}.regc .sm{font-size:14px;margin:0}
 @media(max-width:600px){.tabs a.regb{display:none}.regm:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}.regm .regb{flex:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:8px}}
+/* ===== Movimiento: todo se apaga con "Pausar" o si el teléfono pide menos movimiento ===== */
+.corriente{display:block;width:100%;max-width:1040px;height:34px;margin:0 auto 14px;overflow:visible}
+.corriente path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.corriente .hilo{stroke:var(--ink);stroke-width:3}
+.corriente .luz{stroke:var(--ath);stroke-width:5;stroke-dasharray:9 91;animation:corre 3.2s linear infinite}
+@keyframes corre{from{stroke-dashoffset:109}to{stroke-dashoffset:9}}
+.cinta{background:var(--athink);display:flex;align-items:center;overflow:hidden}
+.cinta .vent{flex:1;min-width:0;overflow:hidden}
+.cinta .fila{display:flex;width:max-content;animation:cinta 45s linear infinite}
+.cinta:hover .fila,.cinta:focus-within .fila{animation-play-state:paused}
+.cinta .fila a{color:#fff;text-decoration:none;font:800 17px Archivo,system-ui,sans-serif;padding:14px 0;white-space:nowrap}
+.cinta .fila a::after{content:"/";color:var(--ath);margin:0 20px}
+.cinta .fila a:hover{color:var(--ath)}
+.cinta .fila a:focus-visible{outline:2px solid var(--ath);outline-offset:-4px}
+.cinta button{flex:none;width:48px;height:48px;border:0;background:var(--athink);color:var(--ath);cursor:pointer;display:grid;place-items:center}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.fab>button#fabBtn{position:relative}
+.fab>button#fabBtn::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(31,157,85,.55);animation:onda 3.4s ease-out infinite}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}45%,100%{box-shadow:0 0 0 16px rgba(31,157,85,0)}}
+.open.y::before{animation:onda 2.4s ease-out infinite}
+.shipbadge::before{animation:camion 7s ease-in-out infinite}
+@keyframes camion{0%,72%,100%{transform:none;opacity:1}82%{transform:translateX(16px);opacity:0}83%{transform:translateX(-16px);opacity:0}}
+.shipline{height:1.4em;line-height:1.4;overflow:hidden}
+.shipline span{display:block;transition:transform .45s ease}
+.shipline.b span{transform:translateY(-100%)}
+.quieto .corriente .luz,.quieto .cinta .fila,.quieto .fab>button#fabBtn::before,.quieto .open.y::before,.quieto .shipbadge::before,.quieto .igloop{animation-play-state:paused}
+.quieto .fab>button#fabBtn::before{display:none}
+@media(max-width:600px){.corriente{height:22px;margin-bottom:12px}.cinta .fila a{font-size:15px;padding:12px 0}.cinta .fila a::after{margin:0 14px}}
+@media(prefers-reduced-motion:reduce){.corriente .luz,.cinta .fila,.fab>button#fabBtn::before,.open.y::before,.shipbadge::before{animation:none}.shipline span{transition:none}.cinta .vent{overflow-x:auto}.cinta button{display:none}}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1037,11 +1066,13 @@ html{overscroll-behavior-y:none}
 
 <!-- HOME -->
 <main id="v-home">
+  <div class="cinta" id="cinta" role="group" aria-label="Categorías de productos de ATH"><div class="vent"><div class="fila" id="cintaF"></div></div><button type="button" id="cintaP" aria-label="Pausar movimiento" aria-pressed="false"></button></div>
   <section class="band homeb"><div class="wrap">
     <div class="ask">
       <h1>¿Qué estás buscando?</h1>
       <p>Un trabajo técnico con <b>Adrián Taus</b> o materiales eléctricos en <b>ATH</b>, nuestro local. En CABA y provincia de Buenos Aires.</p>
     </div>
+    <svg class="corriente" viewBox="0 0 1040 34" preserveAspectRatio="none" aria-hidden="true"><path class="hilo" d="M4 8C260 34 780 34 1036 8"/><path class="luz" pathLength="100" d="M4 8C260 34 780 34 1036 8"/></svg>
     <a class="dcibar" href="#dci">
       <span class="dcic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M13 11l-3 4h4l-3 4"/></svg></span>
       <span class="dcit"><b>Certificado DCI <em class="cuo">Hasta 3 cuotas sin interés</em></b><span>Para conectar el medidor, aumentar la potencia o regularizar tu suministro. Cargá tus datos y documentos, y coordinamos la visita.</span></span>
@@ -1262,7 +1293,7 @@ html{overscroll-behavior-y:none}
   </div></nav>
   <div class="band shopinfo"><div class="wrap">
     <h1>Productos eléctricos y electromecánicos</h1>
-    <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
+    <a class="shipline" id="shipline" href="#local"><span>Envío gratis a San Vicente y Alejandro Korn</span><span id="shipOpen"></span></a>
     <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
     <ul class="promo" id="promo" hidden></ul>
   </div></div>
@@ -2522,6 +2553,34 @@ $('regf').addEventListener('submit', async e => {
     $('regc').innerHTML = '<h1>¡Gracias!</h1><p class="mut">Recibimos tus datos y ya quedaste registrado como cliente de ATH.</p><p style="margin-top:16px"><a class="btn y" href="#productos">Ver productos</a></p>'; window.scrollTo(0, 0);
   } catch (x) { toast('No pudimos conectarnos. Probá de nuevo.'); b.disabled = false; b.textContent = 'Registrarme'; }
 });
+
+/* ===== movimiento ===== */
+(() => {
+  const poco = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  let quieto = false; try { quieto = localStorage.getItem('ath-quieto') === '1'; } catch (e) {}
+  const anda = () => !poco && !quieto;
+  /* cinta de categorías: cada una abre el catálogo filtrado */
+  const links = oculto => Object.keys(cats).map(c => `<a href="#catalogo" data-cat="${esc(c)}"${oculto ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(c)}</a>`).join('');
+  $('cintaF').innerHTML = links(false) + (poco ? '' : links(true));
+  $('cintaF').addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (!a) return; fC = a.dataset.cat; fS = ''; $('q').value = $('hq').value = ''; shown = 24; drawCat(); });
+  const pausa = () => {
+    root.classList.toggle('quieto', quieto); $('cintaP').setAttribute('aria-pressed', quieto); $('cintaP').setAttribute('aria-label', quieto ? 'Activar movimiento' : 'Pausar movimiento');
+    $('cintaP').innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${quieto ? '<path d="M7 4l13 8-13 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'}</svg>`;
+  };
+  $('cintaP').addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('ath-quieto', quieto ? '1' : '0'); } catch (e) {} pausa(); }); pausa();
+  /* celular: el renglón verde alterna envío gratis y horario de hoy, solo si está abierto */
+  setInterval(() => { const b = $('shipline'), on = $('openNow').classList.contains('y'); if (on) $('shipOpen').textContent = $('openNow').textContent; b.classList.toggle('b', on && anda() && !b.classList.contains('b')); }, 4000);
+  /* las tarjetas suben al aparecer; no se oculta nada de antemano, así que si algo falla se ven igual */
+  if (poco || !window.IntersectionObserver || !Element.prototype.animate) return;
+  const SEL = '.prod,.offer,.kit,.catcard,.door,.dcibar,.faq details,#svc .card,.ask h1,.ask p';
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); if (anda()) { const pr = e.target.matches('.prod,.offer'); e.target.animate([{opacity: pr ? .45 : 0, translate: pr ? '0 14px' : '0 22px'}, {opacity: 1, translate: '0 0'}], {duration: pr ? 280 : 480, delay: pr ? 0 : Math.min(k++, 7) * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}); } }); });
+  const mirar = () => document.querySelectorAll(SEL).forEach(x => { if (!seen.has(x)) { seen.add(x); io.observe(x); } });
+  mirar(); let t = 0; new MutationObserver(() => { if (!t) t = requestAnimationFrame(() => { t = 0; mirar(); }); }).observe(document.body, {childList: true, subtree: true});
+  /* al agregar, el contador del pedido salta */
+  let n0 = $('ncart').textContent;
+  new MutationObserver(() => { const n = $('ncart').textContent; if (+n > +n0 && anda()) $('openCart').animate([{transform: 'scale(1)'}, {transform: 'scale(1.14)'}, {transform: 'scale(1)'}], {duration: 360, easing: 'ease-out'}); n0 = n; }).observe($('ncart'), {childList: true, characterData: true, subtree: true});
+})();
 
 /* ===== routing ===== */
 const views = ['home', 'servicios', 'productos', 'dci', 'registrarse'];
