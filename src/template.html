@@ -147,7 +147,7 @@ nav.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .offer .off,.prod .off{position:absolute;top:10px;left:10px;background:var(--athink);color:var(--ath);font:800 14px Archivo,system-ui,sans-serif;padding:4px 8px;border-radius:6px}
 .offer .now{font:800 24px Archivo,system-ui,sans-serif;white-space:nowrap}
 .antes{font-weight:500;font-size:.72em;color:var(--mut)}
-.promo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.promo li{background:var(--ath);color:var(--athink);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.promo[hidden]{display:none}
+.promo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.promo li{background:var(--ath);color:var(--athink);border-radius:10px;padding:7px 12px;font-size:15px;line-height:1.3;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.promo li.px{background:var(--soft);color:var(--ink)}.promo[hidden]{display:none}
 .dl{display:flex;justify-content:space-between;gap:12px;font-size:15px}.dl.ok{color:var(--ok);font-weight:700}#ddesc .note{margin:4px 0 6px}#ddesc:empty{display:none}
 .offer .mkt{font-size:13px;color:var(--mut)}
 .offer .save{font-size:13px;color:var(--ok);font-weight:700}
@@ -1485,8 +1485,8 @@ const drawPromo = () => {
   const h = descHoy(), prox = TIENDA.desc.filter(d => !h.includes(d)).map(d => [d, [1, 2, 3, 4, 5, 6, 7].map(hoyAR).find(f => DESC.fecha(d, f))]).filter(x => x[1]).sort((a, b) => a[1] < b[1] ? -1 : 1);
   // último día seguido en que vale, contando desde hoy
   const fin = d => { let n = 0; while (n < 60 && DESC.fecha(d, hoyAR(n + 1))) n++; return n === 0 ? 'Solo por hoy' : n < 60 ? 'Hasta el ' + fechaTxt(hoyAR(n)) : ''; };
-  const fila = (d, cuando) => `<li><b>${+d.pct}% de descuento ${esc(descSobre(d))}</b><span>${esc([cuando, descCond(d)].filter(Boolean).join(' · '))}</span></li>`;
-  $('promo').innerHTML = h.map(d => fila(d, fin(d))).join('') + prox.map(([d, f]) => fila(d, 'Desde el ' + fechaTxt(f))).join('');
+  const fila = (d, cuando, px) => `<li${px ? ' class="px"' : ''}><b>${+d.pct}% de descuento ${esc(descSobre(d))}</b><span>${esc([cuando, descCond(d)].filter(Boolean).join(' · '))}</span></li>`;
+  $('promo').innerHTML = h.map(d => fila(d, fin(d))).join('') + prox.map(([d, f]) => fila(d, (d.dias && d.dias.length ? 'El ' : 'Desde el ') + fechaTxt(f), true)).join('');
   $('promo').hidden = !$('promo').innerHTML;
   $('fechaPrecios').textContent = TIENDA.fecha;
 };
