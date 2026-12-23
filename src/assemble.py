@@ -17,6 +17,9 @@ save('at_mark.png','mark-at.png',96);save('ath_mark.png','mark-ath.png',96);save
 # icono de la pestaña: cuadrado, con el logo entero centrado para que no se achate
 m=Image.open('ath_mark.png').convert('RGBA');n=max(m.size);ic=Image.new('RGBA',(n,n),(0,0,0,0));ic.paste(m,((n-m.width)//2,(n-m.height)//2));ic.resize((192,192),Image.LANCZOS).save('img/icono-ath.png','PNG',optimize=True)
 for k,v in {'__AT_MARK__':'img/mark-at.png','__ATH_MARK__':'img/mark-ath.png','__AT_LOGO_D__':'img/logo-at.png','__ATH_LOGO__':'img/logo-ath.png'}.items(): s=s.replace(k,v)
+import json as _j
+_at=_j.load(open('../datos-at.json',encoding='utf8'))
+s=s.replace('__AT_ANOS__',str(_at['anos_experiencia'])).replace('__AT_WA_VISIBLE__',_at['whatsapp_visible']).replace('__AT_ZONA__',_at['zona']).replace('__AT_WA__',_at['whatsapp_numero'])
 s=s.replace('/*DATA*/[]',open('products.json').read())
 import json
 s=s.replace("/*ANUNCIOS*/''",json.dumps(open('../anuncios.txt').read(),ensure_ascii=False).replace('</','<\\/'))

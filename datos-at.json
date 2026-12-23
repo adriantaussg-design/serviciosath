@@ -1,0 +1,8 @@
+{
+  "_ayuda": "Datos públicos de Adrián Taus Servicios Generales. assemble.py los pone en la página (src/template.html) y las piezas impresas los leen desde acá. Cambiar un dato acá y volver a generar la página. No poner cuotas de ATH ni matrícula (la matrícula solo va en los informes técnicos).",
+  "nombre": "Adrián Taus Servicios Generales",
+  "whatsapp_numero": "5492224462073",
+  "whatsapp_visible": "(02224) 46-2073",
+  "anos_experiencia": 20,
+  "zona": "CABA y provincia de Buenos Aires"
+}
