@@ -1253,6 +1253,14 @@ body.atx-at .amphead{display:none!important}
 /* ===== ATH: misma barra negra y misma altura que la de Servicios ===== */
 #athbar{height:38px;overflow:hidden}
 @media(max-width:600px){#athbar{height:34px;min-height:34px;padding-block:2px}#athbar .athav,#athbar .athl{font-size:11px;line-height:1.15}}
+/* ===== ATH: Amperito sin fondo; en celular es un botón redondo igual que WhatsApp ===== */
+.ampic img{mix-blend-mode:normal}
+@media(max-width:600px){
+ .fab>.botbtn{display:inline-flex!important;height:auto;padding:0;background:none;box-shadow:none;border:0}
+ .fab>.botbtn .botlbl{display:none}
+ .fab>.botbtn .botic.ampic{width:56px;height:56px;border-radius:50%;background:#ffc22e;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.28);display:grid;justify-items:center;align-items:start}
+ .fab>.botbtn .ampic img{width:50px;height:auto;margin-top:5px;animation:none}
+}
 /* ===== ATH auditoría: textos mínimos legibles ===== */
 #ofertas .add{padding-inline:8px;font-size:14px;white-space:nowrap}
 .prod .br{font-size:12.5px!important}
