@@ -278,6 +278,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dfoot .tot{display:flex;justify-content:space-between;align-items:baseline}
 .dfoot .tot b{font:800 26px Archivo,system-ui,sans-serif}
 .dfoot .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dnext,.dback{display:none}.derr{margin:0;color:var(--red);font-weight:600}.dfoot [aria-invalid=true]{border-color:var(--red)}
+@media(max-width:600px){
+ .drawer:not(.paso2) .dfoot .two,.drawer:not(.paso2) #send,.drawer:not(.paso2) .derr{display:none}
+ .drawer:not(.paso2) .dnext{display:flex;justify-content:center;min-height:48px}
+ .drawer.paso2{grid-template-rows:auto minmax(0,1fr)}.drawer.paso2 .dbody{display:none}.drawer.paso2 .dfoot{align-content:start;overflow:auto;border-top:0}
+ .drawer.paso2 .dback{display:block;justify-self:start}
+}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;z-index:39}
 
 .cuo{font-style:normal;display:inline-block;vertical-align:middle;margin-left:8px;background:var(--ath);color:#141414;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -1018,7 +1025,7 @@ html{overscroll-behavior-y:none}
     <a href="#servicios" data-v="servicios">Servicios</a>
     <a href="#productos" data-v="productos">Productos</a>
     <a href="#registrarse" data-v="registrarse" class="regb">Registrarse</a>
-    <button class="cartbtn" id="openCart" type="button"><span class="lg">Presupuesto</span><span class="sm2">Pedido</span> <b id="ncart">0</b></button>
+    <button class="cartbtn" id="openCart" type="button"><span>Pedido</span> <b id="ncart">0</b></button>
   </div>
 </div></nav>
 <div class="regm" id="regm"><span>Registrate como cliente de ATH</span><a href="#registrarse" class="regb">Registrarse</a></div>
@@ -1387,7 +1394,7 @@ html{overscroll-behavior-y:none}
         <div><dt style="font-size:13px;color:var(--mut)">Servicios</dt><dd style="margin:0;font-weight:600">Adrián Taus · CABA y provincia de Buenos Aires · <a href="https://www.instagram.com/adriantaus/">@adriantaus</a></dd></div>
         <div><dt style="font-size:13px;color:var(--mut)">Productos</dt><dd style="margin:0;font-weight:600">ATH · Av. Hipólito Yrigoyen 30500, Alejandro Korn · lunes a viernes 7 a 17 h, sábados 8 a 15 h, domingos y feriados 8 a 12 h · envío gratis a San Vicente y Alejandro Korn · <a href="https://www.instagram.com/ath.electricidad/">@ath.electricidad</a></dd></div>
       </dl>
-      <div class="chips" style="margin-top:18px"><a class="btn b" href="#presupuesto">Presupuesto de servicio</a><button class="btn y" type="button" id="openCart2">Mi presupuesto de productos</button></div>
+      <div class="chips" style="margin-top:18px"><a class="btn b" href="#presupuesto">Presupuesto de servicio</a><button class="btn y" type="button" id="openCart2">Mi pedido de productos</button></div>
     </div>
     <form class="qform" id="cform">
       <div class="field full"><label>¿Con quién querés hablar?</label><div class="seg" id="c-to"><button type="button" aria-pressed="true" data-v="at">Adrián Taus · servicios</button><button type="button" aria-pressed="false" data-v="ath">ATH · productos</button></div></div>
@@ -1406,7 +1413,7 @@ html{overscroll-behavior-y:none}
   <div><b>Productos</b><p><a href="#catalogo">Catálogo</a><br><a href="#calculadora">Calculadora de cables</a><br><a href="#kits">Kits armados</a><br><a href="#local">Local y envíos</a></p></div>
 </div><div class="wrap fbot"><span>© 2026 Adrián Taus Servicios Generales · ATH Electricidad y Electromecánica</span><span>Precios sujetos a confirmación</span></div></footer>
 
-<div class="cbar" id="cbar" hidden><span id="cbarTxt"></span><b id="cbarTot"></b><button class="btn y sm" type="button" id="openCart3"><em class="lgx">Ver presupuesto</em><em class="smx">Ver pedido</em></button></div>
+<div class="cbar" id="cbar" hidden><span id="cbarTxt"></span><b id="cbarTot"></b><button class="btn y sm" type="button" id="openCart3">Ver pedido</button></div>
 <div class="scrim" id="scrim" hidden></div>
 
 <section class="botwin" id="botwin" role="dialog" aria-label="Asistente virtual de Adrián Taus y ATH" hidden>
@@ -1414,15 +1421,18 @@ html{overscroll-behavior-y:none}
   <div class="botlog" id="botlog" role="log" aria-live="polite"></div>
   <form class="botform" id="botform"><input id="botin" type="text" maxlength="200" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Escribí tu consulta"><button class="btn sm" type="submit">Enviar</button></form>
 </section>
-<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Tu presupuesto">
-  <header><div><h3>Tu presupuesto</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Tu pedido">
+  <header><div><h3>Tu pedido</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
   <div class="dbody" id="dbody"></div>
   <div class="dfoot" id="dfoot">
     <div id="ddesc"></div>
     <div class="tot"><span>Total estimado</span><b id="dtot">$0</b></div>
-    <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
-    <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
+    <button class="btn y dnext" type="button" id="dnext">Continuar</button>
+    <button class="link dback" type="button" id="dback">← Volver a los productos</button>
+    <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name" maxlength="120" aria-required="true"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
+    <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30" aria-required="true"></div><div class="field"><label for="o-mail">Email (opcional)</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
     <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis en San Vicente y Alejandro Korn)</option></select></div><div class="field"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
+    <p class="note derr" id="o-note" role="alert" hidden></p>
     <button class="btn wa" type="button" id="send">Enviar pedido por WhatsApp</button>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="link" type="button" id="copy">Copiar el pedido</button><button class="link" type="button" id="clear">Vaciar</button></div>
   </div>
@@ -1600,7 +1610,7 @@ const drawCart = () => {
   const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
   $('ncart').textContent = n;
   $('cbar').hidden = !n || !$('drawer').hidden;
-  $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu presupuesto</em>';
+  $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu pedido</em>';
   $('cbarTot').textContent = money(tot);
   $('dtot').textContent = money(tot);
   const ds = n ? cartDesc() : null, cond = n ? descHoy().filter(d => d.aplica !== 'todos' || +d.minimo > cartSub()) : [];
@@ -1609,13 +1619,13 @@ const drawCart = () => {
   const noStock = ids.filter(id => byId[id].s <= 0 || cart[id] > byId[id].s).length;
   $('dsum').textContent = n ? `${n} productos · ${noStock ? noStock + ' con faltante, se piden' : 'todo en stock'}` : '';
   $('dbody').innerHTML = n ? ids.map(id => lineRow(byId[id], cart[id])).join('') : `<div class="empty">Todavía no agregaste productos.<br><br><a class="btn y sm" href="#catalogo" data-close>Ir al catálogo</a></div>`;
-  $('send').disabled = !n;
+  $('send').disabled = !n; $('dnext').disabled = !n; if (!n && $('drawer').classList.contains('paso2')) cerrarCapa();
 };
 const msg = () => {
   const ids = Object.keys(cart);
   const inS = [], outS = [];
   ids.forEach(id => { const p = byId[id], q = cart[id], u = p.u === 'm' ? ' m' : ' u.'; const l = `• ${q}${u} ${p.n}${p.b ? ' ' + p.b : ''}${p.id.startsWith('ATH') ? '' : ' (' + p.id + ')'} — ${p.p ? money(p.p * q) : 'consultar precio'}`; (p.s >= q ? inS : outS).push(l); });
-  let t = 'Hola ATH! Quiero pedir este presupuesto:\n\n';
+  let t = 'Hola ATH! Quiero hacer este pedido:\n\n';
   if (inS.length) t += 'EN STOCK\n' + inS.join('\n') + '\n\n';
   if (outS.length) t += 'SIN STOCK O A PEDIDO\n' + outS.join('\n') + '\n\n';
   const ds = cartDesc();
@@ -1628,18 +1638,39 @@ const msg = () => {
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-cq]');
   if (q) { const id = q.dataset.cq; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) delete cart[id]; save(); drawCart(); return; }
-  if (e.target.closest('[data-close]')) closeCart();
+  const dc = e.target.closest('[data-close]');
+  if (dc) { e.preventDefault(); closeCart(() => { if (location.hash === dc.hash) route(); else location.hash = dc.hash; }); }
 });
 document.addEventListener('change', e => {
   const i = e.target.closest('[data-ci]');
   if (i) { const v = Math.max(0, Math.round(+i.value || 0)); if (v) cart[i.dataset.ci] = v; else delete cart[i.dataset.ci]; save(); drawCart(); }
 });
-const openCart = () => { $('drawer').hidden = false; $('scrim').hidden = false; $('cbar').hidden = true; $('closeCart').focus(); };
-const closeCart = () => { $('drawer').hidden = true; $('scrim').hidden = true; drawCart(); };
+/* Lo que se abre encima de la página (producto, pedido, categorías) se cierra con el botón Atrás y la página queda donde estaba. */
+const capas = [];
+const abrirCapa = ocultar => { const c = {ocultar}; try { history.pushState({capa: 1}, ''); c.hist = true; } catch (e) {} capas.push(c); };
+const cerrarCapa = luego => {
+  const c = capas[capas.length - 1]; if (!c) { if (luego) luego(); return; }
+  if (c.cerrada) return; c.cerrada = true; c.luego = luego; c.ocultar();
+  if (c.hist) history.back(); else { capas.pop(); if (luego) luego(); }
+};
+addEventListener('popstate', () => { const c = capas.pop(); if (!c) return; if (!c.cerrada) c.ocultar(); if (c.luego) c.luego(); });
+/* En el celular el pedido va en dos pasos: productos y después los datos. */
+function paso2(on) { $('drawer').classList.toggle('paso2', on); }
+$('dnext').addEventListener('click', () => { paso2(true); abrirCapa(() => paso2(false)); $('dfoot').scrollTop = 0; });
+$('dback').addEventListener('click', () => cerrarCapa());
+const openCart = () => { if (!$('drawer').hidden) return; $('drawer').hidden = false; $('scrim').hidden = false; $('cbar').hidden = true; $('closeCart').focus(); abrirCapa(() => { $('drawer').hidden = true; $('scrim').hidden = true; drawCart(); }); };
+const closeCart = luego => { if ($('drawer').classList.contains('paso2')) cerrarCapa(() => cerrarCapa(luego)); else cerrarCapa(luego); };
 ['openCart', 'openCart2', 'openCart3'].forEach(id => $(id).addEventListener('click', openCart));
-$('closeCart').addEventListener('click', closeCart); $('scrim').addEventListener('click', closeCart);
+$('closeCart').addEventListener('click', () => closeCart()); $('scrim').addEventListener('click', () => closeCart());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeCart(); });
-$('send').addEventListener('click', () => { saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: $('o-name').value.trim() || '-', telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
+const faltaDato = () => {
+  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : null;
+  ['o-name', 'o-tel'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
+  $('o-note').hidden = !falta; $('o-note').textContent = falta ? falta[1] : ''; if (falta) $(falta[0]).focus();
+  return !!falta;
+};
+['o-name', 'o-tel'].forEach(id => $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) { $(id).removeAttribute('aria-invalid'); $('o-note').hidden = true; } }));
+$('send').addEventListener('click', () => { if (faltaDato()) return; saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: $('o-name').value.trim() || '-', telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); toast('Pedido copiado'); } catch (e) { toast('No se pudo copiar'); } });
 let clearT; $('clear').addEventListener('click', () => { const b = $('clear'); if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = '¿Vaciar todo? Tocá de nuevo'; clearT = setTimeout(() => { delete b.dataset.ok; b.textContent = 'Vaciar'; }, 3000); return; } clearTimeout(clearT); delete b.dataset.ok; b.textContent = 'Vaciar'; cart = {}; save(); drawCart(); toast('Pedido vaciado'); });
 
@@ -1800,17 +1831,47 @@ const railHtml = () => `<button type="button" class="c0" aria-pressed="${!fC}" d
 const mcatsHtml = () => !fC ? '' : `<button type="button" class="chip" aria-pressed="${!fS}" data-c="${esc(fC)}" data-s="">Todo</button>` + Object.entries(cats[fC]).map(([s, n]) => `<button type="button" class="chip" aria-pressed="${fS === s}" data-c="${esc(fC)}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
 const SYN = {termica:['termomag'],termicas:['termomag'],disyuntor:['diferencial'],disyuntores:['diferencial'],diferencial:['disyuntor'],foco:['lampara'],focos:['lampara'],bombita:['lampara'],bombilla:['lampara'],llave:['interruptor','selector','conmutador'],llaves:['interruptor','selector'],enchufe:['toma','ficha'],tester:['comprobador','detector','amperometrica','voltamperometrica','multimetro'],multimetro:['amperometrica','voltamperometrica','tester'],zapatilla:['prolongador'],alargue:['prolongador'],alargador:['prolongador'],caja:['gabinete'],contactora:['contactor'],reflectores:['reflector','proyector'],reflector:['proyector'],fotocelula:['fotocontrol'],fotocontrol:['fotocelula'],luz:['interruptor','lampara','led'],cable:['cable'],sintenax:['subterraneo'],taller:['tpr'],tpr:['taller'],puntera:['tubular'],terminal:['puntera'],cinta:['cinta'],aisladora:['aisladora'],canaleta:['cable canal'],cablecanal:['cable canal'],tablero:['termicas','gabinete'],medidor:['voltimetro','multimedidor'],timer:['horario'],motor:['guardamotor','contactor'],bomba:['guardamotor','contactor']};
 const STOPW = new Set(['de','del','la','el','los','las','para','con','y','en','un','una','a','por','mi']);
+// Pasa a singular (cables, reflectores) y une número con unidad (20a, 2,5mm, 50 w) para compararlos enteros
+const raiz = w => w.length > 4 && /[^s]s$/.test(w) ? w.replace(/([aeiou][lrnd])es$/, '$1').replace(/s$/, '') : w;
+const partir = txt => {
+  const out = [], q = norm(txt).replace(/×/g, 'x').replace(/(\d)\s*(mm2?|cm|kw|[awvm])(?![a-z0-9])/g, '$1~$2 ').replace(/[¿?¡!;:()]/g, ' ');
+  q.split(/\s+/).forEach(w => {
+    w = w.replace(/^\.+|\.+$/g, ''); if (!w || STOPW.has(w)) return;
+    if (/^\d/.test(w)) { const [n, u] = w.split('~'), e = n.replace(/[.\\/+*]/g, '\\$&'); out.push({w: n, re: new RegExp('(^|[^\\d.])' + e + (u ? '\\s*' + u.replace('2', '') + '(?![a-z])' : '(?![\\d.]*\\d)'))}); }
+    else out.push({w: raiz(w)});
+  });
+  return out;
+};
+const sinon = w => SYN[w] || SYN[w + 's'] || SYN[w + 'es'] || [];
+// Error de tipeo: si una palabra no está en ningún producto, usa la más parecida del catálogo
+const dist = (a, b) => { let f = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const g = [i]; for (let j = 1; j <= b.length; j++) g[j] = Math.min(f[j] + 1, g[j - 1] + 1, f[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); f = g; } return f[b.length]; };
+const corregir = (w, txts) => {
+  if (w.length < 4 || sinon(w).length || txts.some(t => t.includes(w))) return w;
+  const voc = new Set(Object.keys(SYN)); txts.forEach(t => t.split(/[^a-z]+/).forEach(x => { if (x.length > 3) voc.add(raiz(x)); }));
+  let best = w, d = w.length > 7 ? 3 : 2; voc.forEach(x => { if (Math.abs(x.length - w.length) < d) { const k = dist(w, x); if (k < d) { d = k; best = x; } } });
+  return best;
+};
+const enIni = (t, w) => (' ' + t).search(new RegExp('[^a-z0-9]' + w.replace(/[^a-z0-9 ]/g, '\\$&'))) >= 0;
+const buscar = (lista, txt) => {
+  const ws = partir(txt); if (!ws.length) return null;
+  const fila = p => ({p, n: norm(p.n), t: norm(p.n + ' ' + p.b + ' ' + p.sc + ' ' + p.id), sc: norm(p.sc)}), txts = P.map(p => fila(p).t);
+  ws.forEach(x => { if (!x.re) x.w = corregir(x.w, txts); });
+  const r = lista.map(p => {
+    const {n, t, sc} = fila(p), cab = n.split(/ (?:para|con|de|p\/) /)[0]; let pts = 0, all = true;
+    ws.forEach(({w, re}) => {
+      if (re) { if (re.test(n)) pts += 3; else if (re.test(t)) pts += 1; else all = false; return; }
+      const sy = sinon(w);
+      if (enIni(cab, w)) pts += 3; else if (sy.some(x => enIni(cab, x))) pts += 2.5; else if (n.includes(w)) pts += 1.5; else if (t.includes(w) || sy.some(x => t.includes(x))) pts += 1; else all = false;
+      if (sc === w || raiz(sc) === w) pts += 1;
+    });
+    if (pts > 0) { if (n.startsWith(ws[0].w)) pts += 1; if (p.s > 0) pts += .5; }
+    return {p, pts, all};
+  }).filter(x => x.pts > 0), full = r.filter(x => x.all);
+  return (full.length ? full : r).sort((a, b) => b.pts - a.pts).map(x => x.p);
+};
 const filt = () => {
-  const q = norm($('q').value.trim()), words = q ? q.split(/\s+/).filter(w => w && !STOPW.has(w)) : [];
   let r = P.filter(p => (!fC || p.c === fC) && (!fS || p.sc === fS));
-  if (words.length) {
-    const hit = (t, w) => t.includes(w) || (SYN[w] || []).some(x => t.includes(x));
-    r = r.map(p => { const t = norm(p.n + ' ' + p.b + ' ' + p.sc + ' ' + p.id), tn = norm(p.n); let sc = 0, all = true;
-      words.forEach(w => { if (tn.includes(w)) sc += 3; else if ((SYN[w] || []).some(x => tn.includes(x))) sc += 2.5; else if (hit(t, w)) sc += 1; else all = false; });
-      if (sc > 0) { if (tn.startsWith(words[0])) sc += 2; if (p.s > 0) sc += .5; } return {p, sc, all}; }).filter(x => x.sc > 0);
-    const full = r.filter(x => x.all);
-    r = (full.length ? full : r).sort((a, b) => b.sc - a.sc).map(x => x.p);
-  }
+  r = buscar(r, $('q').value) || r;
   const so = $('sort').value;
   if (so === 'pa') r.sort((a, b) => (a.p || 1e12) - (b.p || 1e12)); else if (so === 'pd') r.sort((a, b) => b.p - a.p); else if (so === 'az') r.sort((a, b) => a.n.localeCompare(b.n, 'es'));
   return r;
@@ -1849,14 +1910,15 @@ function drawCat() {
   const ask = $('askMissing'); if (ask) ask.addEventListener('click', () => { const a = document.createElement('a'); a.href = waLink(WA_ATH, 'Hola ATH! ¿Tienen ' + $('q').value.trim() + '?'); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
 }
 const pickCat = e => { const b = e.target.closest('[data-c]'); if (!b) return; fC = b.dataset.c; fS = b.dataset.s; shown = 24; drawCat(); };
-const railShow = on => { $('railBox').classList.toggle('open', on); $('railBg').hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; if (on) $('railClose').focus(); };
+const railVer = on => { $('railBox').classList.toggle('open', on); $('railBg').hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+const railShow = on => { if (on === $('railBox').classList.contains('open')) return; if (!on) { cerrarCapa(); return; } railVer(true); $('railClose').focus(); abrirCapa(() => railVer(false)); };
 const pickAndClear = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (!b.dataset.c) $('q').value = ''; pickCat(e); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
 const pickF = e => { const b = e.target.closest('[data-fb],[data-fp]'); if (!b) return; if ('fb' in b.dataset) fB = fB === b.dataset.fb ? '' : b.dataset.fb; else fP = fP === b.dataset.fp ? '' : b.dataset.fp; shown = 24; drawCat(); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
 $('rail').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('crumb').addEventListener('click', pickAndClear);
 $('railF').addEventListener('click', pickF); $('fon').addEventListener('click', pickF);
 $('railOpen').addEventListener('click', () => railShow(true)); $('railClose').addEventListener('click', () => { railShow(false); $('railOpen').focus(); }); $('railBg').addEventListener('click', () => railShow(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('railBox').classList.contains('open')) { railShow(false); $('railOpen').focus(); } });
-$('hq').addEventListener('input', () => { $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); });
+$('hq').addEventListener('input', () => { $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if ($('hq').value.trim() && $('catalogo').hidden) { try { history.pushState(null, '', '#catalogo'); route(); } catch (e) { location.hash = 'catalogo'; } } }); // pushState: con location.hash el cursor se va del buscador
 $('sort').addEventListener('change', drawCat);
 $('more').addEventListener('click', () => { shown += 24; drawCat(); });
 $('heroSearch').addEventListener('submit', e => { e.preventDefault(); $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if (location.hash === '#catalogo') route(); else location.hash = 'catalogo'; });
@@ -1943,11 +2005,11 @@ let pvLast = null;
 const openPV = id => {
   const p = byId[id]; if (!p) return; const [c, t] = st(p); pvLast = document.activeElement;
   $('pv').innerHTML = `<button class="x" type="button" id="pvX" aria-label="Cerrar">×</button><div class="tileart">${art(p)}</div><div class="info"><div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${esc(p.b || 'ATH')}</div><h3>${esc(p.n)}</h3>${p.d ? `<p style="color:var(--mut);font-size:15px">${esc(p.d)}</p>` : ''}<span class="stock ${c}">${t}</span><div class="pr">${p.p ? precioTxt(p) + `<small style="font:500 15px Inter;color:var(--mut)">${unitTxt(p)}</small>` : 'Precio a consultar'}</div><dl><dt>Código</dt><dd>${p.id.startsWith('ATH') ? '-' : esc(p.id)}</dd><dt>Categoría</dt><dd>${esc(p.c)} · ${esc(p.sc)}</dd>${p.u === 'm' ? '<dt>Venta</dt><dd>Por metro</dd>' : ''}</dl>${cardBuy(p).replace('class="buy"', 'class="buy" style="padding:0"')}<div class="acts"><button class="btn wa" type="button" id="pvAsk">Consultar este producto</button>${INSTALL.test(p.c) ? '<button class="btn b" type="button" id="pvInst">¿Lo instalamos? Pedí presupuesto</button>' : ''}</div><p class="note" style="margin:0">Precio de lista actualizado al ${TIENDA.fecha}. Te confirmamos stock y precio final por WhatsApp.</p></div>`;
-  $('pv').hidden = false; $('pvScrim').hidden = false; $('pvX').focus();
+  $('pv').hidden = false; $('pvScrim').hidden = false; $('pvX').focus({preventScroll: true}); abrirCapa(() => { $('pv').hidden = true; $('pvScrim').hidden = true; if (pvLast) pvLast.focus({preventScroll: true}); });
   $('pvAsk').addEventListener('click', () => openWA(WA_ATH, `Hola ATH! Consulta por: ${p.n}${p.b ? ' ' + p.b : ''}${p.id.startsWith('ATH') ? '' : ' (' + p.id + ')'}. ¿Tienen stock y cuál es el precio?`));
-  const ins = $('pvInst'); if (ins) ins.addEventListener('click', () => { closePV(); location.hash = 'presupuesto'; $('q-svc').value = 'Montajes y proyectos'; $('q-desc').value = `Necesito la instalación de: ${p.n}${p.b ? ' ' + p.b : ''}.`; });
+  const ins = $('pvInst'); if (ins) ins.addEventListener('click', () => closePV(() => { location.hash = 'presupuesto'; $('q-svc').value = 'Montajes y proyectos'; $('q-desc').value = `Necesito la instalación de: ${p.n}${p.b ? ' ' + p.b : ''}.`; }));
 };
-const closePV = () => { $('pv').hidden = true; $('pvScrim').hidden = true; if (pvLast) pvLast.focus(); };
+const closePV = luego => cerrarCapa(luego);
 document.addEventListener('click', e => {
   if (e.target.closest('#pvX') || e.target === $('pvScrim')) { closePV(); return; }
   const t = e.target.closest('.prod .tileart, .prod .nm, .offer .tileart');
@@ -2344,13 +2406,8 @@ const hand = () => 'Hola! Escribo desde la web (asistente virtual).' + (kind ? '
 const close = () => { win.hidden = true; $('fab').hidden = false; };
 const goTo = h => { if (innerWidth < 700) close(); if (location.hash === h) route(); else location.hash = h; };
 const menu = () => say('¿Qué necesitás?', ['Un servicio técnico', 'Materiales eléctricos', 'Certificado DCI', 'Horarios y ubicación', 'Hablar con una persona'].map(x => btn(x, 'say', x)));
-const searchProducts = text => {
-  const oq = $('q').value, oc = fC, os = fS;
-  $('q').value = text; fC = ''; fS = '';
-  let r = []; try { r = filt(); } catch (e) {}
-  $('q').value = oq; fC = oc; fS = os;
-  return r;
-};
+const CHARLA = new Set('tenes tienen tenen hay busco quiero necesito precio precios cuanto cuesta sale vale venden vendes stock hola buenas algun alguna que me das pasas comprar'.split(' '));
+const searchProducts = text => buscar(P, norm(text).replace(/[¿?¡!]/g, ' ').split(/\s+/).filter(w => !CHARLA.has(w)).join(' ')) || [];
 const sv = n => svc.find(x => x.t === n);
 const svcAnswer = (name, text) => {
   const s = sv(name), b = [btn('Pedir presupuesto', 'svc', name)];
@@ -2417,7 +2474,7 @@ log.addEventListener('click', e => {
   else if (a === 'wa') openWA(WA_AT, hand());
   else if (a === 'svc') { $('q-svc').value = v; goTo('#presupuesto'); setTimeout(() => $('q-desc').focus({preventScroll: true}), 400); }
   else if (a === 'search') { $('q').value = v; fC = ''; fS = ''; shown = 24; drawCat(); goTo('#catalogo'); }
-  else if (a === 'add') { addCart(v, 1); you(b.textContent); say('Listo, lo sumé a tu pedido. Cuando quieras abrí “Presupuesto” y lo mandás por WhatsApp.', [btn('Ver mi pedido', 'cart'), btn('Seguir consultando', 'say', 'Ver opciones')]); }
+  else if (a === 'add') { addCart(v, 1); you(b.textContent); say('Listo, lo sumé a tu pedido. Cuando quieras abrí “Pedido” y lo mandás por WhatsApp.', [btn('Ver mi pedido', 'cart'), btn('Seguir consultando', 'say', 'Ver opciones')]); }
   else if (a === 'cart') { if (innerWidth < 700) close(); $('openCart').click(); }
 });
 }
