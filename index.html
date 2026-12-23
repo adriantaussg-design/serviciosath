@@ -144,8 +144,11 @@ nav.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 /* offers */
 .offers{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .offer{scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;background:var(--bg)}
-.offer .off{position:absolute;top:10px;left:10px;background:var(--athink);color:var(--ath);font:800 14px Archivo,system-ui,sans-serif;padding:4px 8px;border-radius:6px}
+.offer .off,.prod .off{position:absolute;top:10px;left:10px;background:var(--athink);color:var(--ath);font:800 14px Archivo,system-ui,sans-serif;padding:4px 8px;border-radius:6px}
 .offer .now{font:800 24px Archivo,system-ui,sans-serif;white-space:nowrap}
+.antes{font-weight:500;font-size:.72em;color:var(--mut)}
+.promo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.promo li{background:var(--ath);color:var(--athink);border-radius:10px;padding:7px 12px;font-size:15px;line-height:1.3;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.promo li.px{background:var(--soft);color:var(--ink)}.promo[hidden]{display:none}
+.dl{display:flex;justify-content:space-between;gap:12px;font-size:15px}.dl.ok{color:var(--ok);font-weight:700}#ddesc .note{margin:4px 0 6px}#ddesc:empty{display:none}
 .offer .mkt{font-size:13px;color:var(--mut)}
 .offer .save{font-size:13px;color:var(--ok);font-weight:700}
 .navbtns{display:flex;gap:6px}
@@ -975,7 +978,7 @@ html{overscroll-behavior-y:none}
  .shopinfo .howbuy,.moretabs,#ofertas .navbtns,.fab>.botbtn{display:none}
  .offers{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding-bottom:0}
  .offer{padding:8px;gap:6px;grid-template-rows:auto 1fr auto auto}
- .offer .off{top:4px;left:4px;font-size:11px;padding:3px 6px}
+ .offer .off,.prod .off{top:4px;left:4px;font-size:11px;padding:3px 6px}
  .offer .now{font-size:18px}.offer .buy{padding:0;grid-template-columns:minmax(0,1fr)}
  .kmore{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 14.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
  .kmore::after{content:"+";font-size:22px;color:var(--at2)}.kit.on .kmore::after{content:"−"}
@@ -1243,6 +1246,7 @@ html{overscroll-behavior-y:none}
     <h1>Productos eléctricos y electromecánicos</h1>
     <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
     <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
+    <ul class="promo" id="promo" hidden></ul>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
     <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.<span class="ilunote"> Imágenes ilustrativas.</span></p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
@@ -1289,7 +1293,7 @@ html{overscroll-behavior-y:none}
         <p class="count" id="count"></p>
         <div class="prods" id="prods"></div>
         <div class="more"><button class="btn o" id="more" type="button">Ver más productos</button></div>
-        <p class="note">Precios minoristas actualizados al 4/12/2026. Te confirmamos stock y precio final por WhatsApp. Imágenes ilustrativas.</p>
+        <p class="note">Precios minoristas actualizados al <span id="fechaPrecios">4/12/2026</span>. Te confirmamos stock y precio final por WhatsApp. Imágenes ilustrativas.</p>
       </div>
     </div>
   </div></section>
@@ -1396,6 +1400,7 @@ html{overscroll-behavior-y:none}
   <header><div><h3>Tu presupuesto</h3><div class="note" style="margin:2px 0 0" id="dsum"></div></div><button type="button" id="closeCart" aria-label="Cerrar">×</button></header>
   <div class="dbody" id="dbody"></div>
   <div class="dfoot" id="dfoot">
+    <div id="ddesc"></div>
     <div class="tot"><span>Total estimado</span><b id="dtot">$0</b></div>
     <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
     <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
@@ -1430,6 +1435,61 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const money = n => '$' + Math.round(n).toLocaleString('es-AR');
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/,/g, '.');
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
+/* ===== REGLAS DE DESCUENTO =====
+   Este bloque es idéntico en ATH Gestión y en la página, para que los dos calculen lo mismo.
+   No se suman: cada venta lleva las promos del día (una por producto, la mayor) o una sola regla con condición, lo que más convenga. */
+const DESC = {
+  dia: f => new Date(f + 'T12:00:00Z').getUTCDay(),
+  fecha: (d, f) => !(d.desde && f < d.desde) && !(d.hasta && f > d.hasta) && !(d.dias && d.dias.length && !d.dias.includes(DESC.dia(f))),
+  toca: (d, p) => !d.alcance || d.alcance === 'todo' || (!!p && (d.valores || []).includes(d.alcance === 'categoria' ? p.c : d.alcance === 'marca' ? p.b : p.sid || p.id)),
+  promo: d => d.aplica === 'todos' && !(+d.minimo > 0),
+  pct: (rs, p) => rs.reduce((m, d) => DESC.toca(d, p) ? Math.max(m, +d.pct || 0) : m, 0),
+  monto: (rs, its) => Math.round(its.reduce((a, i) => a + i.q * i.p * DESC.pct(rs, i.x) / 100, 0)),
+  // rs: reglas vigentes; its: [{q, p, x: producto}]; ok(d): si se cumple la forma de pago o el tipo de cliente
+  mejor: (rs, its, ok) => {
+    const sub = its.reduce((a, i) => a + i.q * i.p, 0), usa = d => its.some(i => DESC.toca(d, i.x));
+    return [rs.filter(d => DESC.promo(d) && usa(d)), ...rs.filter(d => !DESC.promo(d) && sub >= (+d.minimo || 0) && ok(d) && usa(d)).map(d => [d])]
+      .filter(l => l.length).map(l => ({reglas: l, monto: DESC.monto(l, its), nombre: l.map(d => d.nombre + ' ' + d.pct + '%').join(' + ')}))
+      .filter(x => x.monto > 0).sort((a, b) => b.monto - a.monto)[0] || null;
+  }
+};
+
+/* ===== STOCK, PRECIOS Y DESCUENTOS EN VIVO (ATH) =====
+   La lista de arriba (DATA) es el respaldo. Al entrar se lee lo último que mandó ATH Gestión a su base.
+   Si no responde, la página sigue con lo que tenía. La clave es pública: la base solo deja leer tienda(). */
+const TIENDA = {url: 'https://kkysubxfitsyvxevebnc.supabase.co/rest/v1/rpc/tienda', pub: 'sb_publishable_rNgiB1RtWT1oFibri4nQcQ_fHLA21b8', desc: [], fecha: '4/12/2026'};
+const hoyAR = (mas = 0) => new Date(Date.now() - 3 * 36e5 + mas * 864e5).toISOString().slice(0, 10);
+const aplicarTienda = t => {
+  if (!t || !Array.isArray(t.productos) || !t.productos.length) return false;
+  t.productos.forEach(f => {
+    const viejo = [f.id, ...(f.a || [])].map(k => byId[k]).find(Boolean);
+    if (!f.v) { if (viejo) { P.splice(P.indexOf(viejo), 1); delete byId[viejo.id]; } return; }
+    const p = viejo || {id: f.id, d: ''};
+    Object.assign(p, {sid: f.id, n: f.n, b: f.b, c: f.c, sc: f.sc, u: f.u, p: +f.p || 0, s: +f.s || 0});
+    if (!viejo) { P.push(p); byId[p.id] = p; }
+  });
+  TIENDA.desc = Array.isArray(t.descuentos) ? t.descuentos : [];
+  if (t.publicado) TIENDA.fecha = new Date(t.publicado).toLocaleDateString('es-AR', {timeZone: 'America/Argentina/Buenos_Aires'});
+  return true;
+};
+try { const g = JSON.parse(localStorage.getItem('ath-tienda')); if (g && Date.now() - g.ts < 2 * 864e5) aplicarTienda(g.t); } catch (e) {}
+const descHoy = () => TIENDA.desc.filter(d => DESC.fecha(d, hoyAR()));
+const promoPct = p => DESC.pct(descHoy().filter(DESC.promo), p);
+const precio = p => p.p * (1 - promoPct(p) / 100);
+const precioTxt = (p, q = 1) => { const x = promoPct(p); return (x ? `<s class="antes">${money(p.p * q)}</s> ` : '') + money(precio(p) * q); };
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fechaTxt = f => DIAS[DESC.dia(f)] + ' ' + +f.slice(8) + '/' + +f.slice(5, 7);
+const descSobre = d => !d.alcance || d.alcance === 'todo' ? 'en toda la tienda' : 'en ' + (d.alcance === 'productos' ? 'productos seleccionados' : d.valores.join(', '));
+const descCond = d => [{efectivo: 'pagando en efectivo', transferencia: 'pagando por transferencia', tecnico: 'para electricistas y técnicos'}[d.aplica], +d.minimo > 0 ? 'en compras desde ' + money(d.minimo) : ''].filter(Boolean).join(', ');
+const drawPromo = () => {
+  const h = descHoy(), prox = TIENDA.desc.filter(d => !h.includes(d)).map(d => [d, [1, 2, 3, 4, 5, 6, 7].map(hoyAR).find(f => DESC.fecha(d, f))]).filter(x => x[1]).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  // último día seguido en que vale, contando desde hoy
+  const fin = d => { let n = 0; while (n < 60 && DESC.fecha(d, hoyAR(n + 1))) n++; return n === 0 ? 'Solo por hoy' : n < 60 ? 'Hasta el ' + fechaTxt(hoyAR(n)) : ''; };
+  const fila = (d, cuando, px) => `<li${px ? ' class="px"' : ''}><b>${+d.pct}% de descuento ${esc(descSobre(d))}</b><span>${esc([cuando, descCond(d)].filter(Boolean).join(' · '))}</span></li>`;
+  $('promo').innerHTML = h.map(d => fila(d, fin(d))).join('') + prox.map(([d, f]) => fila(d, (d.dias && d.dias.length ? 'El ' : 'Desde el ') + fechaTxt(f), true)).join('');
+  $('promo').hidden = !$('promo').innerHTML;
+  $('fechaPrecios').textContent = TIENDA.fecha;
+};
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGUjo8X3EGa2qm51RAnPMtmGuq-Y0TFlRt4dIHiJ7znZTNgGMeCR_xLxeOl6EVMwoi/exec';
 const SB_RPC = 'https://wgouyeruqaersmvcjuyv.supabase.co/rest/v1/rpc/recibir_consulta_web';
 const SB_PUB = 'sb_publishable_G3P_NYZONt-G9xbVZQBA1A_eUN0AakN';
@@ -1513,7 +1573,10 @@ try { cart = JSON.parse(localStorage.getItem('ath-cart') || '{}') || {}; } catch
 Object.keys(cart).forEach(k => { if (!byId[k]) delete cart[k]; });
 const save = () => { try { localStorage.setItem('ath-cart', JSON.stringify(cart)); } catch (e) {} };
 const addCart = (id, q, quiet) => { const p = byId[id]; if (!p) return; cart[id] = (cart[id] || 0) + q; save(); drawCart(); if (!quiet) toast('Agregado: ' + p.n); };
-const cartTotal = () => Object.entries(cart).reduce((t, [id, q]) => t + byId[id].p * q, 0);
+const cartSub = () => Object.entries(cart).reduce((t, [id, q]) => t + byId[id].p * q, 0);
+// En la página solo se descuenta lo que no depende de cómo paga ni de quién compra; lo demás se avisa y se aplica al cobrar.
+const cartDesc = () => DESC.mejor(descHoy(), Object.entries(cart).map(([id, q]) => ({q, p: byId[id].p, x: byId[id]})), d => d.aplica === 'todos');
+const cartTotal = () => { const d = cartDesc(); return cartSub() - (d ? d.monto : 0); };
 const lineRow = (p, q) => { const [c, t] = st(p); const over = p.s > 0 && q > p.s; return `<div class="line"><div class="tileart">${art(p)}</div><div><div class="nm">${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</div><div class="sub2">${p.p ? money(p.p) + unitTxt(p) : 'Precio a consultar'} · <span class="stock ${over ? 'low' : c}">${over ? 'Hay ' + p.s + (p.u === 'm' ? ' m' : '') + ', el resto a pedido' : t}</span></div></div><div class="rt"><b>${p.p ? money(p.p * q) : 'Consultar'}</b><div class="qty"><button type="button" data-cq="${esc(p.id)}" data-d="-1" aria-label="Menos">−</button><input type="number" min="0" value="${q}" data-ci="${esc(p.id)}" aria-label="Cantidad"><button type="button" data-cq="${esc(p.id)}" data-d="1" aria-label="Más">+</button></div></div></div>`; };
 const drawCart = () => {
   const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
@@ -1522,6 +1585,9 @@ const drawCart = () => {
   $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu presupuesto</em>';
   $('cbarTot').textContent = money(tot);
   $('dtot').textContent = money(tot);
+  const ds = n ? cartDesc() : null, cond = n ? descHoy().filter(d => d.aplica !== 'todos' || +d.minimo > cartSub()) : [];
+  $('ddesc').innerHTML = (ds ? `<div class="dl"><span>Subtotal</span><span>${money(cartSub())}</span></div><div class="dl ok"><span>${esc(ds.nombre)}</span><span>−${money(ds.monto)}</span></div><p class="note">Descuento de hoy. Al retirar y pagar vale el que haya ese día.</p>` : '')
+    + cond.map(d => `<p class="note">${+d.pct}% ${esc(descSobre(d))} ${esc(descCond(d))}. Se confirma al pagar.</p>`).join('');
   const noStock = ids.filter(id => byId[id].s <= 0 || cart[id] > byId[id].s).length;
   $('dsum').textContent = n ? `${n} productos · ${noStock ? noStock + ' con faltante, se piden' : 'todo en stock'}` : '';
   $('dbody').innerHTML = n ? ids.map(id => lineRow(byId[id], cart[id])).join('') : `<div class="empty">Todavía no agregaste productos.<br><br><a class="btn y sm" href="#catalogo" data-close>Ir al catálogo</a></div>`;
@@ -1534,7 +1600,9 @@ const msg = () => {
   let t = 'Hola ATH! Quiero pedir este presupuesto:\n\n';
   if (inS.length) t += 'EN STOCK\n' + inS.join('\n') + '\n\n';
   if (outS.length) t += 'SIN STOCK O A PEDIDO\n' + outS.join('\n') + '\n\n';
-  t += 'Total estimado: ' + money(cartTotal()) + '\n\n';
+  const ds = cartDesc();
+  if (ds) t += `Subtotal: ${money(cartSub())}\nDescuento de hoy (${ds.nombre}): -${money(ds.monto)}\n`;
+  t += 'Total estimado: ' + money(cartTotal()) + (ds ? ' si pago hoy' : '') + '\n\n';
   const nm = $('o-name').value.trim(), z = $('o-zone').value.trim();
   t += `Cliente: ${nm || '-'} (${$('o-type').value})\nTeléfono: ${$('o-tel').value.trim() || '-'}\nEmail: ${$('o-mail').value.trim() || '-'}\nEntrega: ${$('o-del').value}${z ? ' · ' + z : ''}`;
   return t;
@@ -1615,9 +1683,10 @@ const inStock = P.filter(p => p.s > 0).length;
 
 /* ===== offers ===== */
 // Para mostrar el ahorro, completar m con el precio de referencia del mercado (o dejar null)
-const OFERTAS = [{id:'PMTD005',m:null},{id:'CCCU001',m:null},{id:'LLMT006',m:null},{id:'ILIE002',m:null},{id:'ILLT006',m:null},{id:'IVCP003',m:null},{id:'PMMC012',m:null}].filter(o => byId[o.id]);
+let OFERTAS = [{id:'PMTD005',m:null},{id:'CCCU001',m:null},{id:'LLMT006',m:null},{id:'ILIE002',m:null},{id:'ILLT006',m:null},{id:'IVCP003',m:null},{id:'PMMC012',m:null}].filter(o => byId[o.id]);
 const cardBuy = p => `<div class="buy"><div class="qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" min="1" value="${p.u === 'm' ? 10 : 1}" aria-label="${p.u === 'm' ? 'Metros' : 'Cantidad'}">${p.u === 'm' ? '<span class="un">m</span>' : ''}<button type="button" data-step="1" aria-label="Más">+</button></div><button class="add${p.s > 0 ? '' : ' ped'}" type="button" data-add="${esc(p.id)}">${p.s > 0 ? 'Agregar' : 'Pedir'}${p.u === 'm' ? '<span class="mq"> 10 m</span>' : ''}</button></div>`;
-$('offers').innerHTML = OFERTAS.map(o => { const p = byId[o.id], d = o.m ? Math.round((1 - p.p / o.m) * 100) : 0, [c, t] = st(p); return `<article class="offer" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}<span class="off">${d > 0 ? '-' + d + '%' : 'Destacado'}</span></div><div class="prod" style="border:0;padding:0;gap:6px;box-shadow:none"><div class="meta" style="padding:0"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div><span class="stock ${c}">${t}</span></div></div><div class="now">${money(p.p)}<small style="font:500 13px Inter;color:var(--mut)">${unitTxt(p)}</small></div>${o.m ? `<div class="mkt">Mercado: <s>${money(o.m)}</s> · <span class="save">ahorrás ${money(o.m - p.p)}</span></div>` : ''}${cardBuy(p)}</article>`; }).join('');
+const drawOffers = () => { OFERTAS = OFERTAS.filter(o => byId[o.id]); $('offers').innerHTML = OFERTAS.map(o => { const p = byId[o.id], d = o.m ? Math.round((1 - p.p / o.m) * 100) : promoPct(p), [c, t] = st(p); return `<article class="offer" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}<span class="off">${d > 0 ? '-' + d + '%' : 'Destacado'}</span></div><div class="prod" style="border:0;padding:0;gap:6px;box-shadow:none"><div class="meta" style="padding:0"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div><span class="stock ${c}">${t}</span></div></div><div class="now">${precioTxt(p)}<small style="font:500 13px Inter;color:var(--mut)">${unitTxt(p)}</small></div>${o.m ? `<div class="mkt">Mercado: <s>${money(o.m)}</s> · <span class="save">ahorrás ${money(o.m - p.p)}</span></div>` : ''}${cardBuy(p)}</article>`; }).join(''); };
+drawOffers();
 document.querySelector('#ofertas .navbtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = $('offers'); s.scrollBy({left: +b.dataset.d * s.clientWidth * .8, behavior: 'smooth'}); });
 $('offers').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); $('offers').scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * 240, behavior: 'smooth'}); } });
 
@@ -1630,7 +1699,7 @@ document.addEventListener('click', e => {
 });
 
 /* ===== kits ===== */
-const KITS = [
+let KITS = [
  {t:'Tablero monofásico para vivienda', d:'Disyuntor, térmicas para luces y tomas, gabinete y borneras.', g:'rcd', it:[['TCGT003',1],['PMTD017',1],['PMTD007',1],['PMTD020',1],['TEBR002',2]]},
  {t:'Puesta a tierra', d:'Jabalina, caja de inspección y conductor para bajar al tablero.', g:'rod', it:[['IVPT003',1],['TCCE014',1],['CCCU004',10]]},
  {t:'Boca de luz y toma', d:'Una boca de techo con su llave y un toma doble, con caño y cable.', g:'bulb', it:[['TCCB001',1],['TCCB007',2],['LLMT002',1],['LLMT006',1],['LLTB010',2],['LLTB007',2],['CCCA001',8],['CCCU002',12],['CCCU001',12],['ILAI002',1],['ILLT006',1]]},
@@ -1638,7 +1707,8 @@ const KITS = [
  {t:'Comando de motor trifásico', d:'Contactor, guardamotor, selectora y caja estanca para riel DIN.', g:'contactor', it:[['PMCG011',1],['PMCG006',1],['PMCS030',1],['TCGT016',1],['TEBR002',6]]},
  {t:'Electricista: herramientas básicas', d:'Kit de herramientas, comprobador de tensión, pelacables y cinta.', g:'toolcase', it:[['HIHM010',1],['HIIM004',1],['HIHM001',1],['IVCP003',2]]}
 ].map(k => ({...k, it: k.it.filter(([id]) => byId[id])}));
-$('kitlist').innerHTML = KITS.map((k, n) => { const tot = k.it.reduce((t, [id, q]) => t + byId[id].p * q, 0); const miss = k.it.filter(([id, q]) => byId[id].s < q).length; return `<article class="kit"><div class="top"><div><h3>${k.t}</h3><p>${k.d}</p></div><div class="tileart">${art({g:k.g, k:2, n:''})}</div></div><div class="body"><button class="kmore" type="button" aria-expanded="false">Ver qué incluye (${k.it.length} productos)</button><ol>${k.it.map(([id, q]) => { const p = byId[id], ok = p.s >= q; return `<li><span class="d" style="background:${ok ? 'var(--ok)' : 'var(--red)'}" title="${ok ? 'En stock' : 'A pedido'}"></span><span>${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</span><span class="q">${q}${p.u === 'm' ? ' m' : ''}</span></li>`; }).join('')}</ol><span class="stock ${miss ? 'low' : 'ok'}">${miss ? miss + (miss === 1 ? ' producto a pedido' : ' productos a pedido') : 'Todo en stock'}</span><div class="tot"><div><span class="note" style="margin:0">Total del kit</span><br><b>${money(tot)}</b></div><button class="btn y" type="button" data-kit="${n}">Agregar kit</button></div></div></article>`; }).join('');
+const drawKits = () => { KITS = KITS.map(k => ({...k, it: k.it.filter(([id]) => byId[id])})); $('kitlist').innerHTML = KITS.map((k, n) => { const lista = k.it.reduce((t, [id, q]) => t + byId[id].p * q, 0), tot = k.it.reduce((t, [id, q]) => t + precio(byId[id]) * q, 0); const miss = k.it.filter(([id, q]) => byId[id].s < q).length; return `<article class="kit"><div class="top"><div><h3>${k.t}</h3><p>${k.d}</p></div><div class="tileart">${art({g:k.g, k:2, n:''})}</div></div><div class="body"><button class="kmore" type="button" aria-expanded="false">Ver qué incluye (${k.it.length} productos)</button><ol>${k.it.map(([id, q]) => { const p = byId[id], ok = p.s >= q; return `<li><span class="d" style="background:${ok ? 'var(--ok)' : 'var(--red)'}" title="${ok ? 'En stock' : 'A pedido'}"></span><span>${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</span><span class="q">${q}${p.u === 'm' ? ' m' : ''}</span></li>`; }).join('')}</ol><span class="stock ${miss ? 'low' : 'ok'}">${miss ? miss + (miss === 1 ? ' producto a pedido' : ' productos a pedido') : 'Todo en stock'}</span><div class="tot"><div><span class="note" style="margin:0">Total del kit</span><br>${Math.round(tot) < Math.round(lista) ? `<s class="antes">${money(lista)}</s> ` : ''}<b>${money(tot)}</b></div><button class="btn y" type="button" data-kit="${n}">Agregar kit</button></div></div></article>`; }).join(''); };
+drawKits();
 $('kitlist').addEventListener('click', e => { const m = e.target.closest('.kmore'); if (m) { const on = m.closest('.kit').classList.toggle('on'); m.setAttribute('aria-expanded', on); return; } const b = e.target.closest('[data-kit]'); if (!b) return; const k = KITS[+b.dataset.kit]; k.it.forEach(([id, q]) => addCart(id, q, true)); toast('Kit agregado: ' + k.t); });
 
 /* ===== cable calculator ===== */
@@ -1658,7 +1728,7 @@ $('c-amp').addEventListener('click', e => { const b = e.target.closest('[data-a]
 $('c-len').addEventListener('input', calc);
 const findCable = (cores, s, sub) => P.filter(p => p.x && p.x[1] === s && (sub ? p.x[2] === 1 && p.x[0] === cores : p.x[0] === 1 && p.x[2] === 0)).sort((a, b) => (b.s > 0) - (a.s > 0) || a.p - b.p)[0];
 const findBreaker = (poles, a) => P.filter(p => p.g === 'breaker' && p.k === poles && new RegExp('\\b' + poles + '\\s*[xXP]\\s*' + a + '\\s*a?\\b|' + poles + 'P\\s*' + a + 'A', 'i').test(p.n)).sort((x, y) => (y.s > 0) - (x.s > 0) || x.p - y.p)[0];
-const buyRow = (p, q, label) => { const [c, t] = st(p); return `<div class="row"><div><b>${esc(label || p.n)}</b> ${p.b ? esc(p.b) : ''}<br><span class="stock ${c}">${t}</span> · ${money(p.p)}${unitTxt(p)}</div><button class="btn y sm" type="button" data-cadd="${esc(p.id)}" data-q="${q}">Agregar ${q}${p.u === 'm' ? ' m' : ''}</button></div>`; };
+const buyRow = (p, q, label) => { const [c, t] = st(p); return `<div class="row"><div><b>${esc(label || p.n)}</b> ${p.b ? esc(p.b) : ''}<br><span class="stock ${c}">${t}</span> · ${precioTxt(p)}${unitTxt(p)}</div><button class="btn y sm" type="button" data-cadd="${esc(p.id)}" data-q="${q}">Agregar ${q}${p.u === 'm' ? ' m' : ''}</button></div>`; };
 function calc() {
   const ph = +segVal('c-sys').dataset.v, use = segVal('c-use').dataset.v, ins = segVal('c-ins').dataset.v, L = +$('c-len').value;
   $('c-lenv').textContent = L + ' m';
@@ -1704,8 +1774,9 @@ $('cout').addEventListener('click', e => { const b = e.target.closest('[data-cad
 calc();
 
 /* ===== catalogue ===== */
-const cats = {};
-P.forEach(p => { (cats[p.c] = cats[p.c] || {}); cats[p.c][p.sc] = (cats[p.c][p.sc] || 0) + 1; });
+let cats = {};
+const contarCats = () => { cats = {}; P.forEach(p => { (cats[p.c] = cats[p.c] || {}); cats[p.c][p.sc] = (cats[p.c][p.sc] || 0) + 1; }); };
+contarCats();
 let fC = '', fS = '', shown = 24;
 const railHtml = () => `<button type="button" class="c0" aria-pressed="${!fC}" data-c="" data-s=""><span>Todas las categorías</span></button>` + Object.entries(cats).map(([c, subs]) => `<button type="button" class="c0" aria-pressed="${fC === c && !fS}" data-c="${esc(c)}" data-s=""><span>${esc(c)}</span></button>` + (fC !== c ? '' : Object.entries(subs).map(([s, n]) => `<button type="button" aria-pressed="${fC === c && fS === s}" data-c="${esc(c)}" data-s="${esc(s)}"><span>${esc(s)}</span></button>`).join(''))).join('');
 const mcatsHtml = () => !fC ? '' : `<button type="button" class="chip" aria-pressed="${!fS}" data-c="${esc(fC)}" data-s="">Todo</button>` + Object.entries(cats[fC]).map(([s, n]) => `<button type="button" class="chip" aria-pressed="${fS === s}" data-c="${esc(fC)}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
@@ -1726,7 +1797,7 @@ const filt = () => {
   if (so === 'pa') r.sort((a, b) => (a.p || 1e12) - (b.p || 1e12)); else if (so === 'pd') r.sort((a, b) => b.p - a.p); else if (so === 'az') r.sort((a, b) => a.n.localeCompare(b.n, 'es'));
   return r;
 };
-const prodCard = p => { const [c, t] = st(p); return `<article class="prod" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}<span class="stock ${c}">${t}</span></div><div class="meta"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div>${p.d ? `<div class="ds">${esc(p.d)}</div>` : ''}<div class="sku">${p.id.startsWith('ATH') ? esc(p.sc) : 'Cód. ' + esc(p.id)}</div><div class="pr">${p.p ? money(p.p) + `<small>${unitTxt(p)}</small>` : '<small style="font-size:15px;color:var(--ink);font-weight:600">Precio a consultar</small>'}</div></div>${cardBuy(p)}</article>`; };
+const prodCard = p => { const [c, t] = st(p); return `<article class="prod" data-pid="${esc(p.id)}"><div class="tileart">${art(p)}${promoPct(p) && p.p ? `<span class="off">-${promoPct(p)}%</span>` : ''}<span class="stock ${c}">${t}</span></div><div class="meta"><div class="br">${esc(p.b || p.sc)}</div><div class="nm">${esc(p.n)}</div>${p.d ? `<div class="ds">${esc(p.d)}</div>` : ''}<div class="sku">${p.id.startsWith('ATH') ? esc(p.sc) : 'Cód. ' + esc(p.id)}</div><div class="pr">${p.p ? precioTxt(p) + `<small>${unitTxt(p)}</small>` : '<small style="font-size:15px;color:var(--ink);font-weight:600">Precio a consultar</small>'}</div></div>${cardBuy(p)}</article>`; };
 // filtros del costado: marca y precio (se limpian al cambiar de categoría o de búsqueda)
 let fB = '', fP = '', fKey = '';
 const PR = [['Hasta $5.000', 0, 5000], ['$5.000 a $20.000', 5000, 20000], ['$20.000 a $50.000', 20000, 50000], ['Más de $50.000', 50000, 1e12]];
@@ -1771,7 +1842,22 @@ $('hq').addEventListener('input', () => { $('q').value = $('hq').value; fC = '';
 $('sort').addEventListener('change', drawCat);
 $('more').addEventListener('click', () => { shown += 24; drawCat(); });
 $('heroSearch').addEventListener('submit', e => { e.preventDefault(); $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if (location.hash === '#catalogo') route(); else location.hash = 'catalogo'; });
-drawCat();
+drawCat(); drawPromo();
+/* Lo último de ATH Gestión. Se vuelve a leer si la página quedó abierta más de 10 minutos y la persona vuelve. */
+let tiendaTs = 0;
+const leerTienda = async () => {
+  if (Date.now() - tiendaTs < 6e5) return; tiendaTs = Date.now();
+  try {
+    const r = await fetch(TIENDA.url, {method: 'POST', signal: AbortSignal.timeout(8000), headers: {apikey: TIENDA.pub, 'Content-Type': 'application/json'}, body: '{}'}), t = r.ok ? await r.json() : null;
+    if (!aplicarTienda(t)) return;
+    try { localStorage.setItem('ath-tienda', JSON.stringify({ts: Date.now(), t})); } catch (e) {}
+    Object.keys(cart).forEach(k => { if (!byId[k]) delete cart[k]; }); save();
+    contarCats(); if (fC && !cats[fC]) { fC = ''; fS = ''; }
+    drawOffers(); drawKits(); calc(); drawCat(); drawCart(); drawPromo();
+  } catch (e) {}
+};
+leerTienda();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) leerTienda(); });
 
 /* ===== instagram ===== */
 // Para mostrar videos: agregar {url:'link del reel', img:'data:image/jpeg;base64,...'} en cada lista.
@@ -1838,7 +1924,7 @@ const INSTALL = /Protección|Tableros|Iluminación|Llaves/;
 let pvLast = null;
 const openPV = id => {
   const p = byId[id]; if (!p) return; const [c, t] = st(p); pvLast = document.activeElement;
-  $('pv').innerHTML = `<button class="x" type="button" id="pvX" aria-label="Cerrar">×</button><div class="tileart">${art(p)}</div><div class="info"><div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${esc(p.b || 'ATH')}</div><h3>${esc(p.n)}</h3>${p.d ? `<p style="color:var(--mut);font-size:15px">${esc(p.d)}</p>` : ''}<span class="stock ${c}">${t}</span><div class="pr">${p.p ? money(p.p) + `<small style="font:500 15px Inter;color:var(--mut)">${unitTxt(p)}</small>` : 'Precio a consultar'}</div><dl><dt>Código</dt><dd>${p.id.startsWith('ATH') ? '-' : esc(p.id)}</dd><dt>Categoría</dt><dd>${esc(p.c)} · ${esc(p.sc)}</dd>${p.u === 'm' ? '<dt>Venta</dt><dd>Por metro</dd>' : ''}</dl>${cardBuy(p).replace('class="buy"', 'class="buy" style="padding:0"')}<div class="acts"><button class="btn wa" type="button" id="pvAsk">Consultar este producto</button>${INSTALL.test(p.c) ? '<button class="btn b" type="button" id="pvInst">¿Lo instalamos? Pedí presupuesto</button>' : ''}</div><p class="note" style="margin:0">Precio de lista actualizado al 4/12/2026. Te confirmamos stock y precio final por WhatsApp.</p></div>`;
+  $('pv').innerHTML = `<button class="x" type="button" id="pvX" aria-label="Cerrar">×</button><div class="tileart">${art(p)}</div><div class="info"><div class="br" style="font-size:13px;font-weight:700;color:var(--mut)">${esc(p.b || 'ATH')}</div><h3>${esc(p.n)}</h3>${p.d ? `<p style="color:var(--mut);font-size:15px">${esc(p.d)}</p>` : ''}<span class="stock ${c}">${t}</span><div class="pr">${p.p ? precioTxt(p) + `<small style="font:500 15px Inter;color:var(--mut)">${unitTxt(p)}</small>` : 'Precio a consultar'}</div><dl><dt>Código</dt><dd>${p.id.startsWith('ATH') ? '-' : esc(p.id)}</dd><dt>Categoría</dt><dd>${esc(p.c)} · ${esc(p.sc)}</dd>${p.u === 'm' ? '<dt>Venta</dt><dd>Por metro</dd>' : ''}</dl>${cardBuy(p).replace('class="buy"', 'class="buy" style="padding:0"')}<div class="acts"><button class="btn wa" type="button" id="pvAsk">Consultar este producto</button>${INSTALL.test(p.c) ? '<button class="btn b" type="button" id="pvInst">¿Lo instalamos? Pedí presupuesto</button>' : ''}</div><p class="note" style="margin:0">Precio de lista actualizado al ${TIENDA.fecha}. Te confirmamos stock y precio final por WhatsApp.</p></div>`;
   $('pv').hidden = false; $('pvScrim').hidden = false; $('pvX').focus();
   $('pvAsk').addEventListener('click', () => openWA(WA_ATH, `Hola ATH! Consulta por: ${p.n}${p.b ? ' ' + p.b : ''}${p.id.startsWith('ATH') ? '' : ' (' + p.id + ')'}. ¿Tienen stock y cuál es el precio?`));
   const ins = $('pvInst'); if (ins) ins.addEventListener('click', () => { closePV(); location.hash = 'presupuesto'; $('q-svc').value = 'Montajes y proyectos'; $('q-desc').value = `Necesito la instalación de: ${p.n}${p.b ? ' ' + p.b : ''}.`; });
@@ -2293,7 +2379,7 @@ const answer = raw => {
   const words = n.trim().split(' ').filter(w => w.length > 2 && !STOPW.has(w));
   const r = words.length ? searchProducts(raw).slice(0, 3) : [];
   if (r.length) {
-    say('Encontré esto en el catálogo de ATH (te confirmamos stock y precio final por WhatsApp):<ul>' + r.map(p => `<li><b>${esc(p.n)}</b><br>${p.p ? money(p.p) + unitTxt(p) : 'Consultar precio'} · ${st(p)[1]}</li>`).join('') + '</ul>',
+    say('Encontré esto en el catálogo de ATH (te confirmamos stock y precio final por WhatsApp):<ul>' + r.map(p => `<li><b>${esc(p.n)}</b><br>${p.p ? precioTxt(p) + unitTxt(p) : 'Consultar precio'} · ${st(p)[1]}</li>`).join('') + '</ul>',
       r.map((p, i) => p.u === 'u' ? btn('Agregar ' + (i + 1), 'add', p.id) : '').filter(Boolean).concat([btn('Ver más en el catálogo', 'search', raw), WA()]));
     return;
   }
