@@ -1804,7 +1804,11 @@ const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGUjo8X3EGa2qm
 const SB_RPC = 'https://wgouyeruqaersmvcjuyv.supabase.co/rest/v1/rpc/recibir_consulta_web';
 const SB_PUB = 'sb_publishable_G3P_NYZONt-G9xbVZQBA1A_eUN0AakN';
 const WEB_TIPO = {Presupuesto: 'presupuesto', Relevamiento: 'relevamiento', Consulta: 'consulta'};
-const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString()}, datos))}).catch(() => {}); } catch (e) {}
+// Campo trampa anti-spam: input oculto que los humanos no completan. Si un bot lo completa, el Apps Script descarta el envío.
+const honeypot = () => [...document.querySelectorAll('.hp')].map(i => i.value).join('');
+const addHoneypot = () => document.querySelectorAll('form').forEach(f => f.insertAdjacentHTML('beforeend', '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'));
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHoneypot); else addHoneypot();
+const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString(), hp: honeypot()}, datos))}).catch(() => {}); } catch (e) {}
   if (datos.negocio === 'AT') { try { fetch(SB_RPC, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_PUB}, body: JSON.stringify({p: {tipo: datos.web || WEB_TIPO[datos.tipo] || 'consulta', resumen: datos.resumen || datos.detalle || '-', nombre: datos.nombre || datos.cliente || datos.empresa || '', telefono: datos.telefono || '', email: datos.email || '', zona: datos.zona || datos.direccion || '', codigo: datos.codigo || ''}})}).catch(() => {}); } catch (e) {} } };
 const waLink = (num, text) => 'https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(text);
 const st = p => p.s <= 0 ? ['no', 'Sin stock · a pedido'] : (p.u === 'm' ? (p.s < 20 ? ['low', 'Quedan ' + p.s + ' m'] : ['ok', 'En stock']) : (p.s <= 2 ? ['low', p.s === 1 ? 'Última unidad' : 'Quedan ' + p.s] : ['ok', 'En stock']));
@@ -2867,7 +2871,7 @@ $('regf').addEventListener('submit', async e => {
   if (telefono.replace(/\D/g, '').length < 8) { toast('Escribí tu WhatsApp con característica'); $('r-tel').focus(); return; }
   b.disabled = true; b.textContent = 'Enviando…';
   try {
-    await fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({fecha: new Date().toISOString(), negocio: 'ATH', tipo: 'Consulta', nombre: $('r-name').value.trim(), telefono, email: $('r-mail').value.trim(), detalle: 'REGISTRO DE CLIENTE desde la web', origen: 'Web - Registrarse'})});
+    await fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({fecha: new Date().toISOString(), hp: honeypot(), negocio: 'ATH', tipo: 'Consulta', nombre: $('r-name').value.trim(), telefono, email: $('r-mail').value.trim(), detalle: 'REGISTRO DE CLIENTE desde la web', origen: 'Web - Registrarse'})});
     $('regc').innerHTML = '<h1>¡Gracias!</h1><p class="mut">Recibimos tus datos y ya quedaste registrado como cliente de ATH.</p><p style="margin-top:16px"><a class="btn y" href="#productos">Ver productos</a></p>'; window.scrollTo(0, 0);
   } catch (x) { toast('No pudimos conectarnos. Probá de nuevo.'); b.disabled = false; b.textContent = 'Registrarme'; }
 });
