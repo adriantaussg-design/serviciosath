@@ -2773,8 +2773,9 @@ let avN = 0, avQuieto = false;
 function avIr(n) { const l = [...$('athl').children]; if (!l.length) return; const k = (n + l.length) % l.length; l.forEach((x, i) => { x.classList.toggle('sale', i === avN && i !== k); x.classList.toggle('on', i === k); if (x.tagName === 'A') x.tabIndex = i === k ? 0 : -1; }); avN = k; }
 function avisoVer() { const on = (cur === 'productos' || cur === 'registrarse') && $('athl').children.length > 0; $('athbar').hidden = !on; }
 function avisoPinta() {
-  const l = AVISOS.lista.map(a => [a.t.split('*').map((x, i) => i % 2 ? `<b>${esc(x)}</b>` : esc(x)).join(''), a.url]);
-  descHoy().filter(DESC.promo).forEach(d => l.unshift([`<b>Hoy ${+d.pct}% de descuento</b> ${esc(descSobre(d))}`, '#catalogo']));
+  // Lo que se carga en ATH Gestión (descuentos vigentes para la web) manda. anuncios.txt queda de respaldo cuando no hay ninguno.
+  const sis = descHoy().map(d => [`<b>${+d.pct}% de descuento</b> ${esc([descSobre(d), descCond(d)].filter(Boolean).join(', '))}`, '#catalogo']);
+  const l = sis.length ? sis : AVISOS.lista.map(a => [a.t.split('*').map((x, i) => i % 2 ? `<b>${esc(x)}</b>` : esc(x)).join(''), a.url]);
   const html = l.map(([t, u]) => u ? `<a class="athav" href="${esc(u)}"><span>${t}</span></a>` : `<p class="athav"><span>${t}</span></p>`).join('');
   if ($('athl').dataset.h !== html) { $('athl').dataset.h = html; $('athl').innerHTML = html; avN = 0; avIr(0); }
   $('athbar').classList.toggle('uno', l.length < 2); avisoVer();
