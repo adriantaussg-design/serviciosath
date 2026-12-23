@@ -1194,6 +1194,26 @@ html.enmov .fab{opacity:.3}
 .athlz::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--lx,50%) var(--ly,30%),rgba(255,194,46,.30),rgba(255,194,46,0) 72%);mix-blend-mode:multiply}
 @media(hover:hover) and (pointer:fine){.athlz:hover::after{opacity:1}.athlz:hover{box-shadow:0 0 0 2px #ffc22e,0 14px 30px rgba(20,20,20,.16)}}
 @media(max-width:600px){.athconf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px}.athq{gap:6px}.athq button{font-size:12.5px;padding:6px 11px;min-height:34px}}
+/* ===== ATH: portada como la de Adrián Taus: banda oscura con titular, cifras y pasos ===== */
+.athhero{background:radial-gradient(900px 300px at 85% -10%,rgba(255,194,46,.22),rgba(255,194,46,0) 70%),#141414;color:#fff;padding-block:clamp(26px,3.5vw,44px)}
+.athk{font:800 13px Inter,system-ui,sans-serif;color:#ffc22e;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.athhero h1{color:#fff;font-size:clamp(30px,4.2vw,50px)}
+.athp{margin-top:12px;color:rgba(255,255,255,.82);font-size:clamp(15px,1.6vw,18px);max-width:58ch}
+.athfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none;max-width:720px}
+.athfacts li{border-top:2px solid #ffc22e;padding-top:8px}
+.athfacts b{display:block;font:900 clamp(22px,2.6vw,30px)/1 Archivo,system-ui,sans-serif;color:#ffc22e}
+.athfacts span{font-size:13.5px;color:rgba(255,255,255,.82)}
+.athsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.18);list-style:none;font:700 15px/1.3 Inter,system-ui,sans-serif}
+.athsteps li{display:flex;align-items:center;gap:10px}
+.athsteps i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffc22e;color:#141414;display:grid;place-items:center;font:900 15px Archivo,system-ui,sans-serif;flex:none}
+.athhero .athconf{color:#fff;margin-top:16px}
+.athhero .athconf svg{color:#ffc22e}
+.athhero .athq span{color:#fff}
+.athhero .athq button{background:transparent;border-color:#ffc22e;color:#fff}
+.athhero .athq button:hover{background:#ffc22e;color:#141414}
+.athhero .promo{max-width:720px}
+.athhero .promo li{background:#ffc22e;color:#141414}
+@media(max-width:600px){.athhero{padding-block:18px 16px}.athhero h1{font-size:26px}.athp{font-size:14px;margin-top:8px}.athk{font-size:11px;margin-bottom:6px}.athfacts{gap:8px;margin-top:14px}.athfacts b{font-size:17px}.athfacts span{font-size:11.5px}.athsteps,.athhero .athconf,.athp{display:none}.athhero .athq{margin-top:12px}}
 </style>
 
 <!-- ATH: anuncios en anuncios.txt -->
@@ -1453,14 +1473,22 @@ html.enmov .fab{opacity:.3}
   <nav class="subtabs ath" aria-label="Secciones de productos"><div class="wrap"><span class="lead">Elegí qué ver:</span>
     <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Lista de materiales</a><a href="#local" data-t="local">Local y envíos</a>
   </div></nav>
-  <div class="band shopinfo"><div class="wrap">
-    <h1>Productos eléctricos y electromecánicos</h1>
-    <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
-    <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
+  <section class="band athhero"><div class="wrap">
+    <div class="athtxt">
+      <p class="athk">ATH Electricidad y Electromecánica · Alejandro Korn</p>
+      <h1>Materiales eléctricos y electromecánicos</h1>
+      <p class="athp">Todo para tu obra, tu comercio o tu casa, con precios a la vista y pedido por WhatsApp.</p>
+      <ul class="athfacts">
+        <li><b id="athN">413</b><span>productos en el catálogo</span></li>
+        <li><b>Gratis</b><span>envío a San Vicente y Alejandro Korn</span></li>
+        <li><b>7 a 17 h</b><span>lunes a viernes · sábados 8 a 15</span></li>
+      </ul>
+    </div>
+    <ol class="athsteps"><li><i>1</i>Elegí los productos</li><li><i>2</i>Mandá el pedido por WhatsApp</li><li><i>3</i>Retirá o recibilo en tu casa</li></ol>
     <ul class="athconf" aria-label="Por qué comprar en ATH"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envío gratis a San Vicente y Alejandro Korn</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retirás en Av. Hipólito Yrigoyen 30500</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Precios actualizados</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Stock confirmado por WhatsApp</li></ul>
     <div class="athq" role="group" aria-label="Búsquedas frecuentes"><span>Buscá:</span><button type="button" data-q="térmica">Térmicas</button><button type="button" data-q="cable 2,5">Cable 2,5 mm</button><button type="button" data-q="tomacorriente">Tomacorrientes</button><button type="button" data-q="reflector">Reflectores</button><button type="button" data-q="caño">Caños</button></div>
     <ul class="promo" id="promo" hidden></ul>
-  </div></div>
+  </div></section>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
     <div class="sub"><div><h2>Ofertas y destacados</h2><p>Productos seleccionados del local, mientras dure el stock.<span class="ilunote"> Imágenes ilustrativas.</span></p></div><div class="navbtns"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div></div>
     <div class="offers" id="offers" tabindex="0"></div>
@@ -2090,6 +2118,7 @@ function drawCat() {
   $('rail').innerHTML = railHtml(); $('railF').innerHTML = filtHtml(base); $('mcats').innerHTML = mcatsHtml();
   $('fon').innerHTML = (fP !== '' ? `<button type="button" class="chip" data-fp="${fP}">${PR[fP][0]} ✕</button>` : '') + (fB ? `<button type="button" class="chip" data-fb="${esc(fB)}">${esc(fB)} ✕</button>` : '');
   $('catTitle').textContent = qv ? `Resultados para “${qv}”` : fS || fC || 'Todos los productos';
+  if ($('athN')) $('athN').textContent = P.length;
   $('tiras').hidden = !!(fC || qv);
   $('crumb').innerHTML = fC || qv ? `<button type="button" data-c="" data-s="">Todos los productos</button>` + (fC ? '<i>›</i>' + (fS ? `<button type="button" data-c="${esc(fC)}" data-s="">${esc(fC)}</button><i>›</i><span>${esc(fS)}</span>` : `<span>${esc(fC)}</span>`) : '') : '';
   $('count').hidden = true;
