@@ -1866,7 +1866,7 @@ const ART = {
  box: `${SH}<rect x="28" y="30" width="64" height="70" rx="6" fill="#e4e7ea" stroke="#aeb6be"/>`
 };
 const GM = /*GMAP*/{};
-const PH = new Set(["ATH311", "ATH342", "ATH373", "CCAC007", "CCCA005", "CCCA006", "HIHM015", "HIIM005", "HIIM006", "ILIE001", "ILIE010", "ILLT012", "ILLT014", "ILPE001", "ILPE007", "ILPE010", "ILPE011", "IVCP007", "IVCP008", "IVCP010", "IVFA010", "IVSD004", "LLTB001", "LLTB004", "LLTB008", "LLTB009", "PMTD019", "PMTD020", "PMTD025", "TCCE014", "TCGT002"]);
+const PH = new Set(["ATH311", "ATH342", "ATH373", "CCAC007", "CCCA005", "CCCA006", "HIHM015", "HIIM005", "HIIM006", "ILIE001", "ILIE010", "ILLT012", "ILLT014", "ILPE001", "ILPE007", "ILPE010", "ILPE011", "IVCP007", "IVCP008", "IVCP010", "IVFA010", "IVSD004", "LLTB001", "LLTB004", "LLTB008", "LLTB009", "PMTD019", "PMTD020", "PMTD025", "TCCE014", "TCGT002", "PMTD005", "PMTD006"]);
 const art = (p, lab) => {
   if (p.id && PH.has(p.id)) return `<img src="photos/${p.id}.jpg" alt="" loading="lazy">`;
   if (p.id && GM[p.id]) return `<img src="photos/g/${GM[p.id]}.jpg" alt="" loading="lazy">${lab ? '<span class="ilu">Imagen ilustrativa</span>' : ''}`;
