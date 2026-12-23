@@ -1173,6 +1173,27 @@ a.athav:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1000px){.tiras{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin:0 -12px 14px;padding:5px 12px 2px;scroll-snap-type:x proximity}.tiras::-webkit-scrollbar{display:none}.tiras button{flex:0 0 82px;scroll-snap-align:start;font-size:12.5px}.tiras .tileart{width:66px;height:66px}}
 @media(max-width:600px){#athbar{padding-inline:8px}#athbar .athav{font-size:13.5px;min-height:46px;padding:5px 4px}#athbar .athav b{font-size:14.5px}#athbar .athbtn{width:36px}}
 @media(prefers-reduced-motion:reduce){.athav{transition:none}.tiras .tileart{transition:none}}
+/* ===== ATH: por qué comprar, búsquedas rápidas, botones que no tapan, movimiento parejo en toda la página ===== */
+.athconf{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 0;padding:0;list-style:none;font:700 13.5px/1.3 Inter,system-ui,sans-serif}
+.athconf li{display:flex;align-items:center;gap:7px}
+.athconf svg{width:18px;height:18px;flex:none;color:#1f9d55}
+.athq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.athq span{font:800 13px Inter,system-ui,sans-serif;margin-right:4px}
+.athq button{font:700 13.5px Inter,system-ui,sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid #141414;background:#fff;color:#141414;cursor:pointer;min-height:36px;transition:background .2s,color .2s,transform .15s}
+.athq button:hover{background:#141414;color:#ffc22e;transform:translateY(-1px)}
+.athq button:focus-visible{outline:3px solid #ffc22e;outline-offset:2px}
+.offer .ilu,.prod .ilu{top:auto;bottom:8px;right:8px}
+.fab{transition:opacity .3s}
+html.enmov .fab{opacity:.3}
+.fab:hover,.fab:focus-within{opacity:1!important}
+.add.si,.add.si:hover{background:var(--ok);color:#fff;border-color:transparent}
+.add.si{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.vuela{position:fixed;z-index:60;pointer-events:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.vuela :is(img,svg){width:100%;height:100%;object-fit:contain;display:block}
+.athlz{position:relative;isolation:isolate}
+.athlz::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--lx,50%) var(--ly,30%),rgba(255,194,46,.30),rgba(255,194,46,0) 72%);mix-blend-mode:multiply}
+@media(hover:hover) and (pointer:fine){.athlz:hover::after{opacity:1}.athlz:hover{box-shadow:0 0 0 2px #ffc22e,0 14px 30px rgba(20,20,20,.16)}}
+@media(max-width:600px){.athconf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px}.athq{gap:6px}.athq button{font-size:12.5px;padding:6px 11px;min-height:34px}}
 </style>
 
 <!-- ATH: anuncios en anuncios.txt -->
@@ -1436,6 +1457,8 @@ a.athav:hover span{text-decoration:underline;text-underline-offset:3px}
     <h1>Productos eléctricos y electromecánicos</h1>
     <a class="shipline" href="#local">Envío gratis a San Vicente y Alejandro Korn</a>
     <ol class="howbuy"><li><b>1</b>Elegí los productos</li><li><b>2</b>Mandá el pedido por WhatsApp</li><li><b>3</b>Retirá o recibilo en tu casa</li></ol>
+    <ul class="athconf" aria-label="Por qué comprar en ATH"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envío gratis a San Vicente y Alejandro Korn</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retirás en Av. Hipólito Yrigoyen 30500</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Precios actualizados</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Stock confirmado por WhatsApp</li></ul>
+    <div class="athq" role="group" aria-label="Búsquedas frecuentes"><span>Buscá:</span><button type="button" data-q="térmica">Térmicas</button><button type="button" data-q="cable 2,5">Cable 2,5 mm</button><button type="button" data-q="tomacorriente">Tomacorrientes</button><button type="button" data-q="reflector">Reflectores</button><button type="button" data-q="caño">Caños</button></div>
     <ul class="promo" id="promo" hidden></ul>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
@@ -1691,7 +1714,7 @@ const WEB_TIPO = {Presupuesto: 'presupuesto', Relevamiento: 'relevamiento', Cons
 const saveLead = datos => { if (!SHEETS_ENDPOINT) return; try { fetch(SHEETS_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({fecha: new Date().toISOString()}, datos))}).catch(() => {}); } catch (e) {}
   if (datos.negocio === 'AT') { try { fetch(SB_RPC, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_PUB}, body: JSON.stringify({p: {tipo: datos.web || WEB_TIPO[datos.tipo] || 'consulta', resumen: datos.resumen || datos.detalle || '-', nombre: datos.nombre || datos.cliente || datos.empresa || '', telefono: datos.telefono || '', email: datos.email || '', zona: datos.zona || datos.direccion || '', codigo: datos.codigo || ''}})}).catch(() => {}); } catch (e) {} } };
 const waLink = (num, text) => 'https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(text);
-const st = p => p.s <= 0 ? ['no', 'Sin stock · a pedido'] : (p.u === 'm' ? (p.s < 20 ? ['low', 'Quedan ' + p.s + ' m'] : ['ok', 'En stock']) : (p.s <= 2 ? ['low', p.s === 1 ? 'Última unidad' : 'Últimas ' + p.s] : ['ok', 'En stock']));
+const st = p => p.s <= 0 ? ['no', 'Sin stock · a pedido'] : (p.u === 'm' ? (p.s < 20 ? ['low', 'Quedan ' + p.s + ' m'] : ['ok', 'En stock']) : (p.s <= 2 ? ['low', p.s === 1 ? 'Última unidad' : 'Quedan ' + p.s] : ['ok', 'En stock']));
 const unitTxt = p => p.u === 'm' ? ' / m' : '';
 let toastT;
 const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 1800); };
@@ -2787,6 +2810,37 @@ fetch('anuncios.txt', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(
 function tiraDe(c) { const l = P.filter(p => p.c === c && (PH.has(p.id) || GM[p.id])); return l.find(p => p.s > 0) || l[0] || P.find(p => p.c === c); }
 function drawTiras() { $('tiras').innerHTML = Object.keys(cats).map(c => `<button type="button" data-c="${esc(c)}" data-s=""><span class="tileart">${art(tiraDe(c))}</span>${esc(c)}</button>`).join(''); }
 $('tiras').addEventListener('click', pickAndClear);
+
+/* ===== ATH: búsquedas rápidas, botón Listo y foto que vuela al pedido, movimiento parejo en toda la página ===== */
+document.querySelector('#v-productos .athq').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('hq').value = b.dataset.q; $('heroSearch').dispatchEvent(new Event('submit', {cancelable: true})); });
+(() => {
+  const poco = matchMedia('(prefers-reduced-motion: reduce)').matches, conf = new WeakMap();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    const o = conf.get(b) || {html: b.innerHTML}; clearTimeout(o.t); b.classList.add('si');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>Listo';
+    o.t = setTimeout(() => { b.innerHTML = o.html; b.classList.remove('si'); }, 1300); conf.set(b, o);
+    const f = b.closest('.prod,.offer,.pv'), i = f && f.querySelector('.tileart > :is(img,svg)'); if (!i || poco || !i.animate) return;
+    const a = i.getBoundingClientRect(), z = $('openCart').getBoundingClientRect(), v = document.createElement('div');
+    v.className = 'vuela'; v.setAttribute('aria-hidden', 'true');
+    const w = Math.min(a.width, a.height, 150), x = a.left + (a.width - w) / 2, y = a.top + (a.height - w) / 2;
+    v.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w}px`; v.appendChild(i.cloneNode(true)); document.body.appendChild(v);
+    const dx = z.left + z.width / 2 - x - w / 2, dy = z.top + z.height / 2 - y - w / 2;
+    v.animate([{transform: 'none', opacity: 1}, {transform: `translate(${dx * .5}px,${dy * .5 - 50}px) scale(.6)`, opacity: .95, offset: .5}, {transform: `translate(${dx}px,${dy}px) scale(.12)`, opacity: .3}], {duration: 620, easing: 'cubic-bezier(.4,.1,.5,1)'}).onfinish = () => v.remove();
+    setTimeout(() => v.remove(), 1200);
+  }, true);
+})();
+addEventListener('scroll', () => { document.documentElement.classList.add('enmov'); clearTimeout(window.__fabT); window.__fabT = setTimeout(() => document.documentElement.classList.remove('enmov'), 900); }, {passive: true});
+/* mismo movimiento en Inicio, Productos y Kits: la luz sigue al mouse y las tarjetas aparecen al bajar */
+(() => {
+  const SEL = '.door,.dcibar,.kit,.offer,#catalogo .prod,.athconf,.athq';
+  const poco = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll(SEL).forEach(x => x.classList.add('athlz'));
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.athlz'); if (!c) return; const q = c.getBoundingClientRect(); c.style.setProperty('--lx', e.clientX - q.left + 'px'); c.style.setProperty('--ly', e.clientY - q.top + 'px'); }, {passive: true});
+  if (poco || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.animate([{opacity: 0, translate: '0 18px'}, {opacity: 1, translate: '0 0'}], {duration: 460, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}); }), {threshold: .12});
+  document.querySelectorAll(SEL).forEach(x => io.observe(x));
+})();
 
 /* ===== routing ===== */
 const views = ['home', 'servicios', 'productos', 'dci', 'registrarse'];
