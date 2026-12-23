@@ -1523,7 +1523,6 @@ body.atx-at .amphead{display:none!important}
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Envío gratis a San Vicente y Alejandro Korn</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retirás en Av. Hipólito Yrigoyen 30500</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun a vie 7 a 17 h · sáb 8 a 15</span>
-    <button type="button" class="amphead" id="ampHead" aria-label="Abrir el asistente Amperito"><img src="img/amperito.png" alt="" width="237" height="360" decoding="async"><span>¡Preguntame! Soy Amperito</span></button>
     <ul class="promo" id="promo" hidden></ul>
   </div></div>
   <section class="band tabp" data-tab="ofertas" id="ofertas"><div class="wrap">
@@ -2276,7 +2275,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pv').hidden) closePV(); });
 
 $('fabBtn').addEventListener('click', () => { $('fabmenu').hidden = !$('fabmenu').hidden; });
-$('ampHead').addEventListener('click', () => $('botBtn').click());
+$('ampHead')?.addEventListener('click', () => $('botBtn').click());
 $('fabBot').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; $('botBtn').click(); });
 document.addEventListener('click', e => { if (!e.target.closest('#fab')) $('fabmenu').hidden = true; });
 $('fabAt').addEventListener('click', e => { e.preventDefault(); $('fabmenu').hidden = true; openWA(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.'); });
