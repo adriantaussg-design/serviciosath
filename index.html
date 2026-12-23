@@ -1285,8 +1285,8 @@ body.atx-at .amphead{display:none!important}
 @media(max-width:600px){.athline{padding-block:6px}.athline .wrap{gap:2px 14px;font-size:12px}.athline span:nth-child(3){display:none}}
 .wa-tool{display:none}
 @media(max-width:600px){
- html:has(#v-productos:not([hidden])) .fab{display:none}
- html:has(#v-productos:not([hidden])) .cbar{left:12px;width:calc(100% - 24px)}
+ html:has(#catalogo:not([hidden])) .fab{display:none}
+ html:has(#catalogo:not([hidden])) .cbar{left:12px;width:calc(100% - 24px)}
  .wa-tool{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 }
 </style>
@@ -2237,6 +2237,8 @@ seg('a-kind'); seg('c-to');
 $('aform').addEventListener('submit', e => {
   e.preventDefault();
   if (!need('a-desc', 'Escribí qué productos necesitás.', 'a-note')) return;
+  if ($('a-name').value.trim().length < 2) { $('a-name').setAttribute('aria-invalid', 'true'); $('a-name').focus(); toast('Escribí tu nombre o el de la empresa.'); return; }
+  if ($('a-tel').value.replace(/\D/g, '').length < 8) { $('a-tel').setAttribute('aria-invalid', 'true'); $('a-tel').focus(); toast('Dejá tu WhatsApp con característica.'); return; }
   const t = `Hola ATH! ${segVal('a-kind').textContent}.\n\n${$('a-desc').value.trim() || '(sin detalle)'}\n\nNombre: ${$('a-name').value.trim() || '-'}\nLocalidad: ${$('a-zone').value.trim() || '-'}\nTeléfono: ${$('a-tel').value.trim() || '-'}\nEmail: ${$('a-mail').value.trim() || '-'}`;
   saveLead({negocio: 'ATH', tipo: 'Consulta', nombre: $('a-name').value.trim() || '-', zona: $('a-zone').value.trim() || '-', detalle: $('a-desc').value.trim(), origen: 'Web - ' + segVal('a-kind').textContent, telefono: $('a-tel').value.trim(), email: $('a-mail').value.trim()});
   openWA(WA_ATH, t); $('a-note').style.color = ''; $('a-note').textContent = 'Se abre WhatsApp con el mensaje listo para enviar.';
