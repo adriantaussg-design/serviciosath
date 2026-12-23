@@ -1040,8 +1040,94 @@ html{overscroll-behavior-y:none}
 .quieto .fab>button#fabBtn::before{display:none}
 @media(max-width:600px){.cinta .fila a{font-size:15px;padding:12px 0}.cinta .fila a::after{margin:0 14px}}
 @media(prefers-reduced-motion:reduce){.cinta .fila,.fab>button#fabBtn::before,.open.y::before,.shipbadge::before{animation:none}.shipline span{transition:none}.cinta .vent{overflow-x:auto}.cinta button{display:none}}
+/* ===== ATH: anuncios, luz y estados. Solo en la parte de ATH (productos, registro y pedido) ===== */
+.avisos{background:#141414;color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
+.avisos .wrap{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
+.avl{display:grid;overflow:hidden;flex:1 1 0;min-width:0;max-width:820px}
+.aviso{grid-area:1/1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;color:#fff;text-decoration:none;text-align:center;font:600 15px/1.3 Inter,system-ui,sans-serif;visibility:hidden;opacity:0}
+.aviso b{color:var(--ath);font:800 16.5px/1.2 Archivo,system-ui,sans-serif;letter-spacing:.005em}
+.aviso.on{visibility:visible;opacity:1}
+a.aviso:hover span{text-decoration:underline;text-underline-offset:3px}
+.aviso:focus-visible,.avisos button:focus-visible{outline:2px solid var(--ath);outline-offset:-3px}
+.avisos button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.avisos button:hover{color:var(--ath)}
+.avisos.uno button{display:none}
+#v-productos [data-tab]{scroll-margin-top:calc(236px + var(--avh,0px))}
+/* categorías con foto: arriba del catálogo, solo cuando no hay nada filtrado */
+.tiras{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.tiras button{display:grid;justify-items:center;align-content:start;gap:8px;padding:0;border:0;background:none;cursor:pointer;font:700 13.5px/1.2 Inter,system-ui,sans-serif;text-align:center;color:var(--ink)}
+.tiras .tileart{width:84px;height:84px;aspect-ratio:auto;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ath);transition:box-shadow .2s}
+.tiras .tileart img{inset:12%;width:76%;height:76%}
+.tiras .ilu{display:none}
+.tiras button:hover .tileart{box-shadow:0 0 0 4px var(--ath),0 8px 18px rgba(255,194,46,.45)}
+.tiras button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+/* botones: apoyar, apretar, foco y confirmación */
+.add,.cartbtn,:is(#v-productos,#v-registrarse,.drawer,.pv,.cbar) .btn{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s,background-color .2s,color .2s}
+.add:hover,.cartbtn:hover,:is(#v-productos,#v-registrarse,.drawer,.pv,.cbar) .btn.y:not(:disabled):hover{background:#ffcf57;box-shadow:0 4px 14px rgba(255,170,0,.42)}
+.add.ped:hover{background:#fff;border-color:var(--ink);box-shadow:none}
+:is(#v-productos,.drawer,.pv) .btn.wa:not(:disabled):hover{background:#188349;box-shadow:0 4px 14px rgba(31,157,85,.4)}
+:is(#v-productos,.pv) .btn.o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add:active,.cartbtn:active,:is(#v-productos,#v-registrarse,.drawer,.pv,.cbar) .btn:not(:disabled):active{transform:scale(.96);box-shadow:none}
+.add:focus-visible,.cartbtn:focus-visible,:is(#v-productos,#v-registrarse,.drawer,.pv) .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.add.si,.add.si:hover,.btn.si,#v-productos .btn.y.si:hover{background:var(--ok)!important;color:#fff!important;border-color:transparent}
+.add.si{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.offer .ilu{top:auto;bottom:8px}
+@media(min-width:601px){.offer .buy{padding:0;grid-template-columns:minmax(0,1fr)}}
+/* ahorro en el pedido */
+.ahorro{display:grid;gap:7px;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff6dd;font-size:14px;line-height:1.35}
+.ahorro i{display:block;height:7px;border-radius:9px;background:rgba(20,20,20,.12);overflow:hidden}
+.ahorro i::before{content:"";display:block;height:100%;width:100%;border-radius:9px;background:var(--ath);transform-origin:0 50%;transform:scaleX(var(--av))}
+.ahorro.si{background:#e3f5ea}.ahorro.si i::before{background:var(--ok)}
+.cbar small{display:block;font-size:12.5px;color:var(--ath);font-weight:600}
+.howbuy li{transition:opacity .3s}#v-productos .howbuy li.on b{background:var(--ath);color:#141414;box-shadow:0 0 0 3px rgba(255,194,46,.35)}
+@media(max-width:1000px){.tiras{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin:0 -12px 14px;padding:5px 12px 2px;scroll-snap-type:x proximity;scroll-padding-left:12px}.tiras::-webkit-scrollbar{display:none}.tiras button{flex:0 0 82px;scroll-snap-align:start;font-size:12.5px}.tiras .tileart{width:66px;height:66px}}
+@media(max-width:600px){
+ .avisos{padding-inline:8px}.avisos .avp{display:none}.avl{flex:1}
+ .aviso{font-size:13.5px;min-height:46px;padding:5px 4px}.aviso b{font-size:14.5px}
+ .avisos button{width:40px}
+ .conavisos .shopinfo{display:none}.conavisos .shopinfo:has(#promo:not([hidden])){display:block}.conavisos .shipline{display:none}
+ #v-productos [data-tab]{scroll-margin-top:calc(280px + var(--avh,0px))}
+ .cbar small{display:none}
+}
+/* luz: el producto se ilumina donde está el cursor */
+@media(hover:hover) and (pointer:fine){
+ #catalogo .prod,.offer,.kit{position:relative}
+ #catalogo .prod::after,.offer::after,.kit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--lx,50%) var(--ly,30%),rgba(255,194,46,.30),rgba(255,194,46,0) 72%);mix-blend-mode:multiply}
+ #catalogo .prod:hover::after,.offer:hover::after,.kit:hover::after{opacity:1}
+ #catalogo .prod:hover,.offer:hover,.kit:hover{box-shadow:0 0 0 2px var(--ath),0 14px 30px rgba(20,20,20,.16)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .av{transform:translateY(70%);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .5s}
+ .av.on{transform:none;transition-delay:0s}
+ .av.sale{transform:translateY(-70%)}
+ .av.on b{background:linear-gradient(100deg,#ffc22e 42%,#fff 50%,#ffc22e 58%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:letra 1.1s .45s ease-out both}
+ @keyframes letra{from{background-position:100% 0}to{background-position:0 0}}
+ /* brillo que cruza el botón */
+ .add:not(.ped)::after,.cartbtn::after,:is(#v-productos,#v-registrarse,.drawer,.pv,.cbar) :is(.btn.y,.btn.wa)::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
+ .btn.wa::after{opacity:.55}
+ .add:not(.ped):is(:hover,:focus-visible)::after,.cartbtn:is(:hover,:focus-visible)::after,:is(#v-productos,#v-registrarse,.drawer,.pv,.cbar) :is(.btn.y,.btn.wa):not(:disabled):is(:hover,:focus-visible)::after{transform:translateX(340%) skewX(-20deg);transition:transform .65s ease-out}
+ .cbar:not([hidden]) .btn.y::after,.drawer:not([hidden]) :is(#send,#dnext):not(:disabled)::after{animation:brillo 1s .5s ease-out 2}
+ @keyframes brillo{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(340%) skewX(-20deg)}}
+ /* fotos */
+ .tileart img,.tileart svg{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+ @media(hover:hover){:is(#catalogo .prod,.offer):hover .tileart :is(img,svg),.tiras button:hover .tileart :is(img,svg){transform:scale(1.09)}.kit:hover .top .tileart svg{transform:scale(1.12) rotate(-4deg)}
+  .kit,.offer{transition:transform .2s,box-shadow .2s}.kit:hover,.offer:hover{transform:translateY(-3px)}
+  .subtabs.ath a svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.subtabs.ath a:hover svg{transform:translateY(-3px) scale(1.12)}
+  .btn:hover>svg,.search .btn:hover svg{transform:scale(1.12)}.btn>svg{transition:transform .2s}}
+ .subtabs.ath a{transition:color .2s,border-color .2s}
+ .ahorro i::before{transition:transform .5s ease-out}
+ /* lo que se abre encima entra desde donde vive */
+ .drawer:not([hidden]){animation:lado .28s cubic-bezier(.2,.7,.2,1)}@keyframes lado{from{transform:translateX(60px);opacity:0}}
+ .pv:not([hidden]){animation:zoomin .24s cubic-bezier(.2,.7,.2,1)}@keyframes zoomin{from{scale:.95;opacity:0}}
+ .cbar:not([hidden]),.toast:not([hidden]){animation:sube .3s cubic-bezier(.2,.7,.2,1)}@keyframes sube{from{translate:0 24px;opacity:0}}
+ .rail.open{animation:izq .25s ease-out}@keyframes izq{from{transform:translateX(-60px);opacity:.2}}
+ #local .pin{animation:pin .7s .15s cubic-bezier(.3,1.5,.5,1) both}@keyframes pin{from{translate:0 -46px;opacity:0}}
+}
+.vuela{position:fixed;z-index:60;pointer-events:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)}.vuela :is(img,svg){width:100%;height:100%;object-fit:contain;display:block}
 </style>
 
+<!-- ANUNCIOS DE ATH: los textos están en anuncios.txt -->
+<div class="avisos" id="avisos" role="region" aria-label="Promociones y avisos de ATH" hidden><div class="wrap"><button type="button" class="avp" data-av="-1" aria-label="Aviso anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="avl" id="avl"></div><button type="button" class="avp" data-av="1" aria-label="Aviso siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="pausar" aria-label="Pausar movimiento" aria-pressed="false"></button></div></div>
 <nav class="top"><div class="wrap">
   <a class="marks" href="#" aria-label="Inicio"><img src="img/mark-at.png" alt=""><span class="nm2">ADRIÁN <em>TAUS</em></span><span class="pl"></span><img src="img/mark-ath.png" alt=""><span class="nm2"><em>ATH</em></span></a>
   <div class="tabs">
@@ -1324,6 +1410,7 @@ html{overscroll-behavior-y:none}
   </div></section>
 
   <section class="band tabp" data-tab="catalogo" id="catalogo"><div class="wrap">
+    <div class="tiras" id="tiras" role="group" aria-label="Categorías"></div>
     <div class="cat">
       <div class="railbg" id="railBg" hidden></div>
       <aside class="rail" aria-label="Categorías y filtros" id="railBox">
@@ -1543,6 +1630,28 @@ const drawPromo = () => {
   $('promo').hidden = !$('promo').innerHTML;
   $('fechaPrecios').textContent = TIENDA.fecha;
 };
+/* ===== ANUNCIOS (ATH) =====
+   Se escriben en anuncios.txt, que explica cómo. El texto de acá es la copia de respaldo que deja assemble.py. */
+const AVISOS = {txt: "# ANUNCIOS DE LA BARRA SUPERIOR DE ATH\n#\n# Cada renglón es un anuncio. Para cambiar uno, editá el texto y guardá.\n# Los renglones que empiezan con # no se muestran: sirven para apagar un anuncio sin borrarlo.\n#\n# Opcional, separado con una barra vertical |\n#   a dónde lleva        | #catalogo   (también #ofertas #kits #calculadora #consulta-ath #local)\n#   desde y hasta cuándo | desde 2/1/2027 | hasta 15/1/2027\n#   solo algunos días    | días martes, jueves\n#\n# Lo que va entre *asteriscos* sale en amarillo.\n\n*10% DE DESCUENTO* ABONANDO EN EFECTIVO EN COMPRAS SUPERIORES A $150.000 | #catalogo\n*Envío gratis* a San Vicente y Alejandro Korn | #local\n*¿Tenés una lista de materiales?* Mandala y te la cotizamos por WhatsApp | #consulta-ath\n\n# Este renglón no es un anuncio: es la cuenta que ve el cliente en su pedido (\"te faltan $... para el descuento\").\n# Si cambia la promoción de arriba, cambialo también acá. Para apagarlo, ponele # adelante.\nDescuento en efectivo: 10% desde $150.000\n", lista: [], efectivo: null};
+const leerAvisos = txt => {
+  const hoy = hoyAR(), lista = []; let efectivo = null;
+  String(txt).split(/\r?\n/).forEach(l => {
+    l = l.trim(); if (!l || l[0] === '#') return;
+    const ef = norm(l).match(/^descuento en efectivo:\s*(\d+)\s*%\s*desde\s*\$?\s*([\d.]+)/);
+    if (ef) { efectivo = {pct: +ef[1], minimo: +ef[2].replace(/\./g, '')}; return; }
+    const [t, ...op] = l.split('|').map(x => x.trim()); let ver = !!t, url = '';
+    op.forEach(o => {
+      const f = norm(o).match(/^(desde|hasta)\s+(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/), d = norm(o).match(/^dias?\s+(.+)$/);
+      if (f) { const x = `${f[4]}-${f[3].padStart(2, '0')}-${f[2].padStart(2, '0')}`; if (f[1] === 'desde' ? hoy < x : hoy > x) ver = false; }
+      else if (d) { if (!d[1].includes(norm(DIAS[DESC.dia(hoy)]))) ver = false; }
+      else if (/^(#[\w-]+|https:\/\/\S+)$/.test(o)) url = o;
+      else if (o) { ver = false; console.warn('anuncios.txt: no se entiende "' + o + '", el anuncio no se muestra'); } // mejor no mostrarlo que dejar una promo vencida
+    });
+    if (ver) lista.push({t, url});
+  });
+  Object.assign(AVISOS, {lista, efectivo});
+};
+leerAvisos(AVISOS.txt);
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGUjo8X3EGa2qm51RAnPMtmGuq-Y0TFlRt4dIHiJ7znZTNgGMeCR_xLxeOl6EVMwoi/exec';
 const SB_RPC = 'https://wgouyeruqaersmvcjuyv.supabase.co/rest/v1/rpc/recibir_consulta_web';
 const SB_PUB = 'sb_publishable_G3P_NYZONt-G9xbVZQBA1A_eUN0AakN';
@@ -1630,17 +1739,23 @@ const cartSub = () => Object.entries(cart).reduce((t, [id, q]) => t + byId[id].p
 // En la página solo se descuenta lo que no depende de cómo paga ni de quién compra; lo demás se avisa y se aplica al cobrar.
 const cartDesc = () => DESC.mejor(descHoy(), Object.entries(cart).map(([id, q]) => ({q, p: byId[id].p, x: byId[id]})), d => d.aplica === 'todos');
 const cartTotal = () => { const d = cartDesc(); return cartSub() - (d ? d.monto : 0); };
+// Descuento en efectivo: vale la regla de ATH Gestión si está publicada; si no, la de anuncios.txt. No se resta del total, porque depende de cómo pague.
+const efectivoHoy = () => { const d = descHoy().find(d => d.aplica === 'efectivo' && (!d.alcance || d.alcance === 'todo')); return d ? {pct: +d.pct, minimo: +d.minimo || 0} : AVISOS.efectivo; };
+const ahorro = () => { const e = efectivoHoy(), sub = cartSub(); if (!e || !e.minimo || !sub || cartDesc()) return null; return {...e, falta: Math.max(0, e.minimo - sub), av: Math.min(1, sub / e.minimo), gana: sub * e.pct / 100}; };
 const lineRow = (p, q) => { const [c, t] = st(p); const over = p.s > 0 && q > p.s; return `<div class="line"><div class="tileart">${art(p)}</div><div><div class="nm">${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</div><div class="sub2">${p.p ? money(p.p) + unitTxt(p) : 'Precio a consultar'} · <span class="stock ${over ? 'low' : c}">${over ? 'Hay ' + p.s + (p.u === 'm' ? ' m' : '') + ', el resto a pedido' : t}</span></div></div><div class="rt"><b>${p.p ? money(p.p * q) : 'Consultar'}</b><div class="qty"><button type="button" data-cq="${esc(p.id)}" data-d="-1" aria-label="Menos">−</button><input type="number" min="0" value="${q}" data-ci="${esc(p.id)}" aria-label="Cantidad"><button type="button" data-cq="${esc(p.id)}" data-d="1" aria-label="Más">+</button></div></div></div>`; };
 const drawCart = () => {
-  const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
+  const ids = Object.keys(cart), n = ids.length, tot = cartTotal(), ah = ahorro();
   $('ncart').textContent = n;
   $('cbar').hidden = !n || !$('drawer').hidden;
-  $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu pedido</em>';
+  $('cbarTxt').innerHTML = n + (n === 1 ? ' producto' : ' productos') + '<em class="lgx"> en tu pedido</em>' + (ah ? `<small>${ah.falta ? `Te faltan ${money(ah.falta)} para el ${ah.pct}% en efectivo` : `En efectivo ahorrás ${money(ah.gana)}`}</small>` : '');
   $('cbarTot').textContent = money(tot);
   $('dtot').textContent = money(tot);
-  const ds = n ? cartDesc() : null, cond = n ? descHoy().filter(d => d.aplica !== 'todos' || +d.minimo > cartSub()) : [];
-  $('ddesc').innerHTML = (ds ? `<div class="dl"><span>Subtotal</span><span>${money(cartSub())}</span></div><div class="dl ok"><span>${esc(ds.nombre)}</span><span>−${money(ds.monto)}</span></div><p class="note">Descuento de hoy. Al retirar y pagar vale el que haya ese día.</p>` : '')
+  const ds = n ? cartDesc() : null, cond = n ? descHoy().filter(d => (d.aplica !== 'todos' || +d.minimo > cartSub()) && !(ah && d.aplica === 'efectivo' && (!d.alcance || d.alcance === 'todo'))) : [], av0 = $('ddesc').querySelector('.ahorro i');
+  const antes = av0 ? av0.style.getPropertyValue('--av') : 0;
+  $('ddesc').innerHTML = (ah ? `<div class="ahorro${ah.falta ? '' : ' si'}"><span>${ah.falta ? `Te faltan <b>${money(ah.falta)}</b> para tener <b>${ah.pct}% de descuento</b> pagando en efectivo.` : `Pagando en efectivo tenés <b>${ah.pct}% de descuento</b>: ahorrás <b>${money(ah.gana)}</b>. Se aplica al pagar.`}</span><i style="--av:${antes}"></i></div>` : '') + (ds ? `<div class="dl"><span>Subtotal</span><span>${money(cartSub())}</span></div><div class="dl ok"><span>${esc(ds.nombre)}</span><span>−${money(ds.monto)}</span></div><p class="note">Descuento de hoy. Al retirar y pagar vale el que haya ese día.</p>` : '')
     + cond.map(d => `<p class="note">${+d.pct}% ${esc(descSobre(d))} ${esc(descCond(d))}. Se confirma al pagar.</p>`).join('');
+  if (ah) { const b = $('ddesc').querySelector('.ahorro i'); b.offsetWidth; b.style.setProperty('--av', ah.av); }
+  document.querySelectorAll('#v-productos .howbuy li').forEach((l, i) => l.classList.toggle('on', i === (n ? 1 : 0)));
   const noStock = ids.filter(id => byId[id].s <= 0 || cart[id] > byId[id].s).length;
   $('dsum').textContent = n ? `${n} productos · ${noStock ? noStock + ' con faltante, se piden' : 'todo en stock'}` : '';
   $('dbody').innerHTML = n ? ids.map(id => lineRow(byId[id], cart[id])).join('') : `<div class="empty">Todavía no agregaste productos.<br><br><a class="btn y sm" href="#catalogo" data-close>Ir al catálogo</a></div>`;
@@ -1926,6 +2041,7 @@ function drawCat() {
   $('rail').innerHTML = railHtml(); $('railF').innerHTML = filtHtml(base); $('mcats').innerHTML = mcatsHtml();
   $('fon').innerHTML = (fP !== '' ? `<button type="button" class="chip" data-fp="${fP}">${PR[fP][0]} ✕</button>` : '') + (fB ? `<button type="button" class="chip" data-fb="${esc(fB)}">${esc(fB)} ✕</button>` : '');
   $('catTitle').textContent = qv ? `Resultados para “${qv}”` : fS || fC || 'Todos los productos';
+  $('tiras').hidden = !!(fC || qv);
   $('crumb').innerHTML = fC || qv ? `<button type="button" data-c="" data-s="">Todos los productos</button>` + (fC ? '<i>›</i>' + (fS ? `<button type="button" data-c="${esc(fC)}" data-s="">${esc(fC)}</button><i>›</i><span>${esc(fS)}</span>` : `<span>${esc(fC)}</span>`) : '') : '';
   $('count').hidden = true;
   $('count').textContent = `${r.length} ${r.length === 1 ? 'producto' : 'productos'}${fS ? ' en ' + fS : fC ? ' en ' + fC : ''}${$('q').value.trim() ? ' para “' + $('q').value.trim() + '”' : ''}`;
@@ -1934,12 +2050,15 @@ function drawCat() {
   $('more').textContent = `Ver más productos (${r.length - shown})`;
   const ask = $('askMissing'); if (ask) ask.addEventListener('click', () => { const a = document.createElement('a'); a.href = waLink(WA_ATH, 'Hola ATH! ¿Tienen ' + $('q').value.trim() + '?'); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
 }
+// categorías con foto: el primer producto con foto y stock de cada una
+const drawTiras = () => { $('tiras').innerHTML = Object.keys(cats).map(c => { const l = P.filter(p => p.c === c && (PH.has(p.id) || GM[p.id])), p = byId[TIRA[c]] || l.find(p => p.s > 0) || l[0] || P.find(p => p.c === c); return `<button type="button" data-c="${esc(c)}" data-s=""><span class="tileart">${art(p)}</span>${esc(c)}</button>`; }).join(''); };
+const TIRA = {};
 const pickCat = e => { const b = e.target.closest('[data-c]'); if (!b) return; fC = b.dataset.c; fS = b.dataset.s; shown = 24; drawCat(); };
 const railVer = on => { $('railBox').classList.toggle('open', on); $('railBg').hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
 const railShow = on => { if (on === $('railBox').classList.contains('open')) return; if (!on) { cerrarCapa(); return; } railVer(true); $('railClose').focus(); abrirCapa(() => railVer(false)); };
 const pickAndClear = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (!b.dataset.c) $('q').value = ''; pickCat(e); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
 const pickF = e => { const b = e.target.closest('[data-fb],[data-fp]'); if (!b) return; if ('fb' in b.dataset) fB = fB === b.dataset.fb ? '' : b.dataset.fb; else fP = fP === b.dataset.fp ? '' : b.dataset.fp; shown = 24; drawCat(); railShow(false); $('railBox').parentNode.scrollIntoView({behavior: 'smooth'}); };
-$('rail').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('crumb').addEventListener('click', pickAndClear);
+$('rail').addEventListener('click', pickAndClear); $('tiras').addEventListener('click', pickAndClear); $('mcats').addEventListener('click', pickCat); $('crumb').addEventListener('click', pickAndClear);
 $('railF').addEventListener('click', pickF); $('fon').addEventListener('click', pickF);
 $('railOpen').addEventListener('click', () => railShow(true)); $('railClose').addEventListener('click', () => { railShow(false); $('railOpen').focus(); }); $('railBg').addEventListener('click', () => railShow(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('railBox').classList.contains('open')) { railShow(false); $('railOpen').focus(); } });
@@ -1947,7 +2066,7 @@ $('hq').addEventListener('input', () => { $('q').value = $('hq').value; fC = '';
 $('sort').addEventListener('change', drawCat);
 $('more').addEventListener('click', () => { shown += 24; drawCat(); });
 $('heroSearch').addEventListener('submit', e => { e.preventDefault(); $('q').value = $('hq').value; fC = ''; fS = ''; shown = 24; drawCat(); if (location.hash === '#catalogo') route(); else location.hash = 'catalogo'; });
-drawCat(); drawPromo();
+drawTiras(); drawCat(); drawPromo();
 /* Lo último de ATH Gestión. Se vuelve a leer si la página quedó abierta más de 10 minutos y la persona vuelve. */
 let tiendaTs = 0;
 const leerTienda = async () => {
@@ -1958,7 +2077,7 @@ const leerTienda = async () => {
     try { localStorage.setItem('ath-tienda', JSON.stringify({ts: Date.now(), t})); } catch (e) {}
     Object.keys(cart).forEach(k => { if (!byId[k]) delete cart[k]; }); save();
     contarCats(); if (fC && !cats[fC]) { fC = ''; fS = ''; }
-    drawOffers(); drawKits(); calc(); drawCat(); drawCart(); drawPromo();
+    drawOffers(); drawKits(); calc(); drawTiras(); drawCat(); drawCart(); drawPromo(); avRedibujar();
   } catch (e) {}
 };
 leerTienda();
@@ -2605,7 +2724,9 @@ $('regf').addEventListener('submit', async e => {
   } catch (x) { toast('No pudimos conectarnos. Probá de nuevo.'); b.disabled = false; b.textContent = 'Registrarme'; }
 });
 
+let cur = 'home';
 /* ===== movimiento ===== */
+let avVer = () => {}, avRedibujar = () => {};
 (() => {
   const poco = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   let quieto = false; try { quieto = localStorage.getItem('ath-quieto') === '1'; } catch (e) {}
@@ -2614,13 +2735,49 @@ $('regf').addEventListener('submit', async e => {
   const links = oculto => Object.keys(cats).map(c => `<a href="#catalogo" data-cat="${esc(c)}"${oculto ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(c)}</a>`).join('');
   $('cintaF').innerHTML = links(false) + (poco ? '' : links(true));
   $('cintaF').addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (!a) return; fC = a.dataset.cat; fS = ''; $('q').value = $('hq').value = ''; shown = 24; drawCat(); });
+  const PAUSAS = [$('cintaP'), document.querySelector('.avisos .pausar')];
   const pausa = () => {
-    root.classList.toggle('quieto', quieto); $('cintaP').setAttribute('aria-pressed', quieto); $('cintaP').setAttribute('aria-label', quieto ? 'Activar movimiento' : 'Pausar movimiento');
-    $('cintaP').innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${quieto ? '<path d="M7 4l13 8-13 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'}</svg>`;
+    root.classList.toggle('quieto', quieto);
+    PAUSAS.forEach(b => { b.setAttribute('aria-pressed', quieto); b.setAttribute('aria-label', quieto ? 'Activar movimiento' : 'Pausar movimiento'); b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${quieto ? '<path d="M7 4l13 8-13 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'}</svg>`; });
   };
-  $('cintaP').addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('ath-quieto', quieto ? '1' : '0'); } catch (e) {} pausa(); }); pausa();
+  PAUSAS.forEach(b => b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('ath-quieto', quieto ? '1' : '0'); } catch (e) {} pausa(); })); pausa(); if (poco) PAUSAS[1].hidden = true;
   /* celular: el renglón verde alterna envío gratis y horario de hoy, solo si está abierto */
   setInterval(() => { const b = $('shipline'), on = $('openNow').classList.contains('y'); if (on) $('shipOpen').textContent = $('openNow').textContent; b.classList.toggle('b', on && anda() && !b.classList.contains('b')); }, 4000);
+  /* anuncios de ATH: cambian solos cada 6 segundos; se frenan con el cursor encima, con el foco, al pausar o si la pestaña no se ve */
+  let avN = 0;
+  const avIr = n => { const l = [...$('avl').children]; if (!l.length) return; const k = (n + l.length) % l.length; l.forEach((x, i) => { x.classList.toggle('sale', i === avN && i !== k); x.classList.toggle('on', i === k); if (x.href) x.tabIndex = i === k ? 0 : -1; }); avN = k; };
+  const avDraw = () => {
+    const l = AVISOS.lista.map(a => [a.t.split('*').map((x, i) => i % 2 ? `<b>${esc(x)}</b>` : esc(x)).join(''), a.url]);
+    descHoy().filter(DESC.promo).forEach(d => l.unshift([`<b>Hoy ${+d.pct}% de descuento</b> ${esc(descSobre(d))}`, '#catalogo'])); // promos del día cargadas en ATH Gestión
+    if ($('openNow').classList.contains('y')) l.push([`<b>${esc($('openNow').textContent.split(' · ')[0])}</b> ${esc($('openNow').textContent.split(' · ')[1] || '')} · Alejandro Korn`, '#local']);
+    const html = l.map(([t, u]) => u ? `<a class="aviso" href="${esc(u)}"${u[0] === '#' ? '' : ' target="_blank" rel="noopener"'}><span>${t}</span></a>` : `<p class="aviso"><span>${t}</span></p>`).join('');
+    if ($('avl').dataset.h !== html) { $('avl').dataset.h = html; $('avl').innerHTML = html; avN = 0; avIr(0); }
+    $('avisos').classList.toggle('uno', l.length < 2); avVer();
+  };
+  avVer = () => { const on = (cur === 'productos' || cur === 'registrarse') && !!$('avl').children.length; $('avisos').hidden = !on; root.classList.toggle('conavisos', on); root.style.setProperty('--avh', $('avisos').offsetHeight + 'px'); };
+  $('avisos').addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (b) avIr(avN + +b.dataset.av); });
+  addEventListener('resize', () => avVer());
+  setInterval(() => { if (anda() && !document.hidden && !$('avisos').matches(':hover,:focus-within')) avIr(avN + 1); }, 6000);
+  avRedibujar = avDraw; avDraw();
+  fetch('anuncios.txt', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => { if (!t || /^\s*</.test(t)) return; leerAvisos(t); avDraw(); drawCart(); }).catch(() => {});
+  /* al agregar: el botón confirma y la foto viaja hasta el pedido */
+  const conf = new WeakMap();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add],[data-kit]'); if (!b) return;
+    const o = conf.get(b) || {html: b.innerHTML}; clearTimeout(o.t); b.classList.add('si');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>Listo';
+    o.t = setTimeout(() => { b.innerHTML = o.html; b.classList.remove('si'); conf.delete(b); }, 1300); conf.set(b, o);
+    const f = b.closest('.prod,.offer,.kit,.pv'), i = f && f.querySelector('.tileart > :is(img,svg)'); if (!i || !anda() || !i.animate) return;
+    const a = i.getBoundingClientRect(), z = $('openCart').getBoundingClientRect(), v = document.createElement('div'); v.className = 'vuela'; v.setAttribute('aria-hidden', 'true');
+    const w = Math.min(a.width, a.height, 150), x = a.left + (a.width - w) / 2, y = a.top + (a.height - w) / 2; v.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w}px`; v.appendChild(i.cloneNode(true)); document.body.appendChild(v);
+    const dx = z.left + z.width / 2 - x - w / 2, dy = z.top + z.height / 2 - y - w / 2;
+    v.animate([{transform: 'none', opacity: 1}, {transform: `translate(${dx * .5}px,${dy * .5 - 50}px) scale(.6)`, opacity: .95, offset: .5}, {transform: `translate(${dx}px,${dy}px) scale(.12)`, opacity: .3}], {duration: 620, easing: 'cubic-bezier(.4,.1,.5,1)'}).onfinish = () => v.remove();
+    setTimeout(() => v.remove(), 1200);
+  });
+  /* luz que sigue al cursor sobre productos, ofertas y kits */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('v-productos').addEventListener('pointermove', e => { const c = e.target.closest('#catalogo .prod,.offer,.kit'); if (!c) return; const q = c.getBoundingClientRect(); c.style.setProperty('--lx', e.clientX - q.left + 'px'); c.style.setProperty('--ly', e.clientY - q.top + 'px'); }, {passive: true});
+  /* las fotos aparecen de a poco cuando terminan de bajar */
+  document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && anda() && i.animate && i.closest('#v-productos .tileart')) i.animate([{opacity: .15}, {opacity: 1}], {duration: 320, easing: 'ease-out'}); }, true);
   /* las tarjetas suben al aparecer; no se oculta nada de antemano, así que si algo falla se ven igual */
   if (poco || !window.IntersectionObserver || !Element.prototype.animate) return;
   const SEL = '.prod,.offer,.kit,.catcard,.door,.dcibar,.faq details,#svc .card,.ask h1,.ask p';
@@ -2635,7 +2792,6 @@ $('regf').addEventListener('submit', async e => {
 
 /* ===== routing ===== */
 const views = ['home', 'servicios', 'productos', 'dci', 'registrarse'];
-let cur = 'home';
 // Al recargar (por ejemplo, tirando la página hacia abajo) mostrar siempre el principio, con el logo y el título enteros
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 let reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
@@ -2653,7 +2809,7 @@ const route = () => {
   if (v !== cur && v !== 'home') contactTo(v === 'productos' || v === 'registrarse' ? 'ath' : 'at');
   cur = v;
   document.title = {home: 'Adrián Taus y ATH', servicios: 'Servicios técnicos · Adrián Taus', productos: 'Productos eléctricos · ATH', dci: 'Certificado DCI · Adrián Taus', registrarse: 'Registrarse · ATH'}[v] || 'Adrián Taus y ATH';
-  views.forEach(x => $('v-' + x).hidden = x !== v); $('regm').hidden = v === 'registrarse';
+  views.forEach(x => $('v-' + x).hidden = x !== v); $('regm').hidden = v === 'registrarse'; avVer();
   document.querySelectorAll('.homeonly').forEach(x => x.hidden = v !== 'home');
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
   const sec = el && el.closest('[data-tab]');
