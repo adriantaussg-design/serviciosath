@@ -1433,7 +1433,7 @@ body.atx-at .amphead{display:none!important}
       <h2>Recibimos tu solicitud</h2>
       <p>Código de trámite <b id="d-code"></b>. Guardalo para cualquier consulta.</p>
       <p id="d-donemsg">Te vamos a escribir para confirmar el día de la visita.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn wa" id="d-wa" href="#" target="_blank" rel="noopener">Coordinar la visita por WhatsApp</a><button class="btn o" type="button" id="d-new">Cargar otra solicitud</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn o" type="button" id="d-new">Cargar otra solicitud</button></div>
     </div>
   </div></section>
 </main>
@@ -1452,7 +1452,7 @@ body.atx-at .amphead{display:none!important}
   <div class="band svcinfo atx-hero">
     <img class="atx-ph" src="t/tablero-tanques-1.webp" srcset="t/tablero-tanques-1-m.webp 800w, t/tablero-tanques-1.webp 1280w" sizes="100vw" alt="" loading="lazy" decoding="async"><img class="atx-ph lz" src="t/tablero-tanques-1.webp" alt="" loading="lazy" decoding="async">
     <div class="wrap">
-    <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p><a class="btn wa" id="atxWa" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Consultar por WhatsApp</a> <span class="pgratis">Presupuesto gratis</span></div>
+    <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de 20 años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p><a class="btn wa" id="atxWa" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Consultar por WhatsApp</a> <span class="pgratis">Presupuesto gratis</span> <a class="btn o" href="#presupuesto">Pedir presupuesto</a></div>
     <dl class="atx-num"><div><dt>años de trayectoria</dt><dd>+<span>20</span></dd></div><div><dt>rubros</dt><dd><span id="atxRu">8</span></dd></div></dl>
     <ol class="howbuy"><li><b>1</b>Contanos el trabajo</li><li><b>2</b>Lo evaluamos</li><li><b>3</b>Te pasamos el presupuesto</li></ol>
   </div></div>
@@ -1672,7 +1672,7 @@ body.atx-at .amphead{display:none!important}
 <section class="band contact" id="contacto"><div class="wrap">
   <div class="cdir">
     <h2>Hablemos por WhatsApp</h2>
-    <a class="btn b" id="cdAt" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Adrián Taus · servicios</a>
+    <a class="btn b" id="cdAt" href="https://wa.me/5492224462073" target="_blank" rel="noopener">Consultar por Adrián Taus</a>
     <a class="btn y" id="cdAth" href="https://wa.me/5492224462073" target="_blank" rel="noopener">ATH · productos</a>
   </div>
   <div class="quote">
@@ -2625,7 +2625,6 @@ const done = (code, msg, d, sent) => {
   f.hidden = true; $('dcidone').hidden = false;
   $('d-code').textContent = code || '—'; $('d-code').parentElement.hidden = !code;
   $('d-donemsg').textContent = msg;
-  $('d-wa').href = waLink(WA_AT, waText(d, code, sent));
   $('dcidone').focus(); $('dcidone').scrollIntoView({block: 'center'});
 };
 $('d-new').addEventListener('click', () => { pend = {}; turno = ''; turnoOk = ''; f.reset(); perUI(); $('d-srv').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); loadSlots(); f.querySelectorAll('.up').forEach(u => { u.classList.remove('has', 'bad'); u.querySelector('.upn').textContent = ''; }); note.textContent = ''; $('d-send').disabled = false; $('dcidone').hidden = true; f.hidden = false; wz.go(0, false); f.scrollIntoView(); });
