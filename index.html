@@ -1292,6 +1292,9 @@ body.atx-at .amphead{display:none!important}
  html:has(#catalogo:not([hidden])) .cbar{left:12px;width:calc(100% - 24px)}
  .wa-tool{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 }
+#contacto .quote p{margin-top:6px!important;font-size:15px}
+#contacto .quote dd{font-size:15px!important}
+#contacto .quote dd a[href*="5492224462073"]{font-size:18px!important;padding:2px 0!important}
 </style>
 
 <nav class="top"><div class="wrap">
@@ -1545,7 +1548,7 @@ body.atx-at .amphead{display:none!important}
   </div></div>
 
   <nav class="subtabs ath" aria-label="Secciones de productos"><div class="wrap"><span class="lead">Elegí qué ver:</span>
-    <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Lista de materiales</a><a href="#local" data-t="local">Local y envíos</a>
+    <a href="#catalogo" data-t="catalogo">Catálogo</a><a href="#ofertas" data-t="ofertas">Ofertas</a><a href="#kits" data-t="kits">Kits armados</a><a href="#calculadora" data-t="calculadora">Calculadora de cables</a><a href="#consulta-ath" data-t="consulta-ath">Pedidos</a><a href="#local" data-t="local">Local y envíos</a>
   </div></nav>
   <h1 class="sronly">Productos eléctricos y electromecánicos</h1>
   <div class="athline"><div class="wrap">
@@ -1610,7 +1613,7 @@ body.atx-at .amphead{display:none!important}
   <section class="band tabp" data-tab="consulta-ath" id="consulta-ath" style="background:var(--soft)"><div class="wrap quote">
     <div>
       <h2>¿No encontrás algo o tenés una lista?</h2>
-      <p style="color:var(--mut);margin-top:10px">Pegá tu lista de materiales o contanos qué buscás. Cotizamos obras, compras para empresas y pedidos mayoristas.</p>
+      <p style="color:var(--mut);margin-top:10px">Pegá tu lista de productos o contanos qué buscás. Cotizamos obras, compras para empresas y pedidos mayoristas.</p>
       <div class="steps">
         <div><i style="background:var(--ath);color:var(--athink)">1</i><p><b>Mandás la lista</b> o la foto del pedido.</p></div>
         <div><i style="background:var(--ath);color:var(--athink)">2</i><p><b>Te confirmamos stock y precio</b> por WhatsApp.</p></div>
@@ -1618,7 +1621,7 @@ body.atx-at .amphead{display:none!important}
       </div>
     </div>
     <form class="qform" id="aform">
-      <div class="field full"><label>Qué necesitás</label><div class="seg" id="a-kind"><button type="button" aria-pressed="true">Consulta de stock o precio</button><button type="button" aria-pressed="false">Lista de materiales para obra</button><button type="button" aria-pressed="false">Compra para empresa / mayorista</button></div></div>
+      <div class="field full"><label>Qué necesitás</label><div class="seg" id="a-kind"><button type="button" aria-pressed="true">Consulta de stock o precio</button><button type="button" aria-pressed="false">Pedidos para obra</button><button type="button" aria-pressed="false">Compra para empresa / mayorista</button></div></div>
       <div class="field full"><label for="a-desc">Productos o lista</label><textarea id="a-desc" rows="5" placeholder="Ej.: 3 térmicas 2x20, 100 m de cable 2,5 marrón, 2 cajas estancas 15x15"></textarea></div>
       <div class="field"><label for="a-name">Nombre o empresa</label><input id="a-name" autocomplete="name"></div>
       <div class="field"><label for="a-zone">Localidad</label><input id="a-zone"></div><div class="field"><label for="a-tel">Teléfono / WhatsApp</label><input id="a-tel" type="tel" autocomplete="tel" maxlength="30"></div><div class="field"><label for="a-mail">Email</label><input id="a-mail" type="email" autocomplete="email" maxlength="120"></div>
@@ -1716,7 +1719,8 @@ body.atx-at .amphead{display:none!important}
     <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name" maxlength="120" aria-required="true"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
     <div class="two"><div class="field"><label for="o-ape">Apellido</label><input id="o-ape" autocomplete="family-name" maxlength="80" aria-required="true"></div><div class="field"><label for="o-dni">DNI</label><input id="o-dni" inputmode="numeric" maxlength="12" placeholder="Sin puntos" aria-required="true"></div></div>
     <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30" aria-required="true"></div><div class="field"><label for="o-mail">Email (opcional)</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
-    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis)</option></select></div><div class="field" id="o-zone-f"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
+    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis)</option></select></div><div class="field" id="o-zone-f"><label for="o-zone">Localidad de envío</label><input id="o-zone" list="zonas-envio" autocomplete="off" placeholder="Ej.: San Vicente"><datalist id="zonas-envio"><option value="San Vicente"></option><option value="Alejandro Korn"></option></datalist></div></div>
+    <div class="field" id="o-hora-f"><label for="o-hora">Horario de entrega</label><select id="o-hora"><option value="">Elegí un horario</option><option>13:30 a 16 h</option><option>18 a 19 h</option></select></div>
     <p class="note derr" id="o-note" role="alert" hidden></p>
     <button class="btn wa" type="button" id="send">Enviar pedido por WhatsApp</button>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="link" type="button" id="copy">Copiar el pedido</button><button class="link" type="button" id="clear">Vaciar</button></div>
@@ -1919,7 +1923,7 @@ const msg = () => {
   if (ds) t += `Subtotal: ${money(cartSub())}\nDescuento de hoy (${ds.nombre}): -${money(ds.monto)}\n`;
   t += 'Total estimado: ' + money(cartTotal()) + (ds ? ' si pago hoy' : '') + '\n\n';
   const nm = [$('o-name').value.trim(), $('o-ape').value.trim()].filter(Boolean).join(' '), z = $('o-del').value.startsWith('Envío') ? $('o-zone').value.trim() : '';
-  t += `Cliente: ${nm || '-'} (${$('o-type').value})\nTeléfono: ${$('o-tel').value.trim() || '-'}\nEmail: ${$('o-mail').value.trim() || '-'}\nEntrega: ${$('o-del').value}${z ? ' · ' + z : ''}`;
+  t += `Cliente: ${nm || '-'} (${$('o-type').value})\nTeléfono: ${$('o-tel').value.trim() || '-'}\nEmail: ${$('o-mail').value.trim() || '-'}\nEntrega: ${$('o-del').value}${z ? ' · ' + z : ''}${$('o-del').value.startsWith('Envío') && $('o-hora').value ? '\nHorario de entrega: ' + $('o-hora').value : ''}`;
   return t;
 };
 document.addEventListener('click', e => {
@@ -1953,15 +1957,17 @@ const closeCart = luego => { if ($('drawer').classList.contains('paso2')) cerrar
 $('closeCart').addEventListener('click', () => closeCart()); $('scrim').addEventListener('click', () => closeCart());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeCart(); });
 const faltaDato = () => {
-  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-ape').value.trim().length < 2 ? ['o-ape', 'Escribí tu apellido para mandar el pedido.'] : $('o-dni').value.replace(/\D/g, '').length < 7 ? ['o-dni', 'Escribí tu DNI (solo números) para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : $('o-del').value.startsWith('Envío') && $('o-zone').value.trim().length < 2 ? ['o-zone', 'Para el envío a domicilio escribí la localidad.'] : null;
-  ['o-name', 'o-ape', 'o-dni', 'o-tel', 'o-zone'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
+  const zn = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  const zonaOk = ['san vicente', 'alejandro korn'].includes(zn($('o-zone').value));
+  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-ape').value.trim().length < 2 ? ['o-ape', 'Escribí tu apellido para mandar el pedido.'] : $('o-dni').value.replace(/\D/g, '').length < 7 ? ['o-dni', 'Escribí tu DNI (solo números) para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : $('o-del').value.startsWith('Envío') && !zonaOk ? ['o-zone', 'El envío a domicilio es solo a San Vicente o Alejandro Korn. Elegí esa localidad, o pasá a retiro en el local.'] : $('o-del').value.startsWith('Envío') && !$('o-hora').value ? ['o-hora', 'Elegí el horario de entrega.'] : null;
+  ['o-name', 'o-ape', 'o-dni', 'o-tel', 'o-zone', 'o-hora'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
   $('o-note').hidden = !falta; $('o-note').textContent = falta ? falta[1] : ''; if (falta) $(falta[0]).focus();
   return !!falta;
 };
 ['o-name', 'o-ape', 'o-dni', 'o-tel'].forEach(id => $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) { $(id).removeAttribute('aria-invalid'); $('o-note').hidden = true; } }));
 $('send').addEventListener('click', () => { if (faltaDato()) return; saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: [$('o-name').value.trim(), $('o-ape').value.trim()].filter(Boolean).join(' ') || '-', dni: $('o-dni').value.replace(/\D/g, ''), telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
 /* Con retiro en el local no se pide localidad. */
-const entrega = () => { const env = $('o-del').value.startsWith('Envío'); $('o-zone-f').style.display = env ? '' : 'none'; $('o-del').closest('.two').style.gridTemplateColumns = env ? '' : 'minmax(0,1fr)'; if (!env) { $('o-zone').value = ''; $('o-zone').removeAttribute('aria-invalid'); } };
+const entrega = () => { const env = $('o-del').value.startsWith('Envío'); $('o-zone-f').style.display = env ? '' : 'none'; $('o-hora-f').style.display = env ? '' : 'none'; $('o-del').closest('.two').style.gridTemplateColumns = env ? '' : 'minmax(0,1fr)'; if (!env) { $('o-zone').value = ''; $('o-hora').value = ''; $('o-zone').removeAttribute('aria-invalid'); } };
 $('o-del').addEventListener('change', entrega); entrega();
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); toast('Pedido copiado'); } catch (e) { toast('No se pudo copiar'); } });
 let clearT; $('clear').addEventListener('click', () => { const b = $('clear'); if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = '¿Vaciar todo? Tocá de nuevo'; clearT = setTimeout(() => { delete b.dataset.ok; b.textContent = 'Vaciar'; }, 3000); return; } clearTimeout(clearT); delete b.dataset.ok; b.textContent = 'Vaciar'; cart = {}; save(); drawCart(); toast('Pedido vaciado'); });

@@ -2,7 +2,7 @@ import base64,io
 from PIL import Image
 s=open('template.html').read()
 if 'href="#consulta-ath">' not in s:
-    s=s.replace('<a href="#catalogo">Catálogo completo</a></div>','<a href="#catalogo">Catálogo completo</a><a href="#consulta-ath">Lista de materiales</a></div>')
+    s=s.replace('<a href="#catalogo">Catálogo completo</a></div>','<a href="#catalogo">Catálogo completo</a><a href="#consulta-ath">Pedidos</a></div>')
 def uri(f,h=None):
     im=Image.open(f)
     if h and im.height>h: im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS)
