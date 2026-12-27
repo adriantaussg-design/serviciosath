@@ -273,6 +273,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .line .rt{display:grid;gap:6px;justify-items:end}
 .line .rt b{white-space:nowrap;font-size:15px}
 .line .qty button{width:30px;height:34px}
+.pgratis{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--at);color:#fff;font:800 14px Archivo,system-ui,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.line .rmv{border:0;background:none;color:var(--mut);font-size:24px;line-height:1;padding:0 4px;cursor:pointer}
+.line .rmv:hover,.line .rmv:focus-visible{color:#b42318}
 .line .qty input{width:36px}
 .dfoot{border-top:1px solid var(--line);padding:14px 18px;display:grid;gap:10px;background:var(--soft)}
 .dfoot .tot{display:flex;justify-content:space-between;align-items:baseline}
@@ -1453,7 +1456,7 @@ body.atx-at .amphead{display:none!important}
     <div class="svlay">
       <aside class="svrail" aria-label="Rubros"><b class="svh">Qué hacemos</b><div id="svc" role="group" aria-label="Elegí un rubro"></div></aside>
       <div class="svmain" id="trabajos">
-        <div class="svpanel"><div id="svInfo" aria-live="polite"></div><div class="svbtns"><button class="btn y" type="button" id="svcQuote">Pedir presupuesto</button><a class="btn wa" id="svWa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div><div class="atx-foto" id="svFoto" aria-hidden="true"></div></div>
+        <div class="svpanel"><div id="svInfo" aria-live="polite"></div><div class="svbtns"><button class="btn y" type="button" id="svcQuote">Pedir presupuesto</button></div><div class="atx-foto" id="svFoto" aria-hidden="true"></div></div>
         <h3 class="svh3">Trabajos realizados</h3>
         <div class="tgrid" id="tgrid"></div>
         <p class="tmore"><button class="chip" id="tmoreBtn" type="button" hidden>Ver más trabajos</button></p>
@@ -1505,7 +1508,7 @@ body.atx-at .amphead{display:none!important}
 
   <section class="band tabp" data-tab="presupuesto" id="presupuesto" style="background:var(--soft)"><div class="wrap quote">
     <div>
-      <h2>Pedí tu presupuesto</h2>
+      <h2>Pedí tu presupuesto <span class="pgratis">Gratis</span></h2>
       <p style="color:var(--mut);margin-top:10px"><b style="color:var(--ink)">Presupuestos sin cargo.</b> Completá lo que sepas y se arma el mensaje para enviarlo por WhatsApp. Si podés, mandá fotos del equipo o del lugar en el mismo chat.</p>
       <div class="steps">
         <div><i>1</i><p><b>Contanos el trabajo.</b> Rubro, lugar y qué está pasando.</p></div>
@@ -1649,7 +1652,7 @@ body.atx-at .amphead{display:none!important}
 </div></section>
 
 <section class="band homeonly faqband" id="preguntas"><div class="wrap faqw">
-  <div><h2>Preguntas frecuentes</h2><p style="color:var(--mut);margin-top:4px;font-size:15px">¿Algo más? Escribinos por WhatsApp.</p></div>
+  <div><h2>Preguntas frecuentes</h2></div>
   <div class="faq">
     <details><summary>¿ATH y Adrián Taus son la misma empresa?</summary><p>Sí. Adrián Taus Servicios Generales hace los trabajos técnicos y ATH es el local donde vendemos los materiales eléctricos y electromecánicos. Si contratás un servicio, los materiales salen del local.</p></details>
     <details><summary>¿En qué zonas trabajan?</summary><p>Los servicios de Adrián Taus llegan a CABA y a toda la provincia de Buenos Aires. Para productos, retirás en el local de ATH (Av. Hipólito Yrigoyen 30500, Alejandro Korn) o te lo enviamos: el envío es gratis a San Vicente y Alejandro Korn. Horario del local: lunes a viernes de 7 a 17 h, sábados de 8 a 15 h, domingos y feriados de 8 a 12 h.</p></details>
@@ -1711,8 +1714,9 @@ body.atx-at .amphead{display:none!important}
     <button class="btn y dnext" type="button" id="dnext">Continuar</button>
     <button class="link dback" type="button" id="dback">← Volver a los productos</button>
     <div class="two"><div class="field"><label for="o-name">Nombre</label><input id="o-name" autocomplete="name" maxlength="120" aria-required="true"></div><div class="field"><label for="o-type">Cliente</label><select id="o-type"><option>Particular</option><option>Empresa / comercio</option><option>Electricista / instalador</option></select></div></div>
+    <div class="two"><div class="field"><label for="o-ape">Apellido</label><input id="o-ape" autocomplete="family-name" maxlength="80" aria-required="true"></div><div class="field"><label for="o-dni">DNI</label><input id="o-dni" inputmode="numeric" maxlength="12" placeholder="Sin puntos" aria-required="true"></div></div>
     <div class="two"><div class="field"><label for="o-tel">Teléfono / WhatsApp</label><input id="o-tel" type="tel" autocomplete="tel" maxlength="30" aria-required="true"></div><div class="field"><label for="o-mail">Email (opcional)</label><input id="o-mail" type="email" autocomplete="email" maxlength="120"></div></div>
-    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis)</option></select></div><div class="field"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
+    <div class="two"><div class="field"><label for="o-del">Entrega</label><select id="o-del"><option>Retiro en el local</option><option>Envío a domicilio (gratis)</option></select></div><div class="field" id="o-zone-f"><label for="o-zone">Localidad</label><input id="o-zone"></div></div>
     <p class="note derr" id="o-note" role="alert" hidden></p>
     <button class="btn wa" type="button" id="send">Enviar pedido por WhatsApp</button>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="link" type="button" id="copy">Copiar el pedido</button><button class="link" type="button" id="clear">Vaciar</button></div>
@@ -1887,7 +1891,7 @@ const cartSub = () => Object.entries(cart).reduce((t, [id, q]) => t + byId[id].p
 // En la página solo se descuenta lo que no depende de cómo paga ni de quién compra; lo demás se avisa y se aplica al cobrar.
 const cartDesc = () => DESC.mejor(descHoy(), Object.entries(cart).map(([id, q]) => ({q, p: byId[id].p, x: byId[id]})), d => d.aplica === 'todos');
 const cartTotal = () => { const d = cartDesc(); return cartSub() - (d ? d.monto : 0); };
-const lineRow = (p, q) => { const [c, t] = st(p); const over = p.s > 0 && q > p.s; return `<div class="line"><div class="tileart">${art(p)}</div><div><div class="nm">${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</div><div class="sub2">${p.p ? money(p.p) + unitTxt(p) : 'Precio a consultar'} · <span class="stock ${over ? 'low' : c}">${over ? 'Hay ' + p.s + (p.u === 'm' ? ' m' : '') + ', el resto a pedido' : t}</span></div></div><div class="rt"><b>${p.p ? money(p.p * q) : 'Consultar'}</b><div class="qty"><button type="button" data-cq="${esc(p.id)}" data-d="-1" aria-label="Menos">−</button><input type="number" min="0" value="${q}" data-ci="${esc(p.id)}" aria-label="Cantidad"><button type="button" data-cq="${esc(p.id)}" data-d="1" aria-label="Más">+</button></div></div></div>`; };
+const lineRow = (p, q) => { const [c, t] = st(p); const over = p.s > 0 && q > p.s; return `<div class="line"><div class="tileart">${art(p)}</div><div><div class="nm">${esc(p.n)}${p.b ? ' ' + esc(p.b) : ''}</div><div class="sub2">${p.p ? money(p.p) + unitTxt(p) : 'Precio a consultar'} · <span class="stock ${over ? 'low' : c}">${over ? 'Hay ' + p.s + (p.u === 'm' ? ' m' : '') + ', el resto a pedido' : t}</span></div></div><div class="rt"><button type="button" class="rmv" data-rm="${esc(p.id)}" aria-label="Quitar ${esc(p.n)} del pedido" title="Quitar del pedido">×</button><b>${p.p ? money(p.p * q) : 'Consultar'}</b><div class="qty"><button type="button" data-cq="${esc(p.id)}" data-d="-1" aria-label="Menos">−</button><input type="number" min="0" value="${q}" data-ci="${esc(p.id)}" aria-label="Cantidad"><button type="button" data-cq="${esc(p.id)}" data-d="1" aria-label="Más">+</button></div></div></div>`; };
 const drawCart = () => {
   const ids = Object.keys(cart), n = ids.length, tot = cartTotal();
   $('ncart').textContent = n;
@@ -1914,11 +1918,13 @@ const msg = () => {
   const ds = cartDesc();
   if (ds) t += `Subtotal: ${money(cartSub())}\nDescuento de hoy (${ds.nombre}): -${money(ds.monto)}\n`;
   t += 'Total estimado: ' + money(cartTotal()) + (ds ? ' si pago hoy' : '') + '\n\n';
-  const nm = $('o-name').value.trim(), z = $('o-zone').value.trim();
+  const nm = [$('o-name').value.trim(), $('o-ape').value.trim()].filter(Boolean).join(' '), z = $('o-del').value.startsWith('Envío') ? $('o-zone').value.trim() : '';
   t += `Cliente: ${nm || '-'} (${$('o-type').value})\nTeléfono: ${$('o-tel').value.trim() || '-'}\nEmail: ${$('o-mail').value.trim() || '-'}\nEntrega: ${$('o-del').value}${z ? ' · ' + z : ''}`;
   return t;
 };
 document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) { delete cart[rm.dataset.rm]; save(); drawCart(); return; }
   const q = e.target.closest('[data-cq]');
   if (q) { const id = q.dataset.cq; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) delete cart[id]; save(); drawCart(); return; }
   const dc = e.target.closest('[data-close]');
@@ -1947,13 +1953,16 @@ const closeCart = luego => { if ($('drawer').classList.contains('paso2')) cerrar
 $('closeCart').addEventListener('click', () => closeCart()); $('scrim').addEventListener('click', () => closeCart());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeCart(); });
 const faltaDato = () => {
-  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : $('o-del').value.startsWith('Envío') && $('o-zone').value.trim().length < 2 ? ['o-zone', 'Para el envío a domicilio escribí la localidad.'] : null;
-  ['o-name', 'o-tel', 'o-zone'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
+  const falta = $('o-name').value.trim().length < 2 ? ['o-name', 'Escribí tu nombre para mandar el pedido.'] : $('o-ape').value.trim().length < 2 ? ['o-ape', 'Escribí tu apellido para mandar el pedido.'] : $('o-dni').value.replace(/\D/g, '').length < 7 ? ['o-dni', 'Escribí tu DNI (solo números) para mandar el pedido.'] : $('o-tel').value.replace(/\D/g, '').length < 8 ? ['o-tel', 'Escribí tu WhatsApp con característica para poder responderte.'] : $('o-del').value.startsWith('Envío') && $('o-zone').value.trim().length < 2 ? ['o-zone', 'Para el envío a domicilio escribí la localidad.'] : null;
+  ['o-name', 'o-ape', 'o-dni', 'o-tel', 'o-zone'].forEach(id => { if (falta && falta[0] === id) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
   $('o-note').hidden = !falta; $('o-note').textContent = falta ? falta[1] : ''; if (falta) $(falta[0]).focus();
   return !!falta;
 };
-['o-name', 'o-tel'].forEach(id => $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) { $(id).removeAttribute('aria-invalid'); $('o-note').hidden = true; } }));
-$('send').addEventListener('click', () => { if (faltaDato()) return; saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: $('o-name').value.trim() || '-', telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
+['o-name', 'o-ape', 'o-dni', 'o-tel'].forEach(id => $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) { $(id).removeAttribute('aria-invalid'); $('o-note').hidden = true; } }));
+$('send').addEventListener('click', () => { if (faltaDato()) return; saveLead({negocio: 'ATH', tipo: 'Pedido', nombre: [$('o-name').value.trim(), $('o-ape').value.trim()].filter(Boolean).join(' ') || '-', dni: $('o-dni').value.replace(/\D/g, ''), telefono: $('o-tel').value.trim(), email: $('o-mail').value.trim(), detalle: msg()}); const a = document.createElement('a'); a.href = waLink(WA_ATH, msg()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); });
+/* Con retiro en el local no se pide localidad. */
+const entrega = () => { const env = $('o-del').value.startsWith('Envío'); $('o-zone-f').style.display = env ? '' : 'none'; $('o-del').closest('.two').style.gridTemplateColumns = env ? '' : 'minmax(0,1fr)'; if (!env) { $('o-zone').value = ''; $('o-zone').removeAttribute('aria-invalid'); } };
+$('o-del').addEventListener('change', entrega); entrega();
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); toast('Pedido copiado'); } catch (e) { toast('No se pudo copiar'); } });
 let clearT; $('clear').addEventListener('click', () => { const b = $('clear'); if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = '¿Vaciar todo? Tocá de nuevo'; clearT = setTimeout(() => { delete b.dataset.ok; b.textContent = 'Vaciar'; }, 3000); return; } clearTimeout(clearT); delete b.dataset.ok; b.textContent = 'Vaciar'; cart = {}; save(); drawCart(); toast('Pedido vaciado'); });
 
@@ -2689,7 +2698,7 @@ const win = $('botwin'), log = $('botlog'), inp = $('botin');
 let kind = '', last = [], started = false;
 const btn = (label, a, v, cls) => `<button type="button" class="bc ${cls || ''}" data-a="${a}" data-v="${esc(v || '')}">${esc(label)}</button>`;
 const WA = label => btn(label || 'Hablar por WhatsApp', 'wa', '', 'w');
-const say = (html, btns) => { log.querySelectorAll('.bcs').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'bm b'; d.innerHTML = '<p>' + html + '</p>' + (btns && btns.length ? '<div class="bcs">' + btns.join('') + '</div>' : ''); log.appendChild(d); log.scrollTop = log.scrollHeight; };
+const say = (html, btns) => { log.querySelectorAll('.bcs').forEach(x => x.remove()); const vuelta = btns && btns.length && !btns.some(b => b.includes('data-a="menu"')) && !html.startsWith('¿Qué necesitás') ? [btn('← Menú', 'menu')] : []; btns = (btns || []).concat(vuelta); const d = document.createElement('div'); d.className = 'bm b'; d.innerHTML = '<p>' + html + '</p>' + (btns.length ? '<div class="bcs">' + btns.join('') + '</div>' : ''); log.appendChild(d); log.scrollTop = log.scrollHeight; };
 const you = t => { log.querySelectorAll('.bcs').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'bm u'; d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; };
 const hand = () => 'Hola! Escribo desde la web (asistente virtual).' + (kind ? ' Soy ' + kind + '.' : '') + (last.length ? ' Consulta: ' + last.slice(-2).join(' / ').slice(0, 300) : '');
 const close = () => { win.hidden = true; $('fab').hidden = false; };
@@ -2759,6 +2768,7 @@ log.addEventListener('click', e => {
   const b = e.target.closest('.bc'); if (!b) return; const a = b.dataset.a, v = b.dataset.v;
   if (a === 'kind') { kind = v; you(b.textContent); say('Perfecto. ' + (v === 'empresa' ? 'Para empresas armamos planes de mantenimiento preventivo y atendemos urgencias de planta. ' : '') + '¿Qué necesitás?', ['Un servicio técnico', 'Materiales eléctricos', 'Certificado DCI', 'Horarios y ubicación', 'Hablar con una persona'].map(x => btn(x, 'say', x))); }
   else if (a === 'say') send(v, b.textContent);
+  else if (a === 'menu') { you(b.textContent); menu(); }
   else if (a === 'go') goTo(v);
   else if (a === 'wa') openWA(WA_AT, hand());
   else if (a === 'svc') { $('q-svc').value = v; goTo('#presupuesto'); setTimeout(() => $('q-desc').focus({preventScroll: true}), 400); }
@@ -2811,8 +2821,7 @@ const TRAB = [{"id": "amoniaco", "r": "Refrigeración", "t": "Compresores de amo
     $('svInfo').parentNode.classList.toggle('todos',!x);
     const f=x&&TRAB.find(j=>j.r===MAP[x.t]); $('svFoto').innerHTML=f?`<img src="${f.i[0].replace('.webp','-m.webp')}" alt="" loading="lazy">`:'';
     $('svNeed').value=x?x.t:'';
-    $('svWa').href=waLink(WA_AT,'Hola Adrián! Quiero consultar por '+(x?x.t:'un servicio')+'.');
-  }
+    }
   const waTrab=j=>waLink(WA_AT,'Hola Adrián! Vi en la web el trabajo "'+j.t+'" y quiero consultar por algo parecido.');
   function card(j){
     const vs=j.v||[], n=j.i.length+vs.length;
