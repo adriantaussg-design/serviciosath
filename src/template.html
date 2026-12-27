@@ -1453,7 +1453,7 @@ body.atx-at .amphead{display:none!important}
     <img class="atx-ph" src="t/tablero-tanques-1.webp" srcset="t/tablero-tanques-1-m.webp 800w, t/tablero-tanques-1.webp 1280w" sizes="100vw" alt="" loading="lazy" decoding="async"><img class="atx-ph lz" src="t/tablero-tanques-1.webp" alt="" loading="lazy" decoding="async">
     <div class="wrap">
     <div><h1>Soluciones técnicas completas, con respaldo y experiencia</h1><p>Más de __AT_ANOS__ años resolviendo instalaciones, fallas y proyectos para empresas, comercios y hogares.</p><a class="btn wa" id="atxWa" href="https://wa.me/__AT_WA__" target="_blank" rel="noopener">Consultar por WhatsApp</a> <span class="pgratis">Presupuesto gratis</span></div>
-    <dl class="atx-num"><div><dt>años de trayectoria</dt><dd>+<span>20</span></dd></div><div><dt>trabajos para ver</dt><dd><span id="atxTr">37</span></dd></div><div><dt>rubros</dt><dd><span id="atxRu">8</span></dd></div></dl>
+    <dl class="atx-num"><div><dt>años de trayectoria</dt><dd>+<span>20</span></dd></div><div><dt>rubros</dt><dd><span id="atxRu">8</span></dd></div></dl>
     <ol class="howbuy"><li><b>1</b>Contanos el trabajo</li><li><b>2</b>Lo evaluamos</li><li><b>3</b>Te pasamos el presupuesto</li></ol>
   </div></div>
   <section class="band tabp" data-tab="rubros" id="rubros"><div class="wrap">
@@ -3019,7 +3019,7 @@ window.addEventListener('hashchange', route); avisoPinta(); route();
   /* portada: consulta directa y números que salen de los trabajos y rubros cargados */
   $('atxWa').href = waLink(WA_AT, 'Hola Adrián Taus! Quiero hacer una consulta por servicios.');
   $('atxFloat').href = $('atxWa').href;
-  $('atxTr').textContent = TRAB.length; $('atxRu').textContent = svc.length;
+  $('atxRu').textContent = svc.length;
   const hero = S.querySelector('.atx-hero');
   hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const l = hero.querySelector('.lz'), r = l.getBoundingClientRect(); l.style.setProperty('--mx', e.clientX - r.left + 'px'); l.style.setProperty('--my', e.clientY - r.top + 'px'); hero.classList.add('luz'); });
   hero.addEventListener('pointerleave', () => hero.classList.remove('luz'));
