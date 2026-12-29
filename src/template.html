@@ -499,6 +499,16 @@ textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red)!imp
 .ship{background:var(--ath);color:var(--athink);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
 .ship b{font:800 19px Archivo,system-ui,sans-serif}
 .ship span{font-size:14px}
+.envc{margin-top:14px;border:1px solid var(--line);background:var(--tile);border-radius:14px;padding:16px 18px;box-shadow:var(--sh)}
+.envc h3{margin:0 0 6px;font:800 18px Archivo,system-ui,sans-serif}
+.envc-x{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.envc-f{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) auto;gap:10px;align-items:end}
+.envc-f label{display:grid;gap:4px;font-size:13px;font-weight:700;min-width:0}
+.envc-f input,.envc-f select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.envc-f button{font:800 15px Archivo,system-ui,sans-serif;background:var(--at);color:#ffc22e;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+.envc-out{margin:12px 0 4px;font-weight:700;font-size:15px;min-height:1.4em}
+.envc small{font-size:12px;color:var(--mut)}
+@media(max-width:560px){.envc-f{grid-template-columns:1fr}}
 .shipbadge{display:inline-flex;align-items:center;gap:8px;background:#141414;color:#ffc22e;font-weight:800;font-size:14px;padding:7px 13px;border-radius:999px;text-decoration:none;margin-bottom:12px}
 .shipbadge::before{content:"";width:18px;height:12px;background:linear-gradient(#ffc22e,#ffc22e) 0 0/12px 9px no-repeat,radial-gradient(circle,#ffc22e 2px,transparent 2.5px) 2px 7px/6px 6px no-repeat,radial-gradient(circle,#ffc22e 2px,transparent 2.5px) 11px 7px/6px 6px no-repeat}
 
@@ -1641,6 +1651,17 @@ body.atx-at .amphead{display:none!important}
       <div><span class="open" id="openNow"></span>
       <dl class="hours" style="margin-top:10px"><dt>Lunes a viernes</dt><dd>7 a 17 h</dd><dt>Sábados</dt><dd>8 a 15 h</dd><dt>Domingos y feriados</dt><dd>8 a 12 h</dd></dl></div>
       <div class="ship"><b>Envío gratis a San Vicente y Alejandro Korn</b><span>Para otras localidades, el envío lo paga el cliente y lo cotizamos según destino y peso al confirmar el pedido.</span></div>
+      <div class="envc" id="envio-calc">
+        <h3>¿Cuánto sale el envío a tu zona?</h3>
+        <p class="envc-x">Escribí tu código postal y el tamaño aproximado del pedido. Es un estimado: el envío lo paga el cliente y confirmamos el costo exacto antes de despachar. Retiro en el local, sin costo.</p>
+        <div class="envc-f">
+          <label>Código postal<input id="envc-cp" inputmode="numeric" maxlength="8" placeholder="Ej.: 1864" autocomplete="postal-code"></label>
+          <label>Tamaño del pedido<select id="envc-kg"><option value="1">Chico (hasta 1 kg)</option><option value="5">Mediano (hasta 5 kg)</option><option value="10">Grande (hasta 10 kg)</option></select></label>
+          <button type="button" id="envc-go">Calcular</button>
+        </div>
+        <p class="envc-out" id="envc-out" aria-live="polite"></p>
+        <small>Precios de referencia a domicilio, con datos de lista del 1/12/2026 y cotizaciones del 28/12/2026. Pueden cambiar.</small>
+      </div>
       <div class="chips"><a class="btn" href="https://www.google.com/maps/place/ATH+Electricidad+y+Electromecanica/@-34.9949032,-58.380961,17z/data=!3m1!4b1!4m6!3m5!1s0x95bd2da6345e0063:0xbbd8f2c179c2502c!8m2!3d-34.9949076!4d-58.3783861!16s%2Fg%2F11z_rmc16s" target="_blank" rel="noopener">Cómo llegar</a><a class="btn o" href="#catalogo">Ver catálogo</a></div>
     </div>
   </div></section>
@@ -3038,4 +3059,26 @@ window.addEventListener('hashchange', route); avisoPinta(); route();
 })();
 drawCart();
 }
+</script>
+<script>
+/* ATH: calculadora de envío por código postal (estimado; el costo exacto lo confirma el equipo) */
+(() => {
+  const gratis = ['1864', '1865'];
+  const tabla = { gba: { 1: [10841, 19041], 5: [17929, 19041], 10: [23052, 23980] }, int: { 1: [10841, 26327], 5: [17929, 26327], 10: [23980, 38999] } };
+  const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const cp = document.getElementById('envc-cp'), kg = document.getElementById('envc-kg'), out = document.getElementById('envc-out'), go = document.getElementById('envc-go');
+  if (!cp || !kg || !out || !go) return;
+  const calcular = () => {
+    const d = cp.value.replace(/\D/g, '').slice(0, 4);
+    if (d.length < 4) { out.textContent = 'Escribí tu código postal (4 números, por ejemplo 1864).'; return; }
+    if (gratis.includes(d)) { out.textContent = '¡Envío gratis! Llevamos a domicilio en San Vicente y Alejandro Korn.'; return; }
+    const zona = d[0] === '1' ? 'gba' : 'int';
+    const [a, b] = tabla[zona][kg.value];
+    out.textContent = zona === 'gba'
+      ? `Envío estimado a CABA y Gran Buenos Aires: entre ${pesos(a)} y ${pesos(b)} a domicilio.`
+      : `Envío estimado fuera de CABA y GBA: entre ${pesos(a)} y ${pesos(b)} a domicilio. Es orientativo: para tu localidad te confirmamos el costo exacto por WhatsApp.`;
+  };
+  go.addEventListener('click', calcular);
+  cp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); calcular(); } });
+})();
 </script>
